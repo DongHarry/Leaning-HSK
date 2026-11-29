@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hán Ngữ HSK 3.0 - Học Tiếng Trung Thông Minh</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- SheetJS for Excel/CSV Import -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- Font Awesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        chinese: ['"Noto Sans SC"', 'sans-serif'],
+                    },
+                    colors: {
+                        crimson: {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            800: '#991b1b',
+                            900: '#7f1d1d',
+                        },
+                        gold: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        cream: '#fdfbf7'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fdfbf7;
+            color: #1f2937;
+        }
+        /* Hiệu ứng lật thẻ 3D */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
+        }
+        /* Animation */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            50% { transform: scale(1.1); opacity: 0.3; }
+            100% { transform: scale(0.95); opacity: 0.7; }
+        }
+        .speaking-ring {
+            animation: pulse-ring 1.5s infinite;
+        }
+        /* Cải thiện tương tác chạm trên thiết bị di động */
+        html, body {
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+    <!-- Thông báo Toast (Thay thế alert) -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Header / Navigation -->
+    <header class="bg-gradient-to-r from-crimson-800 via-crimson-700 to-crimson-800 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('dashboard')">
+                    <div class="w-10 h-10 rounded-xl bg-gold-400 text-crimson-900 flex items-center justify-center font-chinese font-bold text-2xl shadow-inner">
+                        汉
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-lg sm:text-xl tracking-tight leading-none">Hán Ngữ HSK 3.0</h1>
+                        <span class="text-xs text-gold-200 font-medium">Chinh phục HSK 1 - 4</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center space-x-1">
+                    <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-2 bg-white/20 text-white">
+                        <i class="fas fa-chart-pie"></i> Tổng quan
+                    </button>
+                    <button onclick="switchTab('vocab')" id="nav-vocab" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-crimson-100 hover:bg-white/10 transition-all flex items-center gap-2">
+                        <i class="fas fa-book-open"></i> Kho từ vựng
+                    </button>
+                    <button onclick="switchTab('review')" id="nav-review" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-crimson-100 hover:bg-white/10 transition-all flex items-center gap-2">
+                        <i class="fas fa-layer-group"></i> Ôn tập thẻ
+                    </button>
+                    <button onclick="switchTab('quiz')" id="nav-quiz" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-crimson-100 hover:bg-white/10 transition-all flex items-center gap-2">
+                        <i class="fas fa-bolt"></i> Kiểm tra nhanh
+                    </button>
+                    <button onclick="switchTab('exam')" id="nav-exam" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-crimson-100 hover:bg-white/10 transition-all flex items-center gap-2">
+                        <i class="fas fa-award"></i> Thi thử HSK
+                    </button>
+                </nav>
+
+                <!-- Streak Badge -->
+                <div class="flex items-center gap-3">
+                    <div class="bg-crimson-900/60 border border-gold-400/30 px-3 py-1.5 rounded-full flex items-center gap-1.5 text-sm font-semibold text-gold-300" title="Chuỗi ngày học liên tiếp">
+                        <i class="fas fa-fire text-orange-400"></i>
+                        <span id="header-streak">1</span> <span class="hidden sm:inline">ngày</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Bottom/Sub Nav -->
+        <div class="md:hidden grid grid-cols-5 bg-crimson-900/95 px-1.5 py-1.5 gap-1 border-t border-crimson-600/40">
+            <button onclick="switchTab('dashboard')" id="m-nav-dashboard" class="m-nav-btn py-2 px-1 rounded-xl text-[11px] font-medium text-center leading-tight bg-white/20 text-white active:scale-95 transition">
+                <i class="fas fa-chart-pie block text-sm mb-0.5"></i> Tổng quan
+            </button>
+            <button onclick="switchTab('vocab')" id="m-nav-vocab" class="m-nav-btn py-2 px-1 rounded-xl text-[11px] font-medium text-center leading-tight text-crimson-200 active:scale-95 transition">
+                <i class="fas fa-book-open block text-sm mb-0.5"></i> Từ vựng
+            </button>
+            <button onclick="switchTab('review')" id="m-nav-review" class="m-nav-btn py-2 px-1 rounded-xl text-[11px] font-medium text-center leading-tight text-crimson-200 active:scale-95 transition">
+                <i class="fas fa-layer-group block text-sm mb-0.5"></i> Ôn tập
+            </button>
+            <button onclick="switchTab('quiz')" id="m-nav-quiz" class="m-nav-btn py-2 px-1 rounded-xl text-[11px] font-medium text-center leading-tight text-crimson-200 active:scale-95 transition">
+                <i class="fas fa-bolt block text-sm mb-0.5"></i> Kiểm tra
+            </button>
+            <button onclick="switchTab('exam')" id="m-nav-exam" class="m-nav-btn py-2 px-1 rounded-xl text-[11px] font-medium text-center leading-tight text-crimson-200 active:scale-95 transition">
+                <i class="fas fa-award block text-sm mb-0.5"></i> Thi thử
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ==================== TAB 1: DASHBOARD ==================== -->
+        <section id="tab-dashboard" class="tab-content space-y-6">
+            <!-- Welcome Banner -->
+            <div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/80 rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-2 text-center md:text-left">
+                    <span class="inline-block px-3 py-1 bg-crimson-100 text-crimson-700 rounded-full text-xs font-bold uppercase tracking-wider">Hệ thống HSK 3.0 Tiêu Chuẩn</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Chào mừng bạn trở lại! <span class="font-chinese text-crimson-700">加油！</span></h2>
+                    <p class="text-gray-600 max-w-xl text-sm sm:text-base">Học từ vựng trực quan qua hình ảnh sinh động, luyện nghe phát âm chuẩn bản xứ và chinh phục kỳ thi HSK 1 - 4 mỗi ngày.</p>
+                    <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-3">
+                        <button onclick="switchTab('review')" class="px-5 py-2.5 bg-crimson-600 hover:bg-crimson-700 text-white font-semibold rounded-xl shadow-md shadow-crimson-600/20 transition flex items-center gap-2">
+                            <i class="fas fa-play"></i> Ôn tập ngay hôm nay
+                        </button>
+                        <button onclick="openImportModal()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-md shadow-emerald-600/20 transition flex items-center gap-2">
+                            <i class="fas fa-file-excel"></i> Nhập file Excel HSK
+                        </button>
+                        <button onclick="autoFillMissingImages()" class="px-5 py-2.5 bg-white hover:bg-amber-50 text-amber-800 border border-amber-300 font-semibold rounded-xl transition flex items-center gap-2">
+                            <i class="fas fa-magic text-amber-500"></i> Tự động tìm ảnh thiếu
+                        </button>
+                    </div>
+                </div>
+                <div class="hidden sm:flex items-center justify-center w-36 h-36 rounded-2xl bg-gradient-to-br from-crimson-600 to-amber-500 text-white shadow-lg transform rotate-3">
+                    <div class="text-center">
+                        <div class="font-chinese text-4xl font-bold mb-1">学习</div>
+                        <div class="text-xs font-medium tracking-widest uppercase opacity-90">Xuéxí</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 font-medium">Tổng từ vựng</p>
+                        <h3 class="text-2xl font-bold text-gray-900" id="stat-total">0</h3>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 font-medium">Đã thuộc lòng</p>
+                        <h3 class="text-2xl font-bold text-emerald-600" id="stat-mastered">0</h3>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 font-medium">Đang ôn tập</p>
+                        <h3 class="text-2xl font-bold text-amber-600" id="stat-learning">0</h3>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 font-medium">Từ có hình ảnh</p>
+                        <h3 class="text-2xl font-bold text-purple-600" id="stat-images">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HSK Level Progress -->
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900">Tiến độ theo cấp độ HSK 3.0 (ISEUL)</h3>
+                        <p class="text-sm text-gray-500">Theo dõi mức độ hoàn thành từ vựng từ HSK 1 đến HSK 4A / 4B</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="resetDefaultDataset()" class="text-xs font-semibold text-gray-600 hover:text-crimson-600 flex items-center gap-1.5 bg-gray-100 hover:bg-crimson-50 px-3 py-2 rounded-xl transition" title="Nạp lại bộ từ vựng chuẩn có sẵn đầy đủ ảnh">
+                            <i class="fas fa-sync-alt"></i> Khôi phục bộ từ mẫu có ảnh
+                        </button>
+                        <button onclick="openImportModal()" class="text-xs font-semibold text-crimson-600 hover:text-crimson-700 flex items-center gap-1.5 bg-crimson-50 px-3.5 py-2 rounded-xl">
+                            <i class="fas fa-file-excel"></i> Nhập thêm file Excel/CSV
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4" id="hsk-progress-cards">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: VOCABULARY & IMAGE MANAGER ==================== -->
+        <section id="tab-vocab" class="tab-content hidden space-y-6">
+            <!-- Top Controls -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-gray-100 shadow-sm space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-900">Kho Từ Vựng HSK 3.0 & Hình Ảnh</h2>
+                        <p class="text-sm text-gray-500">Tự động gán hình minh họa sinh động hoặc tùy chỉnh ảnh riêng cho từng từ vựng</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button onclick="autoFillMissingImages()" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-2">
+                            <i class="fas fa-wand-magic-sparkles"></i> Tự động tìm ảnh cho từ thiếu
+                        </button>
+                        <button onclick="openImportModal()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-2">
+                            <i class="fas fa-file-import"></i> Nhập Excel (.xlsx/.xlsm)
+                        </button>
+                        <button onclick="openAddWordModal()" class="px-4 py-2 bg-crimson-600 hover:bg-crimson-700 text-white text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-2">
+                            <i class="fas fa-plus"></i> Thêm từ mới
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-gray-100">
+                    <!-- Search -->
+                    <div class="relative">
+                        <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" id="vocab-search" oninput="renderVocabList()" placeholder="Tìm chữ Hán, Pinyin, nghĩa..." class="w-full pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500 focus:bg-white">
+                    </div>
+
+                    <!-- HSK Level Filter -->
+                    <select id="vocab-level-filter" onchange="renderVocabList()" class="w-full px-3.5 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                        <option value="all">Tất cả cấp độ (HSK 1 - 4B)</option>
+                        <option value="1">HSK 1 (3.0)</option>
+                        <option value="2">HSK 2 (3.0)</option>
+                        <option value="3">HSK 3 (3.0)</option>
+                        <option value="4A">HSK 4A (3.0)</option>
+                        <option value="4B">HSK 4B (3.0)</option>
+                    </select>
+
+                    <!-- Status Filter -->
+                    <select id="vocab-status-filter" onchange="renderVocabList()" class="w-full px-3.5 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                        <option value="all">Tất cả trạng thái</option>
+                        <option value="new">Chưa học</option>
+                        <option value="learning">Đang ôn tập</option>
+                        <option value="mastered">Đã thuộc lòng</option>
+                    </select>
+
+                    <!-- Image Filter -->
+                    <select id="vocab-image-filter" onchange="renderVocabList()" class="w-full px-3.5 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                        <option value="all">Tất cả (Có & Chưa có ảnh)</option>
+                        <option value="has-image">Đã có ảnh minh họa</option>
+                        <option value="no-image">Chưa có ảnh minh họa</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Vocab Grid -->
+            <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <!-- Cards rendered via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: SMART FLASHCARD REVIEW ==================== -->
+        <section id="tab-review" class="tab-content hidden max-w-3xl mx-auto space-y-6">
+            <!-- Review Controls -->
+            <div class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <select id="review-level-select" onchange="initReviewSession()" class="px-3.5 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                        <option value="all">Tất cả HSK 1 - 4B</option>
+                        <option value="1">HSK 1</option>
+                        <option value="2">HSK 2</option>
+                        <option value="3">HSK 3</option>
+                        <option value="4A">HSK 4A</option>
+                        <option value="4B">HSK 4B</option>
+                    </select>
+                    <select id="review-mode-select" onchange="initReviewSession()" class="px-3.5 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                        <option value="due">Cần ôn tập / Chưa thuộc</option>
+                        <option value="all">Ôn tất cả từ</option>
+                    </select>
+                    <select id="speech-rate-select" class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs font-medium text-gray-700" title="Tốc độ đọc tiếng Trung">
+                        <option value="0.85">Tốc độ: Chuẩn (0.85x)</option>
+                        <option value="0.6">Tốc độ: Chậm (0.6x)</option>
+                        <option value="1.05">Tốc độ: Nhanh (1.05x)</option>
+                    </select>
+                </div>
+                <div class="text-sm font-semibold text-gray-600 bg-amber-50 px-3.5 py-1.5 rounded-xl border border-amber-200">
+                    Thẻ: <span id="review-counter" class="text-crimson-600">0 / 0</span>
+                </div>
+            </div>
+
+            <!-- Flashcard Container -->
+            <div id="flashcard-area" class="relative">
+                <div class="perspective-1000 w-full h-[440px] sm:h-[460px] cursor-pointer" onclick="flipFlashcard()">
+                    <div id="flashcard-inner" class="relative w-full h-full transform-style-3d shadow-xl rounded-3xl">
+                        
+                        <!-- FRONT OF CARD -->
+                        <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border-2 border-amber-100 p-6 sm:p-8 flex flex-col justify-between">
+                            <div class="flex justify-between items-center">
+                                <span id="fc-level-badge" class="px-3 py-1 bg-crimson-100 text-crimson-700 text-xs font-bold rounded-full">HSK 1</span>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="event.stopPropagation(); openEditWordModal(currentReviewWord.id)" class="w-9 h-9 rounded-full bg-gray-100 hover:bg-amber-100 text-gray-600 hover:text-amber-700 flex items-center justify-center transition" title="Thêm/Sửa ảnh cho từ này">
+                                        <i class="fas fa-camera"></i>
+                                    </button>
+                                    <button onclick="event.stopPropagation(); speakChinese(currentReviewWord.hanzi)" class="w-10 h-10 rounded-full bg-crimson-50 hover:bg-crimson-100 text-crimson-600 flex items-center justify-center transition" title="Nghe phát âm">
+                                        <i class="fas fa-volume-up text-lg"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="flex-1 flex flex-col items-center justify-center text-center my-2">
+                                <!-- Optional Image Hint on Front -->
+                                <div id="fc-front-img-wrap" class="mb-4 hidden">
+                                    <img id="fc-front-img" src="" alt="Minh họa" class="w-32 h-32 sm:w-36 sm:h-36 object-cover rounded-2xl shadow-md border border-gray-100 mx-auto">
+                                </div>
+                                <h2 id="fc-hanzi" class="font-chinese text-6xl sm:text-7xl font-bold text-gray-900 tracking-wide mb-3">你好</h2>
+                                <button onclick="event.stopPropagation(); toggleHintPinyin()" id="fc-pinyin-hint-btn" class="text-xs text-gray-400 hover:text-crimson-600 underline">
+                                    Hiện gợi ý Pinyin
+                                </button>
+                                <p id="fc-front-pinyin" class="text-xl text-crimson-600 font-medium mt-1 hidden">nǐ hǎo</p>
+                            </div>
+
+                            <div class="text-center text-xs text-gray-400 flex items-center justify-center gap-1.5">
+                                <i class="fas fa-sync-alt"></i> Chạm vào thẻ để lật xem nghĩa & ví dụ
+                            </div>
+                        </div>
+
+                        <!-- BACK OF CARD -->
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-b from-white to-amber-50/50 rounded-3xl border-2 border-crimson-200 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
+                            <div class="flex justify-between items-start border-b border-gray-100 pb-4">
+                                <div class="flex items-center gap-4">
+                                    <img id="fc-back-img" src="" alt="" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-gray-200 shadow-sm hidden">
+                                    <div>
+                                        <div class="flex items-baseline gap-2.5">
+                                            <h3 id="fc-back-hanzi" class="font-chinese text-3xl sm:text-4xl font-bold text-gray-900">你好</h3>
+                                            <span id="fc-back-pinyin" class="text-lg sm:text-xl font-semibold text-crimson-600">nǐ hǎo</span>
+                                        </div>
+                                        <div class="flex items-center gap-2 mt-1">
+                                            <span id="fc-pos" class="px-2 py-0.5 bg-gray-200 text-gray-700 text-xs rounded font-medium">Đại từ</span>
+                                            <p id="fc-meaning" class="text-lg sm:text-xl font-bold text-gray-800">Xin chào</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button onclick="event.stopPropagation(); speakChinese(currentReviewWord.hanzi)" class="w-10 h-10 rounded-full bg-crimson-600 text-white hover:bg-crimson-700 flex items-center justify-center shadow-sm shrink-0">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+
+                            <!-- Example Box -->
+                            <div class="my-auto bg-white p-4 sm:p-5 rounded-2xl border border-amber-200/70 shadow-sm space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Câu ví dụ thực tế</span>
+                                    <button onclick="event.stopPropagation(); speakChinese(currentReviewWord.exampleHanzi)" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 px-2.5 py-1 rounded-lg font-medium flex items-center gap-1 transition">
+                                        <i class="fas fa-volume-up"></i> Nghe câu
+                                    </button>
+                                </div>
+                                <p id="fc-ex-hanzi" class="font-chinese text-xl sm:text-2xl font-medium text-gray-900">你好，很高兴认识你！</p>
+                                <p id="fc-ex-pinyin" class="text-sm text-crimson-600 font-medium">Nǐ hǎo, hěn gāoxìng rènshi nǐ!</p>
+                                <p id="fc-ex-vi" class="text-sm sm:text-base text-gray-600 italic">Xin chào, rất vui được làm quen với bạn!</p>
+                            </div>
+
+                            <div class="text-center text-xs text-gray-400 pt-2">
+                                Đánh giá mức độ ghi nhớ bên dưới để chuyển thẻ tiếp theo
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- SRS Rating Buttons -->
+                <div class="mt-6 grid grid-cols-4 gap-2.5 sm:gap-4">
+                    <button onclick="rateFlashcard('new')" class="py-3 px-2 bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 rounded-2xl font-semibold text-xs sm:text-sm transition flex flex-col items-center gap-1">
+                        <span class="text-base sm:text-lg">😵</span>
+                        <span>Quên rồi</span>
+                    </button>
+                    <button onclick="rateFlashcard('learning')" class="py-3 px-2 bg-orange-50 hover:bg-orange-100 border border-orange-200 text-orange-700 rounded-2xl font-semibold text-xs sm:text-sm transition flex flex-col items-center gap-1">
+                        <span class="text-base sm:text-lg">🤔</span>
+                        <span>Hơi khó</span>
+                    </button>
+                    <button onclick="rateFlashcard('learning_good')" class="py-3 px-2 bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 rounded-2xl font-semibold text-xs sm:text-sm transition flex flex-col items-center gap-1">
+                        <span class="text-base sm:text-lg">🙂</span>
+                        <span>Nhớ tốt</span>
+                    </button>
+                    <button onclick="rateFlashcard('mastered')" class="py-3 px-2 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 rounded-2xl font-semibold text-xs sm:text-sm transition flex flex-col items-center gap-1">
+                        <span class="text-base sm:text-lg">🤩</span>
+                        <span>Đã thuộc</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Empty Review State -->
+            <div id="review-empty" class="hidden bg-white rounded-3xl p-10 text-center border border-gray-100 shadow-sm space-y-4">
+                <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto">
+                    <i class="fas fa-check-double"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900">Tuyệt vời! Bạn đã ôn hết từ trong mục này</h3>
+                <p class="text-gray-500 max-w-md mx-auto">Bạn có thể chọn chế độ "Ôn tất cả từ" hoặc chuyển sang cấp độ HSK cao hơn để tiếp tục chinh phục.</p>
+                <button onclick="document.getElementById('review-mode-select').value='all'; initReviewSession();" class="px-6 py-2.5 bg-crimson-600 text-white font-semibold rounded-xl hover:bg-crimson-700 transition">
+                    Ôn lại toàn bộ thẻ
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: QUICK QUIZ ==================== -->
+        <section id="tab-quiz" class="tab-content hidden max-w-3xl mx-auto space-y-6">
+            <!-- Quiz Setup / Header -->
+            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-3">
+                    <select id="quiz-level" onchange="startQuickQuiz()" class="px-3.5 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                        <option value="all">Cấp độ: Tất cả HSK 1-4B</option>
+                        <option value="1">Cấp độ: HSK 1</option>
+                        <option value="2">Cấp độ: HSK 2</option>
+                        <option value="3">Cấp độ: HSK 3</option>
+                        <option value="4A">Cấp độ: HSK 4A</option>
+                        <option value="4B">Cấp độ: HSK 4B</option>
+                    </select>
+                    <select id="quiz-type" onchange="startQuickQuiz()" class="px-3.5 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                        <option value="mixed">Dạng bài: Tổng hợp ngẫu nhiên</option>
+                        <option value="hanzi-to-vi">Nhìn Chữ Hán / Ảnh -> Chọn Nghĩa</option>
+                        <option value="listen-to-hanzi">Nghe Phát Âm -> Chọn Chữ Hán</option>
+                        <option value="vi-to-hanzi">Nhìn Nghĩa Việt / Ảnh -> Chọn Chữ Hán</option>
+                    </select>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1.5 bg-emerald-50 text-emerald-700 font-bold rounded-xl text-sm border border-emerald-200">
+                        Điểm: <span id="quiz-score">0</span>
+                    </span>
+                    <button onclick="startQuickQuiz()" class="p-2 text-gray-500 hover:text-crimson-600 rounded-xl hover:bg-gray-100" title="Làm mới câu hỏi">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Card -->
+            <div id="quiz-container" class="bg-white rounded-3xl border border-gray-100 shadow-lg p-6 sm:p-8 space-y-6">
+                <div class="flex justify-between items-center text-xs font-bold text-gray-400 uppercase tracking-wider">
+                    <span id="quiz-q-type-label">Nhìn chữ Hán chọn nghĩa đúng</span>
+                    <span id="quiz-q-progress">Câu 1 / 10</span>
+                </div>
+
+                <!-- Question Prompt -->
+                <div id="quiz-prompt-area" class="text-center py-4 space-y-3">
+                    <!-- Dynamic prompt -->
+                </div>
+
+                <!-- Options Grid -->
+                <div id="quiz-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <!-- Dynamic options -->
+                </div>
+
+                <!-- Feedback & Next -->
+                <div id="quiz-feedback" class="hidden p-4 rounded-2xl flex items-center justify-between">
+                    <div id="quiz-feedback-text" class="font-medium text-sm"></div>
+                    <button onclick="nextQuizQuestion()" class="px-5 py-2 bg-gray-900 text-white text-sm font-semibold rounded-xl hover:bg-gray-800 transition">
+                        Câu tiếp theo <i class="fas fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Summary -->
+            <div id="quiz-summary" class="hidden bg-white rounded-3xl border border-gray-100 shadow-lg p-8 text-center space-y-5">
+                <div class="w-20 h-20 rounded-full bg-gold-100 text-gold-600 flex items-center justify-center text-4xl mx-auto">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900">Hoàn thành bài kiểm tra nhanh!</h3>
+                <p class="text-gray-600">Bạn trả lời đúng <span id="quiz-final-score" class="font-bold text-crimson-600 text-xl">8/10</span> câu hỏi.</p>
+                <button onclick="startQuickQuiz()" class="px-6 py-3 bg-crimson-600 hover:bg-crimson-700 text-white font-semibold rounded-xl shadow-md transition">
+                    Luyện tập lượt mới
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: MOCK HSK EXAM ==================== -->
+        <section id="tab-exam" class="tab-content hidden max-w-4xl mx-auto space-y-6">
+            <!-- Exam Lobby (Start Screen) -->
+            <div id="exam-lobby" class="bg-white rounded-3xl border border-gray-100 shadow-sm p-5 sm:p-8 lg:p-10 space-y-6 sm:space-y-8">
+                <div class="text-center max-w-xl mx-auto space-y-2.5">
+                    <span class="inline-block px-3 py-1 bg-crimson-100 text-crimson-700 rounded-full text-xs font-bold uppercase tracking-wider">Phòng Thi Mô Phỏng HSK 3.0</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Chọn Cấp Độ Thi Thử</h2>
+                    <p class="text-sm sm:text-base text-gray-500">Đề thi gồm Phần I (Nghe hiểu) và Phần II (Đọc hiểu) có tính giờ tự động và chấm điểm chuẩn thang 200.</p>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+                    <div onclick="selectExamLevel('1')" class="exam-level-card cursor-pointer border-2 border-crimson-600 bg-crimson-50/40 rounded-2xl p-4 text-center transition hover:shadow-md active:scale-95" data-level="1">
+                        <div class="font-chinese text-lg sm:text-xl font-bold text-crimson-700 mb-1">HSK 一级</div>
+                        <div class="font-bold text-gray-900 text-sm">Cấp độ HSK 1</div>
+                        <p class="text-xs text-gray-500 mt-1">15 câu • 15 phút</p>
+                    </div>
+                    <div onclick="selectExamLevel('2')" class="exam-level-card cursor-pointer border-2 border-gray-200 hover:border-crimson-300 rounded-2xl p-4 text-center transition hover:shadow-md active:scale-95" data-level="2">
+                        <div class="font-chinese text-lg sm:text-xl font-bold text-crimson-700 mb-1">HSK 二级</div>
+                        <div class="font-bold text-gray-900 text-sm">Cấp độ HSK 2</div>
+                        <p class="text-xs text-gray-500 mt-1">15 câu • 15 phút</p>
+                    </div>
+                    <div onclick="selectExamLevel('3')" class="exam-level-card cursor-pointer border-2 border-gray-200 hover:border-crimson-300 rounded-2xl p-4 text-center transition hover:shadow-md active:scale-95" data-level="3">
+                        <div class="font-chinese text-lg sm:text-xl font-bold text-crimson-700 mb-1">HSK 三级</div>
+                        <div class="font-bold text-gray-900 text-sm">Cấp độ HSK 3</div>
+                        <p class="text-xs text-gray-500 mt-1">20 câu • 20 phút</p>
+                    </div>
+                    <div onclick="selectExamLevel('4A')" class="exam-level-card cursor-pointer border-2 border-gray-200 hover:border-crimson-300 rounded-2xl p-4 text-center transition hover:shadow-md active:scale-95" data-level="4A">
+                        <div class="font-chinese text-lg sm:text-xl font-bold text-crimson-700 mb-1">HSK 四级 A</div>
+                        <div class="font-bold text-gray-900 text-sm">Cấp độ HSK 4A</div>
+                        <p class="text-xs text-gray-500 mt-1">20 câu • 20 phút</p>
+                    </div>
+                    <div onclick="selectExamLevel('4B')" class="exam-level-card col-span-2 sm:col-span-1 cursor-pointer border-2 border-gray-200 hover:border-crimson-300 rounded-2xl p-4 text-center transition hover:shadow-md active:scale-95" data-level="4B">
+                        <div class="font-chinese text-lg sm:text-xl font-bold text-crimson-700 mb-1">HSK 四级 B</div>
+                        <div class="font-bold text-gray-900 text-sm">Cấp độ HSK 4B</div>
+                        <p class="text-xs text-gray-500 mt-1">20 câu • 20 phút</p>
+                    </div>
+                </div>
+
+                <div class="text-center pt-2">
+                    <button onclick="startMockExam()" class="w-full sm:w-auto px-8 py-3.5 bg-crimson-600 hover:bg-crimson-700 text-white font-bold rounded-2xl shadow-lg shadow-crimson-600/25 transition text-base inline-flex items-center justify-center gap-2.5 active:scale-95">
+                        <i class="fas fa-play-circle text-xl"></i> Bắt đầu làm bài thi ngay
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Exam Room -->
+            <div id="exam-room" class="hidden space-y-5">
+                <!-- Sticky Exam Top Bar -->
+                <div class="bg-white/95 backdrop-blur p-3.5 sm:p-4 rounded-2xl border border-gray-200 shadow-md flex flex-wrap items-center justify-between gap-2.5 sticky top-[104px] md:top-16 z-30">
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <span id="exam-room-title" class="px-2.5 sm:px-3 py-1 bg-crimson-600 text-white text-xs font-bold rounded-lg">HSK 1</span>
+                        <span class="text-xs sm:text-sm font-semibold text-gray-700">Đã làm: <span id="exam-answered-count" class="text-crimson-600 font-bold">0</span>/<span id="exam-total-count">15</span></span>
+                    </div>
+                    <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+                        <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl font-mono text-sm sm:text-base font-bold text-amber-800">
+                            <i class="fas fa-stopwatch text-amber-600"></i>
+                            <span id="exam-timer">15:00</span>
+                        </div>
+                        <button onclick="submitMockExam()" class="px-3.5 sm:px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition active:scale-95">
+                            Nộp bài
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Questions List -->
+                <div id="exam-questions-list" class="space-y-4 sm:space-y-5">
+                    <!-- Rendered dynamically -->
+                </div>
+
+                <!-- Bottom Submit Button for Mobile/Tablet convenience -->
+                <div class="pt-2 pb-6 text-center">
+                    <button onclick="submitMockExam()" class="w-full sm:w-auto px-8 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-2xl shadow-lg transition text-base">
+                        <i class="fas fa-paper-plane mr-2"></i> Hoàn thành & Nộp bài thi
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exam Results -->
+            <div id="exam-results" class="hidden bg-white rounded-3xl border border-gray-100 shadow-lg p-5 sm:p-8 space-y-6">
+                <div class="text-center border-b border-gray-100 pb-6 space-y-3">
+                    <div id="exam-pass-badge" class="inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-emerald-100 text-emerald-700">
+                        ĐẠT CHỨNG CHỈ HSK
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Kết Quả Bài Thi Thử</h2>
+                    <div class="grid grid-cols-2 max-w-md mx-auto gap-3 sm:gap-6 pt-2">
+                        <div class="bg-gray-50 px-4 sm:px-6 py-3 rounded-2xl">
+                            <div class="text-xs text-gray-500">Tổng điểm</div>
+                            <div id="exam-final-points" class="text-2xl sm:text-3xl font-bold text-crimson-600">180 / 200</div>
+                        </div>
+                        <div class="bg-gray-50 px-4 sm:px-6 py-3 rounded-2xl">
+                            <div class="text-xs text-gray-500">Số câu đúng</div>
+                            <div id="exam-final-correct" class="text-2xl sm:text-3xl font-bold text-emerald-600">14 / 15</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="font-bold text-lg text-gray-900">Chi tiết đáp án & Giải thích</h3>
+                    <div id="exam-review-list" class="space-y-3">
+                        <!-- Detailed explanations -->
+                    </div>
+                </div>
+
+                <div class="text-center pt-4">
+                    <button onclick="resetExamLobby()" class="w-full sm:w-auto px-6 py-3 bg-gray-900 hover:bg-gray-800 text-white font-semibold rounded-xl transition">
+                        Quay lại chọn đề thi khác
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MODAL: ADD / EDIT WORD & IMAGE ==================== -->
+    <div id="word-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 space-y-5">
+            <div class="flex justify-between items-center border-b border-gray-100 pb-3">
+                <h3 id="word-modal-title" class="text-xl font-bold text-gray-900">Thêm từ vựng & Hình ảnh</h3>
+                <button onclick="closeWordModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <form id="word-form" onsubmit="saveWordForm(event)" class="space-y-4">
+                <input type="hidden" id="edit-word-id">
+                
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Cấp độ HSK *</label>
+                        <select id="form-level" required class="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm">
+                            <option value="1">HSK 1 (3.0)</option>
+                            <option value="2">HSK 2 (3.0)</option>
+                            <option value="3">HSK 3 (3.0)</option>
+                            <option value="4A">HSK 4A (3.0)</option>
+                            <option value="4B">HSK 4B (3.0)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Loại từ</label>
+                        <input type="text" id="form-pos" placeholder="VD: Danh từ, Động từ..." class="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Chữ Hán (Hanzi) *</label>
+                        <input type="text" id="form-hanzi" required placeholder="VD: 苹果" class="w-full px-3 py-2 border border-gray-300 rounded-xl text-lg font-chinese">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Phiên âm (Pinyin) *</label>
+                        <input type="text" id="form-pinyin" required placeholder="VD: píngguǒ" class="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1">Nghĩa tiếng Việt *</label>
+                    <input type="text" id="form-meaning" required placeholder="VD: Quả táo" class="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm">
+                </div>
+
+                <!-- Image Upload / URL Section -->
+                <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-bold text-amber-900 uppercase tracking-wider">
+                            <i class="fas fa-image mr-1"></i> Hình ảnh minh họa sinh động
+                        </label>
+                        <button type="button" onclick="autoFindImageForForm()" class="px-2.5 py-1 bg-amber-500 hover:bg-amber-600 text-white rounded-lg text-xs font-semibold shadow-sm flex items-center gap-1 transition">
+                            <i class="fas fa-magic"></i> Tìm ảnh tự động
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <div class="w-20 h-20 rounded-xl bg-white border border-dashed border-gray-300 flex items-center justify-center overflow-hidden shrink-0">
+                            <img id="form-img-preview" src="" alt="" class="w-full h-full object-cover hidden">
+                            <i id="form-img-placeholder" class="fas fa-camera text-gray-400 text-xl"></i>
+                        </div>
+                        <div class="flex-1 space-y-2">
+                            <label class="cursor-pointer inline-flex items-center gap-2 px-3 py-1.5 bg-white border border-gray-300 hover:bg-gray-50 rounded-lg text-xs font-semibold text-gray-700 shadow-sm">
+                                <i class="fas fa-upload text-crimson-600"></i> Tải ảnh từ máy tính
+                                <input type="file" id="form-img-file" accept="image/*" onchange="handleImageFileUpload(event)" class="hidden">
+                            </label>
+                            <input type="url" id="form-img-url" oninput="handleImageUrlInput(this.value)" placeholder="Hoặc dán đường dẫn (URL) ảnh..." class="w-full px-3 py-1.5 bg-white border border-gray-300 rounded-lg text-xs">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example Sentence -->
+                <div class="space-y-2 pt-1">
+                    <label class="block text-xs font-semibold text-gray-700">Câu ví dụ minh họa</label>
+                    <input type="text" id="form-ex-hanzi" placeholder="Câu chữ Hán (VD: 我喜欢吃苹果。)" class="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm font-chinese">
+                    <input type="text" id="form-ex-pinyin" placeholder="Pinyin câu ví dụ (VD: Wǒ xǐhuan chī píngguǒ.)" class="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm">
+                    <input type="text" id="form-ex-vi" placeholder="Dịch nghĩa tiếng Việt (VD: Tôi thích ăn táo.)" class="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm">
+                </div>
+
+                <div class="flex justify-end gap-2.5 pt-3 border-t border-gray-100">
+                    <button type="button" onclick="closeWordModal()" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-xl text-sm">Hủy</button>
+                    <button type="submit" class="px-5 py-2 bg-crimson-600 hover:bg-crimson-700 text-white font-semibold rounded-xl text-sm shadow-sm">Lưu từ vựng</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: IMPORT EXCEL / CSV ==================== -->
+    <div id="import-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl p-6 space-y-5">
+            <div class="flex justify-between items-center border-b border-gray-100 pb-3">
+                <h3 class="text-xl font-bold text-gray-900"><i class="fas fa-file-excel text-emerald-600 mr-2"></i>Nhập Từ Vựng HSK Từ Excel / CSV</h3>
+                <button onclick="closeImportModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4 text-sm text-gray-600">
+                <p>Hỗ trợ tải trực tiếp các file <strong>.xlsx, .xlsm, .xls, .csv</strong> (tự động nhận diện file <code>HSK 1 3.0 ISEUL.xlsx</code>, <code>HSK 2</code>, <code>HSK 3</code>, <code>HSK 4A</code>, <code>HSK 4B</code> và tự động gán hình ảnh minh họa).</p>
+                
+                <div class="bg-gray-50 p-3.5 rounded-xl border border-gray-200 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-semibold text-gray-800">Cấp độ mặc định (tự đổi theo tên file):</span>
+                        <select id="import-default-level" class="px-3 py-1 bg-white border border-gray-300 rounded-lg text-sm font-semibold">
+                            <option value="1">HSK 1</option>
+                            <option value="2">HSK 2</option>
+                            <option value="3">HSK 3</option>
+                            <option value="4A">HSK 4A</option>
+                            <option value="4B">HSK 4B</option>
+                        </select>
+                    </div>
+                    <label class="flex items-center gap-2 text-xs text-gray-700 font-medium pt-1 cursor-pointer">
+                        <input type="checkbox" id="import-auto-image" checked class="accent-emerald-600 w-4 h-4">
+                        <span>Tự động tìm và gắn ảnh minh họa sinh động cho toàn bộ từ vựng trong file</span>
+                    </label>
+                </div>
+                    <p class="text-xs text-gray-500">Hệ thống tự động nhận diện các cột chứa: Chữ Hán, Pinyin, Nghĩa tiếng Việt, Loại từ, Ví dụ.</p>
+                </div>
+
+                <label class="border-2 border-dashed border-emerald-300 hover:border-emerald-500 bg-emerald-50/40 rounded-2xl p-8 flex flex-col items-center justify-center cursor-pointer transition text-center">
+                    <i class="fas fa-cloud-upload-alt text-4xl text-emerald-600 mb-2"></i>
+                    <span class="font-bold text-gray-800">Bấm để chọn một hoặc nhiều file Excel (.xlsx, .xlsm)</span>
+                    <span class="text-xs text-gray-500 mt-1">Có thể chọn cùng lúc tất cả file HSK 1, 2, 3, 4A, 4B để nhập hàng loạt</span>
+                    <input type="file" multiple accept=".xlsx,.xlsm,.xls,.csv" onchange="handleSpreadsheetImport(event)" class="hidden">
+                </label>
+
+                <div class="border-t border-gray-100 pt-3">
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Hoặc dán nhanh danh sách từ (Mỗi dòng: Chữ Hán | Pinyin | Nghĩa):</label>
+                    <textarea id="bulk-paste-area" rows="3" placeholder="爱 | ài | Yêu, thích&#10;八 | bā | Số tám&#10;爸爸 | bàba | Bố, cha" class="w-full p-3 border border-gray-300 rounded-xl text-xs font-mono"></textarea>
+                    <button onclick="handleBulkTextImport()" class="mt-2 px-4 py-2 bg-gray-800 hover:bg-gray-900 text-white text-xs font-semibold rounded-xl">
+                        Thêm từ văn bản đã dán
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== KHO TỪ VỰNG CHUẨN HSK 1 - 4B (3.0 ISEUL) KÈM ẢNH MINH HỌA ====================
+        // Bộ từ điển ánh xạ chủ đề -> Ảnh minh họa chất lượng cao (Unsplash & SVG nghệ thuật)
+        const TOPIC_IMAGE_BANK = [
+            { keys: ['chào', 'xin chào', 'hello', '你好', '您好', 'gặp'], url: 'https://images.unsplash.com/photo-1516534775068-ba3e7458af70?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['cảm ơn', 'thank', '谢谢', '感谢'], url: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['xin lỗi', 'sorry', '对不起', '抱歉'], url: 'https://images.unsplash.com/photo-1516585427167-9f4af9627e6c?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['tạm biệt', 'goodbye', '再见', '拜拜'], url: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['táo', 'apple', '苹果'], url: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['hoa quả', 'trái cây', 'fruit', '水果', 'chuối', 'cam', 'dưa'], url: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['nước', 'uống', 'water', 'drink', '水', '喝', 'trà', '茶', 'cà phê', '咖啡'], url: 'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['cơm', 'ăn', 'food', 'eat', '饭', '吃', 'món ăn', '菜', 'bánh', 'mì'], url: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['học', 'sách', 'đọc', 'study', 'book', '学', '书', '读', 'trường', '校', 'sinh viên', 'giáo viên', '老师', '学生'], url: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['mèo', 'cat', '猫'], url: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['chó', 'dog', '狗'], url: 'https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['gia đình', 'nhà', 'bố', 'mẹ', 'anh', 'chị', 'em', 'con', 'family', 'home', '家', '爸', '妈', '哥', '姐', '弟', '妹', '儿子', '女儿'], url: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['tiền', 'mua', 'bán', 'đắt', 'rẻ', 'cửa hàng', 'siêu thị', 'money', 'buy', 'shop', '钱', '买', '卖', '商店', '超市', '块'], url: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['thời gian', 'giờ', 'phút', 'ngày', 'tháng', 'năm', 'hôm nay', 'ngày mai', 'hôm qua', 'time', 'clock', '时间', '点', '分', '年', '月', '日', '今天', '明天', '昨天', '现在'], url: 'https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['thời tiết', 'mưa', 'nắng', 'lạnh', 'nóng', 'gió', 'tuyết', 'weather', 'rain', '天气', '下雨', '冷', '热', '风', '雪'], url: 'https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['bệnh viện', 'bác sĩ', 'ốm', 'thuốc', 'sức khỏe', 'hospital', 'doctor', 'health', '医院', '医生', '生病', '药', '身体', '健康'], url: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['du lịch', 'máy bay', 'sân bay', 'khách sạn', 'phong cảnh', 'travel', 'plane', '旅游', '飞机', '机场', '宾馆', '酒店', '风景'], url: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['xe', 'tàu', 'đường', 'đi', 'lái xe', 'car', 'train', 'subway', '车', '地铁', '路', '走', '开', '出租车', '公共汽车'], url: 'https://images.unsplash.com/photo-1517732306149-e8f829eb588a?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['thể thao', 'chạy', 'bóng', 'bơi', 'tập', 'sport', 'run', 'ball', '运动', '跑步', '球', '游泳', '锻炼'], url: 'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['công việc', 'làm việc', 'công ty', 'giám đốc', 'đồng nghiệp', 'work', 'office', 'company', '工作', '公司', '经理', '同事', '上班'], url: 'https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['điện thoại', 'máy tính', 'mạng', 'internet', 'tivi', 'phone', 'computer', '手机', '电脑', '电视', '网络', '上网'], url: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['quần áo', 'mặc', 'giày', 'mũ', 'màu', 'đẹp', 'clothes', 'wear', 'color', '衣服', '穿', '鞋', '颜色', '漂亮'], url: 'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['môi trường', 'cây', 'hoa', 'rừng', 'biển', 'núi', 'tự nhiên', 'nature', 'environment', '环境', '树', '花', '山', '海', '自然', '保护'], url: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['vui', 'cười', 'hạnh phúc', 'hài lòng', 'yêu', 'thích', 'happy', 'love', '高兴', '快乐', '笑', '幸福', '满意', '爱', '喜欢'], url: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['buồn', 'khóc', 'lo lắng', 'sợ', 'tức giận', 'sad', 'worry', '难过', '哭', '担心', '害怕', '生气'], url: 'https://images.unsplash.com/photo-1493836512294-502baa1986e2?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['âm nhạc', 'hát', 'nhảy', 'phim', 'nghệ thuật', 'vẽ', 'music', 'movie', 'art', '音乐', '唱歌', '跳舞', '电影', '艺术', '画'], url: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['bạn bè', 'giúp đỡ', 'cùng nhau', 'friend', 'help', '朋友', '帮助', '一起', '认识'], url: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['thành công', 'cố gắng', 'kiên trì', 'mục tiêu', 'kinh nghiệm', 'success', 'effort', '成功', '努力', '坚持', '经验', '决定', '计划'], url: 'https://images.unsplash.com/photo-1519834785169-98be25ec3f84?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['văn hóa', 'lịch sử', 'truyền thống', 'trung quốc', 'culture', 'history', '文化', '历史', '传统', '中国', '北京'], url: 'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=450&q=80' },
+            { keys: ['kinh tế', 'xã hội', 'phát triển', 'khoa học', 'công nghệ', 'economy', 'science', '经济', '社会', '发展', '科学', '技术'], url: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=450&q=80' }
+        ];
+
+        // Tạo ảnh minh họa SVG sắc nét theo phong cách thẻ học Hán ngữ khi từ trừu tượng không trùng ảnh chụp
+        function generateSmartIllustrationUrl(hanzi, pinyin, meaning, level) {
+            const textToSearch = `${hanzi} ${meaning}`.toLowerCase();
+            for (const item of TOPIC_IMAGE_BANK) {
+                if (item.keys.some(k => textToSearch.includes(k))) {
+                    return item.url;
+                }
+            }
+
+            const palettes = {
+                '1': ['#dc2626', '#f59e0b'],
+                '2': ['#0284c7', '#38bdf8'],
+                '3': ['#059669', '#34d399'],
+                '4A': ['#7c3aed', '#a78bfa'],
+                '4B': ['#d97706', '#fbbf24']
+            };
+            const [c1, c2] = palettes[String(level)] || palettes['1'];
+            const safeHanzi = String(hanzi || '汉').replace(/[<>&'"]/g, '');
+            const safePinyin = String(pinyin || '').replace(/[<>&'"]/g, '');
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+                <defs>
+                    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="${c1}"/>
+                        <stop offset="100%" stop-color="${c2}"/>
+                    </linearGradient>
+                </defs>
+                <rect width="400" height="300" fill="url(#g)"/>
+                <circle cx="340" cy="50" r="70" fill="rgba(255,255,255,0.12)"/>
+                <circle cx="60" cy="260" r="90" fill="rgba(255,255,255,0.1)"/>
+                <text x="200" y="155" font-family="sans-serif" font-size="68" font-weight="bold" fill="#ffffff" text-anchor="middle">${safeHanzi}</text>
+                <text x="200" y="205" font-family="sans-serif" font-size="24" fill="rgba(255,255,255,0.92)" text-anchor="middle">${safePinyin}</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        // Kho 300 từ vựng chuẩn HSK 1 (3.0) từ file PDF của bạn + các từ tiêu biểu HSK 2, 3, 4A, 4B
+        const HSK1_300_COMPACT = [
+            ["爱","ài","Yêu, thích"],["八","bā","Tám (8)"],["爸爸","bàba","Bố, ba, cha"],["吧","ba","Nhé"],["白天","báitiān","Ban ngày"],
+            ["百","bǎi","Trăm (100)"],["半","bàn","Rưỡi, một nửa"],["包子","bāozi","Bánh bao"],["杯子","bēizi","Cái cốc"],["本","běn","Quyển, cuốn"],
+            ["边","biān","Bên, phía"],["病","bìng","Bệnh, ốm"],["不","bù","Không"],["不客气","bú kèqi","Không có gì"],["不要","búyào","Đừng, không muốn"],
+            ["菜","cài","Món ăn, rau"],["茶","chá","Trà, chè"],["唱","chàng","Hát"],["超市","chāoshì","Siêu thị"],["车","chē","Xe, xe cộ"],
+            ["吃","chī","Ăn"],["出租车","chūzūchē","Xe taxi"],["穿","chuān","Mặc"],["打电话","dǎ diànhuà","Gọi điện thoại"],["大","dà","To, lớn"],
+            ["大家","dàjiā","Mọi người"],["大学","dàxué","Trường đại học"],["大学生","dàxuéshēng","Sinh viên đại học"],["到","dào","Đến, tới"],["的","de","Của"],
+            ["第","dì","Thứ"],["弟弟","dìdi","Em trai"],["点","diǎn","Giờ, điểm"],["店","diàn","Cửa hàng"],["电话","diànhuà","Điện thoại"],
+            ["电脑","diànnǎo","Máy tính"],["电视","diànshì","Tivi"],["电影","diànyǐng","Phim điện ảnh"],["电影院","diànyǐngyuàn","Rạp chiếu phim"],["东西","dōngxi","Đồ vật, đồ đạc"],
+            ["都","dōu","Đều, tất cả"],["读","dú","Đọc"],["读书","dúshū","Đọc sách"],["对","duì","Đúng"],["对不起","duìbuqǐ","Xin lỗi"],
+            ["多","duō","Nhiều"],["多少","duōshao","Bao nhiêu"],["儿子","érzi","Con trai"],["二","èr","Hai (2)"],["饭","fàn","Cơm, bữa ăn"],
+            ["饭店","fàndiàn","Nhà hàng"],["房间","fángjiān","Căn phòng"],["非常","fēicháng","Vô cùng, rất"],["飞机","fēijī","Máy bay"],["分","fēn","Phút / Chia"],
+            ["分钟","fēnzhōng","Phút"],["高兴","gāoxìng","Vui vẻ"],["歌","gē","Bài hát"],["哥哥","gēge","Anh trai"],["个","gè","Cái, con, người"],
+            ["给","gěi","Cho"],["公司","gōngsī","Công ty"],["工作","gōngzuò","Làm việc"],["狗","gǒu","Con chó"],["贵","guì","Đắt, mắc"],
+            ["国","guó","Đất nước"],["还","hái","Vẫn, còn"],["孩子","háizi","Đứa trẻ"],["汉语","Hànyǔ","Tiếng Hán"],["汉字","Hànzì","Chữ Hán"],
+            ["好","hǎo","Tốt, đẹp, khỏe"],["好吃","hǎochī","Ngon (đồ ăn)"],["好看","hǎokàn","Đẹp, hay (khi nhìn)"],["好听","hǎotīng","Hay (khi nghe)"],["好玩儿","hǎowánr","Vui, thú vị"],
+            ["号","hào","Ngày, số"],["喝","hē","Uống"],["和","hé","Và, cùng với"],["很","hěn","Rất"],["后","hòu","Sau, phía sau"],
+            ["回","huí","Về, quay lại / lần"],["会","huì","Biết, sẽ"],["火车","huǒchē","Tàu hỏa, xe lửa"],["鸡蛋","jīdàn","Trứng gà"],["几","jǐ","Mấy, vài"],
+            ["家","jiā","Nhà"],["家人","jiārén","Người nhà"],["见","jiàn","Gặp, thấy"],["件","jiàn","Chiếc, kiện"],["饺子","jiǎozi","Sủi cảo"],
+            ["叫","jiào","Gọi, tên là"],["姐姐","jiějie","Chị gái"],["今年","jīnnián","Năm nay"],["今天","jīntiān","Hôm nay"],["九","jiǔ","Chín (9)"],
+            ["觉得","juéde","Cảm thấy"],["开","kāi","Mở, lái (xe)"],["开车","kāichē","Lái xe"],["看","kàn","Nhìn, xem, đọc"],["看病","kànbìng","Khám bệnh"],
+            ["看见","kànjiàn","Nhìn thấy"],["可以","kěyǐ","Có thể / Được"],["课","kè","Bài học, tiết học"],["口","kǒu","Miệng / Người"],["块","kuài","Miếng / Đồng"],
+            ["来","lái","Đến, tới"],["老师","lǎoshī","Giáo viên"],["了","le","Rồi"],["冷","lěng","Lạnh"],["里","lǐ","Trong"],
+            ["两","liǎng","Hai (số lượng)"],["零","líng","Không (0)"],["六","liù","Sáu (6)"],["妈妈","māma","Mẹ"],["吗","ma","Không?"],
+            ["买","mǎi","Mua"],["卖","mài","Bán"],["忙","máng","Bận rộn / Bận"],["猫","māo","Con mèo"],["没关系","méi guānxi","Không sao"],
+            ["没事","méishì","Không sao"],["没有","méiyǒu","Không có / Chưa"],["妹妹","mèimei","Em gái"],["们","men","Các, những"],["米饭","mǐfàn","Cơm"],
+            ["面包","miànbāo","Bánh mì"],["面条儿","miàntiáor","Mì (sợi mì)"],["明年","míngnián","Sang năm"],["明天","míngtiān","Ngày mai"],["名字","míngzi","Tên"],
+            ["哪","nǎ","Nào"],["哪个","nǎge","Cái nào, người nào"],["哪里","nǎlǐ","Ở đâu"],["哪儿","nǎr","Ở đâu"],["哪些","nǎxiē","Những cái nào"],
+            ["那","nà","Kia, đó / Thế thì"],["那边","nàbiān","Phía bên kia"],["那个","nàge","Cái kia, người kia"],["那里","nàlǐ","Nơi đó, chỗ đó"],["那儿","nàr","Chỗ kia, chỗ đó"],
+            ["那些","nàxiē","Những cái kia"],["男","nán","Nam, giới tính nam"],["男朋友","nánpéngyou","Bạn trai"],["呢","ne","Nhỉ, còn... thì sao?"],["能","néng","Có thể"],
+            ["你","nǐ","Bạn, anh, chị"],["你好","nǐ hǎo","Xin chào"],["你们","nǐmen","Các bạn"],["年","nián","Năm"],["您","nín","Ngài, ông, bà"],
+            ["牛奶","niúnǎi","Sữa bò"],["女","nǚ","Nữ, giới tính nữ"],["女儿","nǚ'ér","Con gái"],["女朋友","nǚpéngyou","Bạn gái"],["女士","nǚshì","Quý bà, cô, chị"],
+            ["朋友","péngyou","Bạn bè"],["便宜","piányi","Rẻ"],["漂亮","piàoliang","Đẹp"],["苹果","píngguǒ","Quả táo"],["七","qī","Bảy (7)"],
+            ["起床","qǐchuáng","Thức dậy"],["千","qiān","Nghìn, ngàn (1000)"],["前","qián","Trước, phía trước"],["钱","qián","Tiền"],["请","qǐng","Xin, mời"],
+            ["请问","qǐngwèn","Xin hỏi"],["去","qù","Đi"],["去年","qùnián","Năm ngoái"],["热","rè","Nóng"],["人","rén","Người"],
+            ["认识","rènshi","Quen biết"],["日","rì","Ngày, mặt trời"],["三","sān","Ba (3)"],["商店","shāngdiàn","Cửa hàng"],["上","shàng","Trên / Lên"],
+            ["上班","shàngbān","Đi làm"],["上课","shàngkè","Vào lớp, đi học"],["上午","shàngwǔ","Buổi sáng"],["上学","shàngxué","Đi học"],["少","shǎo","Ít / Thiếu"],
+            ["谁","shéi/shuí","Ai"],["什么","shénme","Cái gì"],["生病","shēngbìng","Bị ốm, bị bệnh"],["十","shí","Mười (10)"],["时候","shíhou","Lúc, khi"],
+            ["时间","shíjiān","Thời gian"],["事","shì","Việc, chuyện"],["是","shì","Là"],["手机","shǒujī","Điện thoại di động"],["书","shū","Sách"],
+            ["书店","shūdiàn","Nhà sách"],["水","shuǐ","Nước"],["水果","shuǐguǒ","Hoa quả, trái cây"],["睡","shuì","Ngủ"],["睡觉","shuìjiào","Đi ngủ"],
+            ["说","shuō","Nói"],["说话","shuōhuà","Nói chuyện"],["四","sì","Bốn (4)"],["岁","suì","Tuổi"],["他","tā","Anh ấy, ông ấy"],
+            ["它","tā","Nó (chỉ vật/động vật)"],["她","tā","Cô ấy, bà ấy"],["他们","tāmen","Họ, bọn họ (nam)"],["它们","tāmen","Chúng nó (vật/động vật)"],["她们","tāmen","Họ, các cô ấy (nữ)"],
+            ["太","tài","Quá, lắm"],["天","tiān","Ngày, trời"],["天气","tiānqì","Thời tiết"],["听","tīng","Nghe"],["听见","tīngjiàn","Nghe thấy"],
+            ["同学","tóngxué","Bạn cùng lớp"],["外","wài","Ngoài, bên ngoài"],["外边","wàibian","Bên ngoài"],["玩","wán","Chơi"],["晚","wǎn","Muộn, trễ"],
+            ["晚饭","wǎnfàn","Bữa tối"],["晚上","wǎnshang","Buổi tối"],["喂","wèi","A-lô (khi nghe điện thoại)"],["问","wèn","Hỏi"],["问题","wèntí","Câu hỏi, vấn đề"],
+            ["我","wǒ","Tôi"],["我们","wǒmen","Chúng tôi, chúng ta"],["五","wǔ","Năm (5)"],["午饭","wǔfàn","Bữa trưa"],["喜欢","xǐhuan","Thích"],
+            ["下","xià","Dưới, xuống"],["下雨","xià yǔ","Trời mưa"],["下班","xiàbān","Tan làm"],["下课","xiàkè","Tan học"],["下午","xiàwǔ","Buổi chiều"],
+            ["先生","xiānsheng","Tiên sinh, giáo viên"],["现在","xiànzài","Bây giờ"],["想","xiǎng","Nhớ, muốn, nghĩ"],["小","xiǎo","Nhỏ, bé"],["小朋友","xiǎopéngyǒu","Bạn nhỏ, trẻ em"],
+            ["小时","xiǎoshí","Giờ, tiếng đồng hồ"],["小学","xiǎoxué","Trường tiểu học"],["小学生","xiǎoxuéshēng","Học sinh tiểu học"],["些","xiē","Một vài, một ít"],["写","xiě","Viết"],
+            ["谢谢","xièxie","Cảm ơn"],["新","xīn","Mới"],["星期","xīngqī","Tuần, thứ"],["星期日","xīngqīrì","Chủ Nhật"],["星期天","xīngqītiān","Chủ Nhật"],
+            ["休息","xiūxi","Nghỉ ngơi"],["学","xué","Học"],["学生","xuéshēng","Học sinh, sinh viên"],["学习","xuéxí","Học tập"],["学校","xuéxiào","Trường học"],
+            ["雪","xuě","Tuyết"],["要","yào","Cần, muốn, phải"],["也","yě","Cũng"],["一","yī","Một (1)"],["衣服","yīfu","Quần áo"],
+            ["医生","yīshēng","Bác sĩ"],["医院","yīyuàn","Bệnh viện"],["一半","yíbàn","Một nửa"],["一下","yíxià","Một lát, một chút"],["椅子","yǐzi","Cái ghế"],
+            ["一点儿","yìdiǎnr","Một chút, một ít"],["一些","yìxiē","Một vài"],["有","yǒu","Có"],["有的","yǒude","Có cái, có những"],["有点儿","yǒudiǎnr","Có chút, hơi"],
+            ["有些","yǒuxiē","Một vài, có phần"],["雨","yǔ","Mưa"],["元","yuán","Tệ (đồng tiền)"],["月","yuè","Tháng, mặt trăng"],["再","zài","Lại, nữa"],
+            ["在","zài","Ở, đang"],["再见","zàijiàn","Tạm biệt"],["早","zǎo","Sớm"],["早饭","zǎofàn","Bữa sáng"],["早上","zǎoshang","Buổi sáng"],
+            ["怎么","zěnme","Thế nào, làm sao"],["怎么样","zěnmeyàng","Như thế nào, ra sao"],["找","zhǎo","Tìm kiếm"],["这","zhè","Đây, này"],["这边","zhèbiān","Bên này, chỗ này"],
+            ["这个","zhège","Cái này"],["这里","zhèlǐ","Ở đây"],["这儿","zhèr","Chỗ này, ở đây"],["这些","zhèxiē","Những cái này"],["真","zhēn","Thật, thật sự"],
+            ["正在","zhèngzài","Đang"],["只","zhī","Con, chiếc"],["知道","zhīdào","Biết"],["中国","Zhōngguó","Trung Quốc"],["中文","Zhōngwén","Tiếng Trung"],
+            ["中午","zhōngwǔ","Buổi trưa"],["中学","zhōngxué","Trường trung học"],["中学生","zhōngxuéshēng","Học sinh trung học"],["住","zhù","Sống, ở"],["桌子","zhuōzi","Cái bàn"],
+            ["字","zì","Chữ"],["昨天","zuótiān","Hôm qua"],["坐","zuò","Ngồi"],["做","zuò","Làm"],["做饭","zuò fàn","Nấu ăn, làm cơm"]
+        ];
+
+        const RAW_HSK_HIGHER = [
+            // === HSK 2 (3.0) ===
+            { level: '2', hanzi: '旅游', pinyin: 'lǚyóu', pos: 'Động từ', meaning: 'Du lịch', exampleHanzi: '暑假我想去中国旅游。', examplePinyin: 'Shǔjià wǒ xiǎng qù Zhōngguó lǚyóu.', exampleVi: 'Nghỉ hè tôi muốn đi Trung Quốc du lịch.', status: 'learning' },
+            { level: '2', hanzi: '跑步', pinyin: 'pǎobù', pos: 'Động từ', meaning: 'Chạy bộ', exampleHanzi: '他每天早上都在公园跑步。', examplePinyin: 'Tā měitiān zǎoshang dōu zài gōngyuán pǎobù.', exampleVi: 'Sáng nào anh ấy cũng chạy bộ ở công viên.', status: 'new' },
+            { level: '2', hanzi: '地铁', pinyin: 'dìtiě', pos: 'Danh từ', meaning: 'Tàu điện ngầm', exampleHanzi: '坐地铁去机场非常方便。', examplePinyin: 'Zuò dìtiě qù jīchǎng fēicháng fāngbiàn.', exampleVi: 'Đi tàu điện ngầm ra sân bay vô cùng tiện lợi.', status: 'new' },
+            { level: '2', hanzi: '准备', pinyin: 'zhǔnbèi', pos: 'Động từ', meaning: 'Chuẩn bị', exampleHanzi: '我正在准备明天的考试。', examplePinyin: 'Wǒ zhèngzài zhǔnbèi míngtiān de kǎoshì.', exampleVi: 'Tôi đang chuẩn bị cho kỳ thi ngày mai.', status: 'mastered' },
+            { level: '2', hanzi: '机场', pinyin: 'jīchǎng', pos: 'Danh từ', meaning: 'Sân bay', exampleHanzi: '我们要提前两个小时到机场。', examplePinyin: 'Wǒmen yào tíqián liǎng gè xiǎoshí dào jīchǎng.', exampleVi: 'Chúng ta cần đến sân bay sớm hai tiếng.', status: 'learning' },
+            { level: '2', hanzi: '运动', pinyin: 'yùndòng', pos: 'Động từ / Danh từ', meaning: 'Vận động, thể thao', exampleHanzi: '多做运动对身体有好处。', examplePinyin: 'Duō zuò yùndòng duì shēntǐ yǒu hǎochù.', exampleVi: 'Tập thể thao nhiều có lợi cho sức khỏe.', status: 'new' },
+            { level: '2', hanzi: '游泳', pinyin: 'yóuyǒng', pos: 'Động từ', meaning: 'Bơi lội', exampleHanzi: '夏天我最喜欢去游泳。', examplePinyin: 'Xiàtiān wǒ zuì xǐhuan qù yóuyǒng.', exampleVi: 'Mùa hè tôi thích nhất là đi bơi.', status: 'new' },
+            { level: '2', hanzi: '帮助', pinyin: 'bāngzhù', pos: 'Động từ / Danh từ', meaning: 'Giúp đỡ', exampleHanzi: '朋友们经常互相帮助。', examplePinyin: 'Péngyoumen jīngcháng hùxiāng bāngzhù.', exampleVi: 'Bạn bè thường xuyên giúp đỡ lẫn nhau.', status: 'new' },
+            { level: '2', hanzi: '颜色', pinyin: 'yánsè', pos: 'Danh từ', meaning: 'Màu sắc', exampleHanzi: '你最喜欢什么颜色？', examplePinyin: 'Nǐ zuì xǐhuan shénme yánsè?', exampleVi: 'Bạn thích màu sắc nào nhất?', status: 'new' },
+            { level: '2', hanzi: '唱歌', pinyin: 'chànggē', pos: 'Động từ', meaning: 'Ca hát', exampleHanzi: '她唱歌唱得非常好听。', examplePinyin: 'Tā chànggē chàng de fēicháng hǎotīng.', exampleVi: 'Cô ấy hát hay vô cùng.', status: 'new' },
+            // === HSK 3 (3.0) ===
+            { level: '3', hanzi: '环境', pinyin: 'huánjìng', pos: 'Danh từ', meaning: 'Môi trường', exampleHanzi: '保护环境是我们每个人的责任。', examplePinyin: 'Bǎohù huánjìng shì wǒmen měi gè rén de zérèn.', exampleVi: 'Bảo vệ môi trường là trách nhiệm của mỗi người chúng ta.', status: 'new' },
+            { level: '3', hanzi: '习惯', pinyin: 'xíguàn', pos: 'Danh từ / Động từ', meaning: 'Thói quen / Quen với', exampleHanzi: '早睡早起是一个好习惯。', examplePinyin: 'Zǎo shuì zǎo qǐ shì yī gè hǎo xíguàn.', exampleVi: 'Ngủ sớm dậy sớm là một thói quen tốt.', status: 'learning' },
+            { level: '3', hanzi: '决定', pinyin: 'juédìng', pos: 'Động từ / Danh từ', meaning: 'Quyết định', exampleHanzi: '他决定明年去北京留学。', examplePinyin: 'Tā juédìng míngnián qù Běijīng liúxué.', exampleVi: 'Anh ấy quyết định năm sau đi Bắc Kinh du học.', status: 'new' },
+            { level: '3', hanzi: '满意', pinyin: 'mǎnyì', pos: 'Tính từ', meaning: 'Hài lòng', exampleHanzi: '经理对你的工作表现很满意。', examplePinyin: 'Jīnglǐ duì nǐ de gōngzuò biǎoxiàn hěn mǎnyì.', exampleVi: 'Giám đốc rất hài lòng với biểu hiện công việc của bạn.', status: 'new' },
+            { level: '3', hanzi: '健康', pinyin: 'jiànkāng', pos: 'Tính từ / Danh từ', meaning: 'Khỏe mạnh, sức khỏe', exampleHanzi: '身体健康比什么都重要。', examplePinyin: 'Shēntǐ jiànkāng bǐ shénme dōu zhòngyào.', exampleVi: 'Sức khỏe quan trọng hơn bất cứ thứ gì.', status: 'learning' },
+            { level: '3', hanzi: '文化', pinyin: 'wénhuà', pos: 'Danh từ', meaning: 'Văn hóa', exampleHanzi: '我对中国传统文化很感兴趣。', examplePinyin: 'Wǒ duì Zhōngguó chuántǒng wénhuà hěn gǎn xìngqù.', exampleVi: 'Tôi rất có hứng thú với văn hóa truyền thống Trung Quốc.', status: 'new' },
+            { level: '3', hanzi: '历史', pinyin: 'lìshǐ', pos: 'Danh từ', meaning: 'Lịch sử', exampleHanzi: '北京是一座历史悠久的城市。', examplePinyin: 'Běijīng shì yī zuò lìshǐ yōujiǔ de chéngshì.', exampleVi: 'Bắc Kinh là một thành phố có lịch sử lâu đời.', status: 'new' },
+            { level: '3', hanzi: '努力', pinyin: 'nǔlì', pos: 'Tính từ / Động từ', meaning: 'Nỗ lực, cố gắng', exampleHanzi: '只要努力学习，就一定会有进步。', examplePinyin: 'Zhǐyào nǔlì xuéxí, jiù yīdìng huì yǒu jìnbù.', exampleVi: 'Chỉ cần chăm chỉ học tập thì nhất định sẽ tiến bộ.', status: 'mastered' },
+            // === HSK 4A (3.0) ===
+            { level: '4A', hanzi: '坚持', pinyin: 'jiānchí', pos: 'Động từ', meaning: 'Kiên trì', exampleHanzi: '只要坚持下去，你就一定会成功。', examplePinyin: 'Zhǐyào jiānchí xiàqù, nǐ jiù yīdìng huì chénggōng.', exampleVi: 'Chỉ cần kiên trì tiếp tục, bạn nhất định sẽ thành công.', status: 'learning' },
+            { level: '4A', hanzi: '丰富', pinyin: 'fēngfù', pos: 'Tính từ / Động từ', meaning: 'Phong phú / Làm phong phú', exampleHanzi: '阅读可以丰富我们的知识。', examplePinyin: 'Yuèdú kěyǐ fēngfù wǒmen de zhīshi.', exampleVi: 'Đọc sách có thể làm phong phú thêm kiến thức của chúng ta.', status: 'new' },
+            { level: '4A', hanzi: '经验', pinyin: 'jīngyàn', pos: 'Danh từ', meaning: 'Kinh nghiệm', exampleHanzi: '他有十年的教学经验。', examplePinyin: 'Tā yǒu shí nián de jiàoxué jīngyàn.', exampleVi: 'Thầy ấy có mười năm kinh nghiệm giảng dạy.', status: 'new' },
+            { level: '4A', hanzi: '发展', pinyin: 'fāzhǎn', pos: 'Động từ / Danh từ', meaning: 'Phát triển', exampleHanzi: '近年来，中国的经济发展得很快。', examplePinyin: 'Jìnniánlái, Zhōngguó de jīngjì fāzhǎn de hěn kuài.', exampleVi: 'Những năm gần đây, kinh tế Trung Quốc phát triển rất nhanh.', status: 'new' },
+            { level: '4A', hanzi: '成功', pinyin: 'chénggōng', pos: 'Động từ / Tính từ', meaning: 'Thành công', exampleHanzi: '失败是成功之母。', examplePinyin: 'Shībài shì chénggōng zhī mǔ.', exampleVi: 'Thất bại là mẹ thành công.', status: 'mastered' },
+            { level: '4A', hanzi: '保护', pinyin: 'bǎohù', pos: 'Động từ', meaning: 'Bảo vệ', exampleHanzi: '我们要保护野生动物和自然环境。', examplePinyin: 'Wǒmen yào bǎohù yěshēng dòngwù hé zìrán huánjìng.', exampleVi: 'Chúng ta cần bảo vệ động vật hoang dã và môi trường tự nhiên.', status: 'new' },
+            // === HSK 4B (3.0) ===
+            { level: '4B', hanzi: '态度', pinyin: 'tàidù', pos: 'Danh từ', meaning: 'Thái độ', exampleHanzi: '工作态度决定了你的职业高度。', examplePinyin: 'Gōngzuò tàidù juédìng le nǐ de zhíyè gāodù.', exampleVi: 'Thái độ làm việc quyết định tầm cao sự nghiệp của bạn.', status: 'new' },
+            { level: '4B', hanzi: '责任', pinyin: 'zérèn', pos: 'Danh từ', meaning: 'Trách nhiệm', exampleHanzi: '他是一个非常有责任感的人。', examplePinyin: 'Tā shì yī gè fēicháng yǒu zérèngǎn de rén.', exampleVi: 'Anh ấy là một người vô cùng có tinh thần trách nhiệm.', status: 'learning' },
+            { level: '4B', hanzi: '适应', pinyin: 'shìyìng', pos: 'Động từ', meaning: 'Thích nghi, thích ứng', exampleHanzi: '他很快就适应了这里的新环境。', examplePinyin: 'Tā hěn kuài jiù shìyìng le zhèlǐ de xīn huánjìng.', exampleVi: 'Anh ấy rất nhanh đã thích nghi với môi trường mới ở đây.', status: 'new' },
+            { level: '4B', hanzi: '尊重', pinyin: 'zūnzhòng', pos: 'Động từ', meaning: 'Tôn trọng', exampleHanzi: '我们应该尊重不同国家的文化习俗。', examplePinyin: 'Wǒmen yīnggāi zūnzhòng bùtóng guójiā de wénhuà xísú.', exampleVi: 'Chúng ta nên tôn trọng phong tục văn hóa của các quốc gia khác nhau.', status: 'new' },
+            { level: '4B', hanzi: '鼓励', pinyin: 'gǔlì', pos: 'Động từ', meaning: 'Cổ vũ, khích lệ', exampleHanzi: '老师经常鼓励我们勇敢发言。', examplePinyin: 'Lǎoshī jīngcháng gǔlì wǒmen yǒnggǎn fāyán.', exampleVi: 'Thầy giáo thường xuyên khích lệ chúng tôi dũng cảm phát biểu.', status: 'new' },
+            { level: '4B', hanzi: '珍惜', pinyin: 'zhēnxī', pos: 'Động từ', meaning: 'Trân trọng, quý trọng', exampleHanzi: '我们要珍惜现在的幸福生活。', examplePinyin: 'Wǒmen yào zhēnxī xiànzài de xìngfú shēnghuó.', exampleVi: 'Chúng ta cần trân trọng cuộc sống hạnh phúc hiện tại.', status: 'new' }
+        ];
+
+        // Tự động gắn ảnh minh họa cho toàn bộ 300 từ HSK 1 + các từ HSK 2-4B
+        const DEFAULT_VOCABULARY = [
+            ...HSK1_300_COMPACT.map((item, idx) => ({
+                id: 'hsk1_300_' + (idx + 1),
+                level: '1',
+                hanzi: item[0],
+                pinyin: item[1],
+                pos: '',
+                meaning: item[2],
+                exampleHanzi: '',
+                examplePinyin: '',
+                exampleVi: '',
+                status: 'new',
+                image: generateSmartIllustrationUrl(item[0], item[1], item[2], '1')
+            })),
+            ...RAW_HSK_HIGHER.map((item, idx) => ({
+                id: 'hsk_hi_' + (idx + 1),
+                ...item,
+                image: generateSmartIllustrationUrl(item.hanzi, item.pinyin, item.meaning, item.level)
+            }))
+        ];
+
+        // ==================== GLOBAL STATE ====================
+        let vocabList = [];
+        let reviewQueue = [];
+        let currentReviewIndex = 0;
+        let currentReviewWord = null;
+        let isCardFlipped = false;
+
+        let quizQuestions = [];
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        // Exam State
+        let selectedExamLevel = '1';
+        let examQuestions = [];
+        let examUserAnswers = {};
+        let examTimerInterval = null;
+        let examSecondsLeft = 900;
+
+        // ==================== INITIALIZATION ====================
+        window.onload = function() {
+            loadFromStorage();
+            updateStreak();
+            renderDashboard();
+            renderVocabList();
+            initReviewSession();
+            startQuickQuiz();
+        };
+
+        function loadFromStorage() {
+            try {
+                const saved = localStorage.getItem('hsk30_vocab_v3');
+                if (saved) {
+                    vocabList = JSON.parse(saved);
+                } else {
+                    vocabList = [...DEFAULT_VOCABULARY];
+                    saveToStorage();
+                }
+            } catch (e) {
+                console.error("Lỗi đọc LocalStorage:", e);
+                vocabList = [...DEFAULT_VOCABULARY];
+            }
+        }
+
+        function saveToStorage() {
+            try {
+                localStorage.setItem('hsk30_vocab_v3', JSON.stringify(vocabList));
+            } catch (e) {
+                showToast("Bộ nhớ trình duyệt đầy (do ảnh quá lớn). Hãy dùng ảnh kích thước nhỏ hơn hoặc URL ảnh!", "error");
+            }
+        }
+
+        function updateStreak() {
+            try {
+                const today = new Date().toDateString();
+                const lastVisit = localStorage.getItem('hsk30_last_visit');
+                let streak = parseInt(localStorage.getItem('hsk30_streak') || '1', 10);
+
+                if (lastVisit !== today) {
+                    const yesterday = new Date(Date.now() - 86400000).toDateString();
+                    streak = (lastVisit === yesterday) ? streak + 1 : 1;
+                    localStorage.setItem('hsk30_streak', String(streak));
+                    localStorage.setItem('hsk30_last_visit', today);
+                }
+                const el = document.getElementById('header-streak');
+                if (el) el.innerText = streak;
+            } catch (e) {
+                console.warn(e);
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-red-600 text-white',
+                info: 'bg-gray-800 text-white'
+            };
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-exclamation-circle',
+                info: 'fa-info-circle'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `${colors[type] || colors.success} px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-x-0 pointer-events-auto max-w-sm`;
+            toast.innerHTML = `<i class="fas ${icons[type] || icons.success}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-x-4');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // ==================== NAVIGATION TABS ====================
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tabName);
+            if (target) target.classList.remove('hidden');
+
+            // Desktop Nav Active State
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-white/20', 'text-white');
+                btn.classList.add('text-crimson-100');
+            });
+            const activeNav = document.getElementById('nav-' + tabName);
+            if (activeNav) {
+                activeNav.classList.add('bg-white/20', 'text-white');
+                activeNav.classList.remove('text-crimson-100');
+            }
+
+            // Mobile Nav Active State
+            document.querySelectorAll('.m-nav-btn').forEach(btn => {
+                btn.classList.remove('bg-white/20', 'text-white');
+                btn.classList.add('text-crimson-200');
+            });
+            const activeMNav = document.getElementById('m-nav-' + tabName);
+            if (activeMNav) {
+                activeMNav.classList.add('bg-white/20', 'text-white');
+                activeMNav.classList.remove('text-crimson-200');
+            }
+
+            if (tabName === 'dashboard') renderDashboard();
+            if (tabName === 'vocab') renderVocabList();
+            if (tabName === 'review') initReviewSession();
+            if (tabName === 'quiz') startQuickQuiz();
+            if (tabName === 'exam') resetExamLobby();
+        }
+
+        function resetDefaultDataset() {
+            const existingMap = new Map(vocabList.map(w => [w.hanzi, w]));
+            DEFAULT_VOCABULARY.forEach(defWord => {
+                if (existingMap.has(defWord.hanzi)) {
+                    const curr = existingMap.get(defWord.hanzi);
+                    if (!curr.image) curr.image = defWord.image;
+                } else {
+                    existingMap.set(defWord.hanzi, { ...defWord });
+                }
+            });
+            vocabList = Array.from(existingMap.values());
+            saveToStorage();
+            renderDashboard();
+            renderVocabList();
+            showToast("Đã đồng bộ và khôi phục đầy đủ bộ từ vựng HSK 1 - 4B kèm hình ảnh!");
+        }
+
+        function autoFillMissingImages() {
+            let updatedCount = 0;
+            vocabList.forEach(word => {
+                if (!word.image || word.image.trim() === '') {
+                    word.image = generateSmartIllustrationUrl(word.hanzi, word.pinyin, word.meaning, word.level);
+                    updatedCount++;
+                }
+            });
+
+            if (updatedCount > 0) {
+                saveToStorage();
+                renderDashboard();
+                renderVocabList();
+                showToast(`Đã tự động tìm và gắn ảnh minh họa cho ${updatedCount} từ vựng!`);
+            } else {
+                showToast("Tất cả từ vựng trong kho đều đã có ảnh minh họa sinh động!", "info");
+            }
+        }
+
+        // ==================== TEXT TO SPEECH (CHINESE) ====================
+        function speakChinese(text) {
+            if (!text) return;
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'zh-CN';
+                const rateEl = document.getElementById('speech-rate-select');
+                utterance.rate = rateEl ? parseFloat(rateEl.value) : 0.85;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                showToast("Trình duyệt của bạn không hỗ trợ phát âm tự động.", "error");
+            }
+        }
+
+        // ==================== TAB 1: DASHBOARD RENDER ====================
+        function renderDashboard() {
+            const total = vocabList.length;
+            const mastered = vocabList.filter(w => w.status === 'mastered').length;
+            const learning = vocabList.filter(w => w.status === 'learning').length;
+            const withImages = vocabList.filter(w => w.image && w.image.trim() !== '').length;
+
+            document.getElementById('stat-total').innerText = total;
+            document.getElementById('stat-mastered').innerText = mastered;
+            document.getElementById('stat-learning').innerText = learning;
+            document.getElementById('stat-images').innerText = withImages;
+
+            const container = document.getElementById('hsk-progress-cards');
+            container.innerHTML = '';
+
+            ['1', '2', '3', '4A', '4B'].forEach(lvl => {
+                const levelWords = vocabList.filter(w => String(w.level) === lvl);
+                const levelMastered = levelWords.filter(w => w.status === 'mastered').length;
+                const percent = levelWords.length > 0 ? Math.round((levelMastered / levelWords.length) * 100) : 0;
+
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-2xl border border-gray-200/80 bg-gray-50/50 hover:bg-white hover:shadow-md transition space-y-3';
+                card.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <span class="px-2.5 py-1 bg-crimson-100 text-crimson-800 font-bold text-xs rounded-lg">HSK ${lvl}</span>
+                        <span class="text-xs font-bold text-gray-500">${levelMastered}/${levelWords.length} từ</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 overflow-hidden">
+                        <div class="bg-gradient-to-r from-crimson-600 to-amber-500 h-2.5 rounded-full transition-all duration-500" style="width: ${percent}%"></div>
+                    </div>
+                    <div class="flex justify-between items-center pt-1">
+                        <span class="text-xs font-semibold text-gray-600">Đạt: ${percent}%</span>
+                        <button onclick="filterVocabByLevel('${lvl}')" class="text-xs font-bold text-crimson-600 hover:underline">Học ngay &rarr;</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterVocabByLevel(lvl) {
+            document.getElementById('vocab-level-filter').value = String(lvl);
+            switchTab('vocab');
+        }
+
+        // ==================== TAB 2: VOCABULARY LIST & MODALS ====================
+        function renderVocabList() {
+            const grid = document.getElementById('vocab-grid');
+            if (!grid) return;
+
+            const search = (document.getElementById('vocab-search').value || '').toLowerCase().trim();
+            const levelFilter = document.getElementById('vocab-level-filter').value;
+            const statusFilter = document.getElementById('vocab-status-filter').value;
+            const imageFilter = document.getElementById('vocab-image-filter').value;
+
+            const filtered = vocabList.filter(w => {
+                const matchSearch = !search ||
+                    (w.hanzi && w.hanzi.toLowerCase().includes(search)) ||
+                    (w.pinyin && w.pinyin.toLowerCase().includes(search)) ||
+                    (w.meaning && w.meaning.toLowerCase().includes(search));
+                const matchLevel = levelFilter === 'all' || String(w.level) === levelFilter;
+                const matchStatus = statusFilter === 'all' || w.status === statusFilter;
+                const hasImg = w.image && w.image.trim() !== '';
+                const matchImage = imageFilter === 'all' ||
+                    (imageFilter === 'has-image' && hasImg) ||
+                    (imageFilter === 'no-image' && !hasImg);
+                return matchSearch && matchLevel && matchStatus && matchImage;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-gray-100 space-y-3">
+                        <i class="fas fa-search text-4xl text-gray-300"></i>
+                        <h3 class="text-lg font-bold text-gray-800">Không tìm thấy từ vựng phù hợp</h3>
+                        <p class="text-sm text-gray-500">Hãy thử thay đổi bộ lọc hoặc thêm từ mới vào kho.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const statusBadges = {
+                new: '<span class="px-2 py-0.5 bg-gray-100 text-gray-600 rounded-md text-[11px] font-semibold">Chưa học</span>',
+                learning: '<span class="px-2 py-0.5 bg-amber-100 text-amber-700 rounded-md text-[11px] font-semibold">Đang ôn</span>',
+                mastered: '<span class="px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded-md text-[11px] font-semibold">Đã thuộc</span>'
+            };
+
+            grid.innerHTML = filtered.map(word => {
+                const imgSrc = word.image || generateSmartIllustrationUrl(word.hanzi, word.pinyin, word.meaning, word.level);
+                return `
+                    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col justify-between group">
+                        <div>
+                            <div class="relative h-40 bg-gray-100 overflow-hidden">
+                                <img src="${imgSrc}" alt="${word.hanzi}" onerror="this.src='${generateSmartIllustrationUrl(word.hanzi, word.pinyin, word.meaning, word.level)}'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 bg-crimson-700/90 text-white text-xs font-bold rounded-lg shadow-sm">HSK ${word.level}</span>
+                                <div class="absolute top-2.5 right-2.5 flex gap-1.5">
+                                    <button onclick="speakChinese('${word.hanzi.replace(/'/g, "\\'")}')" class="w-8 h-8 rounded-full bg-white/90 hover:bg-crimson-600 text-crimson-600 hover:text-white shadow flex items-center justify-center transition" title="Phát âm">
+                                        <i class="fas fa-volume-up text-xs"></i>
+                                    </button>
+                                    <button onclick="openEditWordModal('${word.id}')" class="w-8 h-8 rounded-full bg-white/90 hover:bg-amber-500 text-gray-700 hover:text-white shadow flex items-center justify-center transition" title="Sửa từ / Đổi ảnh">
+                                        <i class="fas fa-pen text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="p-4 space-y-1.5">
+                                <div class="flex items-baseline justify-between gap-2">
+                                    <h3 class="font-chinese text-2xl font-bold text-gray-900">${word.hanzi}</h3>
+                                    <span class="text-sm font-semibold text-crimson-600">${word.pinyin}</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    ${word.pos ? `<span class="text-[11px] px-1.5 py-0.5 bg-gray-100 text-gray-600 rounded">${word.pos}</span>` : ''}
+                                    <p class="text-sm font-bold text-gray-800">${word.meaning}</p>
+                                </div>
+                                ${word.exampleHanzi ? `
+                                    <div class="pt-2 mt-2 border-t border-gray-100 text-xs space-y-0.5">
+                                        <p class="font-chinese text-gray-800 font-medium">${word.exampleHanzi}</p>
+                                        <p class="text-gray-500 italic">${word.exampleVi || ''}</p>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                        <div class="px-4 py-2.5 bg-gray-50/80 border-t border-gray-100 flex items-center justify-between">
+                            ${statusBadges[word.status] || statusBadges.new}
+                            <button onclick="deleteWord('${word.id}')" class="text-xs text-gray-400 hover:text-red-600 transition" title="Xóa từ">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openAddWordModal() {
+            document.getElementById('word-modal-title').innerText = 'Thêm từ vựng & Hình ảnh';
+            document.getElementById('word-form').reset();
+            document.getElementById('edit-word-id').value = '';
+            document.getElementById('form-img-preview').classList.add('hidden');
+            document.getElementById('form-img-placeholder').classList.remove('hidden');
+            document.getElementById('word-modal').classList.remove('hidden');
+        }
+
+        function openEditWordModal(id) {
+            const word = vocabList.find(w => w.id === id);
+            if (!word) return;
+            document.getElementById('word-modal-title').innerText = 'Chỉnh sửa từ vựng & Hình ảnh';
+            document.getElementById('edit-word-id').value = word.id;
+            document.getElementById('form-level').value = String(word.level);
+            document.getElementById('form-pos').value = word.pos || '';
+            document.getElementById('form-hanzi').value = word.hanzi;
+            document.getElementById('form-pinyin').value = word.pinyin;
+            document.getElementById('form-meaning').value = word.meaning;
+            document.getElementById('form-img-url').value = word.image || '';
+            document.getElementById('form-ex-hanzi').value = word.exampleHanzi || '';
+            document.getElementById('form-ex-pinyin').value = word.examplePinyin || '';
+            document.getElementById('form-ex-vi').value = word.exampleVi || '';
+            handleImageUrlInput(word.image || '');
+            document.getElementById('word-modal').classList.remove('hidden');
+        }
+
+        function closeWordModal() {
+            document.getElementById('word-modal').classList.add('hidden');
+        }
+
+        function handleImageFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 450;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+                        else { w = Math.round(w * maxDim / h); h = maxDim; }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+                    document.getElementById('form-img-url').value = compressedDataUrl;
+                    handleImageUrlInput(compressedDataUrl);
+                    showToast("Đã tải và tối ưu ảnh thành công!");
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleImageUrlInput(url) {
+            const preview = document.getElementById('form-img-preview');
+            const placeholder = document.getElementById('form-img-placeholder');
+            if (url && url.trim() !== '') {
+                preview.src = url.trim();
+                preview.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+            } else {
+                preview.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+            }
+        }
+
+        // Tìm ảnh tự động ngay trong Form thêm/sửa từ vựng
+        function autoFindImageForForm() {
+            const hanzi = document.getElementById('form-hanzi').value.trim();
+            const pinyin = document.getElementById('form-pinyin').value.trim();
+            const meaning = document.getElementById('form-meaning').value.trim();
+            const level = document.getElementById('form-level').value;
+
+            if (!hanzi && !meaning) {
+                showToast("Hãy nhập Chữ Hán hoặc Nghĩa tiếng Việt trước khi tìm ảnh!", "info");
+                return;
+            }
+            const autoUrl = generateSmartIllustrationUrl(hanzi || '汉', pinyin, meaning, level);
+            document.getElementById('form-img-url').value = autoUrl;
+            handleImageUrlInput(autoUrl);
+            showToast("Đã tự động tạo & chọn ảnh minh họa phù hợp!");
+        }
+
+        function saveWordForm(event) {
+            event.preventDefault();
+            const id = document.getElementById('edit-word-id').value;
+            const levelVal = document.getElementById('form-level').value;
+            const hanziVal = document.getElementById('form-hanzi').value.trim();
+            const pinyinVal = document.getElementById('form-pinyin').value.trim();
+            const meaningVal = document.getElementById('form-meaning').value.trim();
+            let imgVal = document.getElementById('form-img-url').value.trim();
+
+            if (!imgVal) {
+                imgVal = generateSmartIllustrationUrl(hanziVal, pinyinVal, meaningVal, levelVal);
+            }
+
+            const wordData = {
+                level: levelVal,
+                pos: document.getElementById('form-pos').value.trim(),
+                hanzi: hanziVal,
+                pinyin: pinyinVal,
+                meaning: meaningVal,
+                image: imgVal,
+                exampleHanzi: document.getElementById('form-ex-hanzi').value.trim(),
+                examplePinyin: document.getElementById('form-ex-pinyin').value.trim(),
+                exampleVi: document.getElementById('form-ex-vi').value.trim(),
+            };
+
+            if (id) {
+                const idx = vocabList.findIndex(w => w.id === id);
+                if (idx !== -1) {
+                    vocabList[idx] = { ...vocabList[idx], ...wordData };
+                    showToast("Đã cập nhật từ vựng!");
+                }
+            } else {
+                vocabList.unshift({
+                    id: 'custom_' + Date.now(),
+                    ...wordData,
+                    status: 'new'
+                });
+                showToast("Đã thêm từ vựng mới vào kho!");
+            }
+
+            saveToStorage();
+            closeWordModal();
+            renderVocabList();
+            renderDashboard();
+            if (currentReviewWord && currentReviewWord.id === id) {
+                currentReviewWord = vocabList.find(w => w.id === id);
+                renderCurrentFlashcard();
+            }
+        }
+
+        function deleteWord(id) {
+            vocabList = vocabList.filter(w => w.id !== id);
+            saveToStorage();
+            renderVocabList();
+            renderDashboard();
+            showToast("Đã xóa từ vựng khỏi kho!", "info");
+        }
+
+        // ==================== IMPORT MODAL ====================
+        function openImportModal() {
+            document.getElementById('import-modal').classList.remove('hidden');
+        }
+
+        function closeImportModal() {
+            document.getElementById('import-modal').classList.add('hidden');
+        }
+
+        function handleSpreadsheetImport(event) {
+            const files = Array.from(event.target.files || []);
+            if (files.length === 0) return;
+
+            const autoImageEnabled = document.getElementById('import-auto-image').checked;
+            let totalAddedCount = 0;
+            let processedFiles = 0;
+
+            files.forEach(file => {
+                const fileNameUpper = file.name.toUpperCase();
+                let detectedLevel = document.getElementById('import-default-level').value;
+                if (fileNameUpper.includes('4B')) detectedLevel = '4B';
+                else if (fileNameUpper.includes('4A') || fileNameUpper.includes('HSK 4')) detectedLevel = '4A';
+                else if (fileNameUpper.includes('HSK 3') || fileNameUpper.includes('HSK3')) detectedLevel = '3';
+                else if (fileNameUpper.includes('HSK 2') || fileNameUpper.includes('HSK2')) detectedLevel = '2';
+                else if (fileNameUpper.includes('HSK 1') || fileNameUpper.includes('HSK1')) detectedLevel = '1';
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const data = new Uint8Array(e.target.result);
+                        const workbook = XLSX.read(data, { type: 'array' });
+
+                        workbook.SheetNames.forEach((sheetName, sIdx) => {
+                            const worksheet = workbook.Sheets[sheetName];
+                            const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+
+                            rows.forEach((row, index) => {
+                                if (!row || row.length < 2) return;
+                                const rowStr = row.join(' ').toLowerCase();
+                                if (index === 0 && (rowStr.includes('pinyin') || rowStr.includes('stt') || rowStr.includes('nghĩa') || rowStr.includes('hanzi'))) return;
+
+                                let hanzi = '';
+                                let pinyin = '';
+                                let meaning = '';
+                                let pos = '';
+                                let exHanzi = '';
+                                let exVi = '';
+
+                                row.forEach(cell => {
+                                    if (cell === null || cell === undefined) return;
+                                    const val = String(cell).trim();
+                                    if (!val) return;
+
+                                    if (/[\u4e00-\u9fa5]/.test(val)) {
+                                        if (!hanzi && val.length <= 10) {
+                                            hanzi = val;
+                                        } else if (hanzi && !exHanzi && val.length > 4) {
+                                            exHanzi = val;
+                                        }
+                                    } else if (!pos && /^(n|v|adj|adv|pron|prep|conj|num|m|part|int|danh từ|động từ|tính từ)\.?$/i.test(val)) {
+                                        pos = val;
+                                    } else if (!pinyin && /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(val)) {
+                                        pinyin = val;
+                                    } else if (val.length > 1 && isNaN(val)) {
+                                        if (!pinyin && !/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(val) && val.split(' ').length <= 4) {
+                                            pinyin = val;
+                                        } else if (!meaning) {
+                                            meaning = val;
+                                        } else if (!exVi && val.length > 6) {
+                                            exVi = val;
+                                        }
+                                    }
+                                });
+
+                                if (hanzi && (meaning || pinyin)) {
+                                    const exists = vocabList.some(w => w.hanzi === hanzi);
+                                    if (!exists) {
+                                        const finalMeaning = meaning || pinyin;
+                                        vocabList.unshift({
+                                            id: `imp_${Date.now()}_${processedFiles}_${sIdx}_${index}`,
+                                            level: detectedLevel,
+                                            hanzi: hanzi,
+                                            pinyin: pinyin || '',
+                                            pos: pos,
+                                            meaning: finalMeaning,
+                                            image: autoImageEnabled ? generateSmartIllustrationUrl(hanzi, pinyin, finalMeaning, detectedLevel) : '',
+                                            exampleHanzi: exHanzi,
+                                            examplePinyin: '',
+                                            exampleVi: exVi,
+                                            status: 'new'
+                                        });
+                                        totalAddedCount++;
+                                    }
+                                }
+                            });
+                        });
+                    } catch (err) {
+                        console.error(err);
+                    } finally {
+                        processedFiles++;
+                        if (processedFiles === files.length) {
+                            saveToStorage();
+                            renderVocabList();
+                            renderDashboard();
+                            closeImportModal();
+                            event.target.value = '';
+                            showToast(`Đã nhập thành công ${totalAddedCount} từ vựng từ ${files.length} file kèm ảnh minh họa!`);
+                        }
+                    }
+                };
+                reader.readAsArrayBuffer(file);
+            });
+        }
+
+        function handleBulkTextImport() {
+            const raw = document.getElementById('bulk-paste-area').value.trim();
+            if (!raw) {
+                showToast("Vui lòng dán danh sách từ trước khi thêm!", "info");
+                return;
+            }
+            const level = document.getElementById('import-default-level').value;
+            const autoImage = document.getElementById('import-auto-image').checked;
+            const lines = raw.split('\n');
+            let count = 0;
+
+            lines.forEach((line, idx) => {
+                const parts = line.split('|').map(s => s.trim());
+                if (parts.length >= 2 && parts[0]) {
+                    const hanzi = parts[0];
+                    const pinyin = parts[1] || '';
+                    const meaning = parts[2] || parts[1] || '';
+                    if (!vocabList.some(w => w.hanzi === hanzi)) {
+                        vocabList.unshift({
+                            id: `bulk_${Date.now()}_${idx}`,
+                            level: level,
+                            hanzi: hanzi,
+                            pinyin: pinyin,
+                            pos: '',
+                            meaning: meaning,
+                            image: autoImage ? generateSmartIllustrationUrl(hanzi, pinyin, meaning, level) : '',
+                            exampleHanzi: '',
+                            examplePinyin: '',
+                            exampleVi: '',
+                            status: 'new'
+                        });
+                        count++;
+                    }
+                }
+            });
+
+            saveToStorage();
+            renderVocabList();
+            renderDashboard();
+            closeImportModal();
+            document.getElementById('bulk-paste-area').value = '';
+            showToast(`Đã thêm ${count} từ mới từ danh sách văn bản!`);
+        }
+
+        // ==================== TAB 3: FLASHCARD REVIEW ====================
+        function initReviewSession() {
+            const levelSel = document.getElementById('review-level-select').value;
+            const modeSel = document.getElementById('review-mode-select').value;
+
+            reviewQueue = vocabList.filter(w => {
+                const matchLvl = levelSel === 'all' || String(w.level) === levelSel;
+                const matchMode = modeSel === 'all' || w.status !== 'mastered';
+                return matchLvl && matchMode;
+            });
+
+            currentReviewIndex = 0;
+            renderCurrentFlashcard();
+        }
+
+        function renderCurrentFlashcard() {
+            const area = document.getElementById('flashcard-area');
+            const empty = document.getElementById('review-empty');
+            const counter = document.getElementById('review-counter');
+
+            if (reviewQueue.length === 0 || currentReviewIndex >= reviewQueue.length) {
+                area.classList.add('hidden');
+                empty.classList.remove('hidden');
+                counter.innerText = '0 / 0';
+                return;
+            }
+
+            area.classList.remove('hidden');
+            empty.classList.add('hidden');
+            counter.innerText = `${currentReviewIndex + 1} / ${reviewQueue.length}`;
+
+            currentReviewWord = reviewQueue[currentReviewIndex];
+            isCardFlipped = false;
+            document.getElementById('flashcard-inner').classList.remove('rotate-y-180');
+
+            // Front
+            document.getElementById('fc-level-badge').innerText = `HSK ${currentReviewWord.level}`;
+            document.getElementById('fc-hanzi').innerText = currentReviewWord.hanzi;
+            document.getElementById('fc-front-pinyin').innerText = currentReviewWord.pinyin;
+            document.getElementById('fc-front-pinyin').classList.add('hidden');
+            document.getElementById('fc-pinyin-hint-btn').classList.remove('hidden');
+
+            const imgUrl = currentReviewWord.image || generateSmartIllustrationUrl(currentReviewWord.hanzi, currentReviewWord.pinyin, currentReviewWord.meaning, currentReviewWord.level);
+            const frontImgWrap = document.getElementById('fc-front-img-wrap');
+            const frontImg = document.getElementById('fc-front-img');
+            frontImg.src = imgUrl;
+            frontImgWrap.classList.remove('hidden');
+
+            // Back
+            const backImg = document.getElementById('fc-back-img');
+            backImg.src = imgUrl;
+            backImg.classList.remove('hidden');
+            document.getElementById('fc-back-hanzi').innerText = currentReviewWord.hanzi;
+            document.getElementById('fc-back-pinyin').innerText = currentReviewWord.pinyin;
+            document.getElementById('fc-pos').innerText = currentReviewWord.pos || 'Từ vựng';
+            document.getElementById('fc-meaning').innerText = currentReviewWord.meaning;
+
+            document.getElementById('fc-ex-hanzi').innerText = currentReviewWord.exampleHanzi || `${currentReviewWord.hanzi} (${currentReviewWord.pinyin})`;
+            document.getElementById('fc-ex-pinyin').innerText = currentReviewWord.examplePinyin || '';
+            document.getElementById('fc-ex-vi').innerText = currentReviewWord.exampleVi || currentReviewWord.meaning;
+        }
+
+        function flipFlashcard() {
+            isCardFlipped = !isCardFlipped;
+            const inner = document.getElementById('flashcard-inner');
+            if (isCardFlipped) {
+                inner.classList.add('rotate-y-180');
+                if (currentReviewWord) speakChinese(currentReviewWord.hanzi);
+            } else {
+                inner.classList.remove('rotate-y-180');
+            }
+        }
+
+        function toggleHintPinyin() {
+            document.getElementById('fc-front-pinyin').classList.remove('hidden');
+            document.getElementById('fc-pinyin-hint-btn').classList.add('hidden');
+        }
+
+        function rateFlashcard(rating) {
+            if (!currentReviewWord) return;
+            const target = vocabList.find(w => w.id === currentReviewWord.id);
+            if (target) {
+                if (rating === 'mastered') target.status = 'mastered';
+                else if (rating === 'new') target.status = 'new';
+                else target.status = 'learning';
+                saveToStorage();
+            }
+            currentReviewIndex++;
+            renderCurrentFlashcard();
+        }
+
+        // ==================== TAB 4: QUICK QUIZ ====================
+        function startQuickQuiz() {
+            const lvl = document.getElementById('quiz-level').value;
+            const type = document.getElementById('quiz-type').value;
+
+            let pool = vocabList.filter(w => lvl === 'all' || String(w.level) === lvl);
+            if (pool.length < 4) pool = [...vocabList];
+
+            const shuffled = [...pool].sort(() => 0.5 - Math.random()).slice(0, 10);
+            quizQuestions = shuffled.map(word => {
+                const qType = type === 'mixed'
+                    ? ['hanzi-to-vi', 'listen-to-hanzi', 'vi-to-hanzi'][Math.floor(Math.random() * 3)]
+                    : type;
+                const distractors = vocabList
+                    .filter(w => w.id !== word.id)
+                    .sort(() => 0.5 - Math.random())
+                    .slice(0, 3);
+                const options = [...distractors, word].sort(() => 0.5 - Math.random());
+                return { word, type: qType, options };
+            });
+
+            currentQuizIndex = 0;
+            quizScore = 0;
+            document.getElementById('quiz-score').innerText = '0';
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('quiz-summary').classList.add('hidden');
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            if (currentQuizIndex >= quizQuestions.length) {
+                document.getElementById('quiz-container').classList.add('hidden');
+                document.getElementById('quiz-summary').classList.remove('hidden');
+                document.getElementById('quiz-final-score').innerText = `${quizScore}/${quizQuestions.length}`;
+                return;
+            }
+
+            quizAnswered = false;
+            const q = quizQuestions[currentQuizIndex];
+            document.getElementById('quiz-q-progress').innerText = `Câu ${currentQuizIndex + 1} / ${quizQuestions.length}`;
+            document.getElementById('quiz-feedback').classList.add('hidden');
+
+            const promptArea = document.getElementById('quiz-prompt-area');
+            const optionsGrid = document.getElementById('quiz-options-grid');
+            const label = document.getElementById('quiz-q-type-label');
+            const imgUrl = q.word.image || generateSmartIllustrationUrl(q.word.hanzi, q.word.pinyin, q.word.meaning, q.word.level);
+
+            if (q.type === 'hanzi-to-vi') {
+                label.innerText = 'Nhìn chữ Hán & hình ảnh -> Chọn nghĩa đúng';
+                promptArea.innerHTML = `
+                    <img src="${imgUrl}" class="w-28 h-28 object-cover rounded-2xl mx-auto shadow-sm border border-gray-100">
+                    <div class="font-chinese text-5xl font-bold text-gray-900">${q.word.hanzi}</div>
+                    <button onclick="speakChinese('${q.word.hanzi.replace(/'/g, "\\'")}')" class="px-3 py-1 bg-crimson-50 text-crimson-600 rounded-full text-xs font-semibold">
+                        <i class="fas fa-volume-up mr-1"></i> Nghe phát âm
+                    </button>
+                `;
+                optionsGrid.innerHTML = q.options.map(opt => `
+                    <button onclick="selectQuizOption('${opt.id}', this)" class="quiz-opt-btn p-4 text-left rounded-2xl border-2 border-gray-200 hover:border-crimson-400 font-semibold text-gray-800 transition">
+                        ${opt.meaning}
+                    </button>
+                `).join('');
+            } else if (q.type === 'listen-to-hanzi') {
+                label.innerText = 'Nghe phát âm tiếng Trung -> Chọn chữ Hán đúng';
+                promptArea.innerHTML = `
+                    <button onclick="speakChinese('${q.word.hanzi.replace(/'/g, "\\'")}')" class="w-20 h-20 rounded-full bg-crimson-600 hover:bg-crimson-700 text-white text-3xl shadow-lg flex items-center justify-center mx-auto transition">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                    <p class="text-xs text-gray-500">Bấm vào loa để nghe lại</p>
+                `;
+                speakChinese(q.word.hanzi);
+                optionsGrid.innerHTML = q.options.map(opt => `
+                    <button onclick="selectQuizOption('${opt.id}', this)" class="quiz-opt-btn p-4 text-center rounded-2xl border-2 border-gray-200 hover:border-crimson-400 transition">
+                        <div class="font-chinese text-2xl font-bold text-gray-900">${opt.hanzi}</div>
+                        <div class="text-xs text-gray-500 mt-0.5">${opt.pinyin}</div>
+                    </button>
+                `).join('');
+            } else {
+                label.innerText = 'Nhìn nghĩa tiếng Việt -> Chọn chữ Hán tương ứng';
+                promptArea.innerHTML = `
+                    <div class="text-2xl sm:text-3xl font-bold text-gray-900">${q.word.meaning}</div>
+                    ${q.word.pos ? `<span class="inline-block px-2.5 py-0.5 bg-gray-100 text-gray-600 text-xs rounded-lg">${q.word.pos}</span>` : ''}
+                `;
+                optionsGrid.innerHTML = q.options.map(opt => `
+                    <button onclick="selectQuizOption('${opt.id}', this)" class="quiz-opt-btn p-4 text-center rounded-2xl border-2 border-gray-200 hover:border-crimson-400 transition">
+                        <div class="font-chinese text-2xl font-bold text-gray-900">${opt.hanzi}</div>
+                    </button>
+                `).join('');
+            }
+        }
+
+        function selectQuizOption(selectedId, btnEl) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            const q = quizQuestions[currentQuizIndex];
+            const isCorrect = selectedId === q.word.id;
+
+            document.querySelectorAll('.quiz-opt-btn').forEach(btn => btn.disabled = true);
+
+            const feedback = document.getElementById('quiz-feedback');
+            const feedbackText = document.getElementById('quiz-feedback-text');
+            feedback.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'bg-red-50', 'text-red-800');
+
+            if (isCorrect) {
+                quizScore++;
+                document.getElementById('quiz-score').innerText = quizScore;
+                btnEl.classList.add('border-emerald-500', 'bg-emerald-50');
+                feedback.classList.add('bg-emerald-50', 'text-emerald-800');
+                feedbackText.innerHTML = `<i class="fas fa-check-circle mr-1.5"></i> Chính xác! <strong>${q.word.hanzi}</strong> (${q.word.pinyin}): ${q.word.meaning}`;
+            } else {
+                btnEl.classList.add('border-red-500', 'bg-red-50');
+                feedback.classList.add('bg-red-50', 'text-red-800');
+                feedbackText.innerHTML = `<i class="fas fa-times-circle mr-1.5"></i> Chưa đúng! Đáp án: <strong>${q.word.hanzi}</strong> (${q.word.pinyin}) - ${q.word.meaning}`;
+            }
+            speakChinese(q.word.hanzi);
+        }
+
+        function nextQuizQuestion() {
+            currentQuizIndex++;
+            renderQuizQuestion();
+        }
+
+        // ==================== TAB 5: MOCK HSK EXAM ====================
+        function selectExamLevel(lvl) {
+            selectedExamLevel = String(lvl);
+            document.querySelectorAll('.exam-level-card').forEach(card => {
+                if (String(card.dataset.level) === String(lvl)) {
+                    card.classList.add('border-crimson-600', 'bg-crimson-50/40');
+                    card.classList.remove('border-gray-200');
+                } else {
+                    card.classList.remove('border-crimson-600', 'bg-crimson-50/40');
+                    card.classList.add('border-gray-200');
+                }
+            });
+        }
+
+        function startMockExam() {
+            if (!vocabList || vocabList.length < 4) {
+                showToast("Kho từ vựng cần có ít nhất 4 từ để tạo đề thi thử!", "error");
+                return;
+            }
+
+            const isBasic = selectedExamLevel === '1' || selectedExamLevel === '2';
+            const targetCount = isBasic ? 15 : 20;
+
+            // Lọc từ vựng không trùng lặp theo cấp độ đã chọn, bổ sung thêm nếu cấp độ đó chưa đủ số câu
+            let levelWords = vocabList.filter(w => String(w.level) === String(selectedExamLevel));
+            const usedIds = new Set(levelWords.map(w => w.id));
+
+            if (levelWords.length < targetCount) {
+                const others = vocabList
+                    .filter(w => !usedIds.has(w.id))
+                    .sort(() => 0.5 - Math.random());
+                levelWords = [...levelWords, ...others];
+            }
+
+            const chosen = levelWords.sort(() => 0.5 - Math.random()).slice(0, Math.min(targetCount, levelWords.length));
+            const count = chosen.length;
+            examSecondsLeft = count * 60;
+            examUserAnswers = {};
+
+            examQuestions = chosen.map((word, idx) => {
+                const isListening = idx < Math.ceil(count / 2);
+                const seenMeanings = new Set([String(word.meaning || '').trim().toLowerCase()]);
+                const distractors = [];
+
+                const candidates = [...vocabList].sort(() => 0.5 - Math.random());
+                for (const cand of candidates) {
+                    if (cand.id === word.id) continue;
+                    const normMeaning = String(cand.meaning || '').trim().toLowerCase();
+                    if (normMeaning && !seenMeanings.has(normMeaning)) {
+                        seenMeanings.add(normMeaning);
+                        distractors.push(cand);
+                        if (distractors.length === 3) break;
+                    }
+                }
+
+                const options = [...distractors, word].sort(() => 0.5 - Math.random());
+                return {
+                    index: idx,
+                    section: isListening ? 'Phần I: Nghe hiểu' : 'Phần II: Đọc hiểu',
+                    word,
+                    options
+                };
+            });
+
+            document.getElementById('exam-lobby').classList.add('hidden');
+            document.getElementById('exam-results').classList.add('hidden');
+            document.getElementById('exam-room').classList.remove('hidden');
+            document.getElementById('exam-room-title').innerText = `HSK ${selectedExamLevel}`;
+            document.getElementById('exam-total-count').innerText = count;
+            document.getElementById('exam-answered-count').innerText = '0';
+
+            renderExamQuestions();
+            startExamTimer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderExamQuestions() {
+            const container = document.getElementById('exam-questions-list');
+            container.innerHTML = examQuestions.map((q, idx) => {
+                const isListening = q.section.includes('Nghe');
+                return `
+                    <div id="exam-card-${idx}" class="bg-white p-4 sm:p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4 transition">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-crimson-600">${q.section} • Câu ${idx + 1}</span>
+                            ${isListening ? `
+                                <button type="button" onclick="speakChinese('${q.word.hanzi.replace(/'/g, "\\'")}')" class="px-3.5 py-2 bg-amber-100 hover:bg-amber-200 active:scale-95 text-amber-900 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition shadow-xs">
+                                    <i class="fas fa-volume-up text-amber-700"></i> Nghe âm thanh
+                                </button>
+                            ` : ''}
+                        </div>
+                        <div class="text-base sm:text-lg font-bold text-gray-900 leading-relaxed">
+                            ${isListening
+                                ? 'Bấm nút <span class="text-amber-700">"Nghe âm thanh"</span> và chọn nghĩa tiếng Việt tương ứng:'
+                                : `Từ <span class="font-chinese text-2xl sm:text-3xl text-crimson-700 mx-1">${q.word.hanzi}</span> (${q.word.pinyin}) có nghĩa là gì?`}
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+                            ${q.options.map((opt, optIdx) => `
+                                <label id="exam-opt-${idx}-${opt.id}" class="exam-opt-label-${idx} cursor-pointer flex items-center gap-3 p-3.5 sm:p-4 rounded-xl border-2 border-gray-200 hover:border-crimson-300 hover:bg-gray-50 transition select-none">
+                                    <input type="radio" name="exam_q_${idx}" value="${opt.id}" onchange="recordExamAnswer(${idx}, '${opt.id}')" class="accent-crimson-600 w-4 h-4 shrink-0">
+                                    <span class="text-sm sm:text-base font-medium text-gray-800"><strong>${String.fromCharCode(65 + optIdx)}.</strong> ${opt.meaning}</span>
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function recordExamAnswer(qIdx, optionId) {
+            examUserAnswers[qIdx] = optionId;
+            document.getElementById('exam-answered-count').innerText = Object.keys(examUserAnswers).length;
+
+            // Đánh dấu trực quan đáp án đã chọn trên cả mobile và desktop
+            document.querySelectorAll(`.exam-opt-label-${qIdx}`).forEach(lbl => {
+                lbl.classList.remove('border-crimson-600', 'bg-crimson-50/50');
+                lbl.classList.add('border-gray-200');
+            });
+            const selectedLabel = document.getElementById(`exam-opt-${qIdx}-${optionId}`);
+            if (selectedLabel) {
+                selectedLabel.classList.remove('border-gray-200');
+                selectedLabel.classList.add('border-crimson-600', 'bg-crimson-50/50');
+            }
+        }
+
+        function startExamTimer() {
+            clearInterval(examTimerInterval);
+            updateTimerDisplay();
+            examTimerInterval = setInterval(() => {
+                examSecondsLeft--;
+                updateTimerDisplay();
+                if (examSecondsLeft <= 0) {
+                    clearInterval(examTimerInterval);
+                    submitMockExam();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(examSecondsLeft / 60);
+            const secs = examSecondsLeft % 60;
+            document.getElementById('exam-timer').innerText =
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function submitMockExam() {
+            clearInterval(examTimerInterval);
+            let correctCount = 0;
+
+            const reviewHtml = examQuestions.map((q, idx) => {
+                const chosenId = examUserAnswers[idx];
+                const isRight = chosenId === q.word.id;
+                if (isRight) correctCount++;
+                const chosenObj = q.options.find(o => o.id === chosenId);
+
+                return `
+                    <div class="p-4 rounded-2xl border ${isRight ? 'border-emerald-200 bg-emerald-50/40' : 'border-red-200 bg-red-50/40'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <div class="text-xs font-bold ${isRight ? 'text-emerald-700' : 'text-red-700'}">
+                                Câu ${idx + 1}: ${isRight ? 'Đúng' : 'Sai'}
+                            </div>
+                            <div class="font-bold text-gray-900 mt-0.5">
+                                <span class="font-chinese text-lg">${q.word.hanzi}</span> (${q.word.pinyin}) — <span class="text-emerald-700">${q.word.meaning}</span>
+                            </div>
+                            ${!isRight ? `<div class="text-xs text-gray-600 mt-0.5">Bạn chọn: ${chosenObj ? chosenObj.meaning : 'Bỏ trống'}</div>` : ''}
+                        </div>
+                        <button onclick="speakChinese('${q.word.hanzi.replace(/'/g, "\\'")}')" class="self-start sm:self-center px-3 py-1.5 bg-white border border-gray-200 rounded-xl text-xs font-semibold text-gray-700 hover:text-crimson-600">
+                            <i class="fas fa-volume-up mr-1"></i> Nghe
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            const totalPoints = Math.round((correctCount / examQuestions.length) * 200);
+            const passed = totalPoints >= 120;
+
+            document.getElementById('exam-room').classList.add('hidden');
+            document.getElementById('exam-results').classList.remove('hidden');
+
+            const badge = document.getElementById('exam-pass-badge');
+            badge.innerText = passed ? 'CHÚC MỪNG: ĐẠT CHỨNG CHỈ HSK' : 'CHƯA ĐẠT (CẦN >= 120 ĐIỂM)';
+            badge.className = `inline-block px-4 py-1.5 rounded-full text-sm font-bold ${passed ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`;
+
+            document.getElementById('exam-final-points').innerText = `${totalPoints} / 200`;
+            document.getElementById('exam-final-correct').innerText = `${correctCount} / ${examQuestions.length}`;
+            document.getElementById('exam-review-list').innerHTML = reviewHtml;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetExamLobby() {
+            clearInterval(examTimerInterval);
+            document.getElementById('exam-results').classList.add('hidden');
+            document.getElementById('exam-room').classList.add('hidden');
+            document.getElementById('exam-lobby').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
