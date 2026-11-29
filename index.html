@@ -92,25 +92,28 @@
             overflow-x: hidden;
             -webkit-tap-highlight-color: transparent;
         }
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom, 0.35rem);
+        }
     </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans antialiased">
+<body class="min-h-screen flex flex-col font-sans antialiased pb-20 md:pb-0">
 
     <!-- Thông báo Toast (Thay thế alert) -->
-    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <div id="toast-container" class="fixed top-4 left-4 right-4 sm:left-auto sm:right-4 z-50 flex flex-col items-center sm:items-end gap-2 pointer-events-none"></div>
 
     <!-- Header / Navigation -->
-    <header class="bg-gradient-to-r from-crimson-800 via-crimson-700 to-crimson-800 text-white shadow-lg sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
+    <header class="bg-gradient-to-r from-crimson-800 via-crimson-700 to-crimson-800 text-white shadow-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-14 sm:h-16">
                 <!-- Logo -->
-                <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('dashboard')">
-                    <div class="w-10 h-10 rounded-xl bg-gold-400 text-crimson-900 flex items-center justify-center font-chinese font-bold text-2xl shadow-inner">
+                <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="switchTab('dashboard')">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gold-400 text-crimson-900 flex items-center justify-center font-chinese font-bold text-xl sm:text-2xl shadow-inner shrink-0">
                         汉
                     </div>
-                    <div>
-                        <h1 class="font-bold text-lg sm:text-xl tracking-tight leading-none">Hán Ngữ HSK 3.0</h1>
-                        <span class="text-xs text-gold-200 font-medium">Chinh phục HSK 1 - 4</span>
+                    <div class="truncate">
+                        <h1 class="font-bold text-base sm:text-xl tracking-tight leading-tight truncate">Hán Ngữ HSK 3.0</h1>
+                        <span class="hidden sm:block text-xs text-gold-200 font-medium">Chinh phục HSK 1 - 4</span>
                     </div>
                 </div>
 
@@ -137,69 +140,75 @@
                 </nav>
 
                 <!-- User Info & Streak Badge -->
-                <div class="flex items-center gap-2 sm:gap-3">
-                    <div class="bg-crimson-900/60 border border-gold-400/30 px-2.5 sm:px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-gold-300" title="Chuỗi ngày học liên tiếp">
+                <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+                    <div class="bg-crimson-900/60 border border-gold-400/30 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full flex items-center gap-1 text-xs sm:text-sm font-semibold text-gold-300" title="Chuỗi ngày học liên tiếp">
                         <i class="fas fa-fire text-orange-400"></i>
                         <span id="header-streak">1</span> <span class="hidden sm:inline">ngày</span>
                     </div>
-                    <div id="user-badge-wrap" class="hidden flex items-center gap-2 bg-white/10 border border-white/20 pl-2.5 pr-1.5 py-1 rounded-full">
-                        <span id="header-username" class="text-xs font-bold text-white max-w-[95px] truncate">Học viên</span>
-                        <span id="header-role-tag" class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-gold-400 text-crimson-950">Admin</span>
-                        <button onclick="logoutUser()" class="w-7 h-7 rounded-full bg-crimson-900/70 hover:bg-red-600 text-white flex items-center justify-center transition" title="Đăng xuất">
+                    <div id="user-badge-wrap" class="hidden flex items-center gap-1.5 bg-white/10 border border-white/20 pl-2 pr-1 py-0.5 sm:py-1 rounded-full">
+                        <span id="header-username" class="text-[11px] sm:text-xs font-bold text-white max-w-[68px] sm:max-w-[100px] truncate">Học viên</span>
+                        <span id="header-role-tag" class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-gold-400 text-crimson-950">Admin</span>
+                        <button onclick="logoutUser()" class="w-7 h-7 rounded-full bg-crimson-900/80 hover:bg-red-600 text-white flex items-center justify-center transition" title="Đăng xuất">
                             <i class="fas fa-sign-out-alt text-xs"></i>
                         </button>
                     </div>
                 </div>
             </div>
         </div>
-
-        <!-- Mobile Bottom/Sub Nav -->
-        <div id="mobile-nav-bar" class="md:hidden grid grid-cols-5 bg-crimson-900/95 px-1.5 py-1.5 gap-1 border-t border-crimson-600/40">
-            <button onclick="switchTab('dashboard')" id="m-nav-dashboard" class="m-nav-btn py-2 px-1 rounded-xl text-[11px] font-medium text-center leading-tight bg-white/20 text-white active:scale-95 transition">
-                <i class="fas fa-chart-pie block text-sm mb-0.5"></i> Tổng quan
-            </button>
-            <button onclick="switchTab('vocab')" id="m-nav-vocab" class="m-nav-btn py-2 px-1 rounded-xl text-[11px] font-medium text-center leading-tight text-crimson-200 active:scale-95 transition">
-                <i class="fas fa-book-open block text-sm mb-0.5"></i> Từ vựng
-            </button>
-            <button onclick="switchTab('review')" id="m-nav-review" class="m-nav-btn py-2 px-1 rounded-xl text-[11px] font-medium text-center leading-tight text-crimson-200 active:scale-95 transition">
-                <i class="fas fa-layer-group block text-sm mb-0.5"></i> Ôn tập
-            </button>
-            <button onclick="switchTab('quiz')" id="m-nav-quiz" class="m-nav-btn py-2 px-1 rounded-xl text-[11px] font-medium text-center leading-tight text-crimson-200 active:scale-95 transition">
-                <i class="fas fa-bolt block text-sm mb-0.5"></i> Kiểm tra
-            </button>
-            <button onclick="switchTab('exam')" id="m-nav-exam" class="m-nav-btn py-2 px-1 rounded-xl text-[11px] font-medium text-center leading-tight text-crimson-200 active:scale-95 transition">
-                <i class="fas fa-award block text-sm mb-0.5"></i> Thi thử
-            </button>
-            <button onclick="switchTab('users')" id="m-nav-users" class="admin-only hidden m-nav-btn py-2 px-1 rounded-xl text-[11px] font-medium text-center leading-tight text-gold-300 active:scale-95 transition">
-                <i class="fas fa-users-cog block text-sm mb-0.5"></i> Tài khoản
-            </button>
-        </div>
     </header>
 
+    <!-- Fixed Mobile Bottom Navigation Bar (Chuẩn ứng dụng di động, dễ bấm bằng ngón cái) -->
+    <nav id="mobile-nav-bar" class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-gray-200 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] z-40 grid grid-cols-5 px-1 pt-1.5 pb-safe">
+        <button onclick="switchTab('dashboard')" id="m-nav-dashboard" class="m-nav-btn py-1.5 px-0.5 rounded-xl text-[10px] font-semibold text-center leading-tight text-crimson-700 bg-crimson-50 active:scale-95 transition flex flex-col items-center justify-center gap-1">
+            <i class="fas fa-chart-pie text-base"></i>
+            <span>Tổng quan</span>
+        </button>
+        <button onclick="switchTab('vocab')" id="m-nav-vocab" class="m-nav-btn py-1.5 px-0.5 rounded-xl text-[10px] font-semibold text-center leading-tight text-gray-500 active:scale-95 transition flex flex-col items-center justify-center gap-1">
+            <i class="fas fa-book-open text-base"></i>
+            <span>Từ vựng</span>
+        </button>
+        <button onclick="switchTab('review')" id="m-nav-review" class="m-nav-btn py-1.5 px-0.5 rounded-xl text-[10px] font-semibold text-center leading-tight text-gray-500 active:scale-95 transition flex flex-col items-center justify-center gap-1">
+            <i class="fas fa-layer-group text-base"></i>
+            <span>Ôn tập</span>
+        </button>
+        <button onclick="switchTab('quiz')" id="m-nav-quiz" class="m-nav-btn py-1.5 px-0.5 rounded-xl text-[10px] font-semibold text-center leading-tight text-gray-500 active:scale-95 transition flex flex-col items-center justify-center gap-1">
+            <i class="fas fa-bolt text-base"></i>
+            <span>Kiểm tra</span>
+        </button>
+        <button onclick="switchTab('exam')" id="m-nav-exam" class="m-nav-btn py-1.5 px-0.5 rounded-xl text-[10px] font-semibold text-center leading-tight text-gray-500 active:scale-95 transition flex flex-col items-center justify-center gap-1">
+            <i class="fas fa-award text-base"></i>
+            <span>Thi thử</span>
+        </button>
+        <button onclick="switchTab('users')" id="m-nav-users" class="admin-only hidden m-nav-btn py-1.5 px-0.5 rounded-xl text-[10px] font-semibold text-center leading-tight text-amber-700 active:scale-95 transition flex flex-col items-center justify-center gap-1">
+            <i class="fas fa-users-cog text-base"></i>
+            <span>Tài khoản</span>
+        </button>
+    </nav>
+
     <!-- Main Content Area -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6">
 
         <!-- ==================== TAB 1: DASHBOARD ==================== -->
-        <section id="tab-dashboard" class="tab-content space-y-6">
+        <section id="tab-dashboard" class="tab-content space-y-4 sm:space-y-6">
             <!-- Welcome Banner -->
-            <div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/80 rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
-                <div class="space-y-2 text-center md:text-left">
-                    <span class="inline-block px-3 py-1 bg-crimson-100 text-crimson-700 rounded-full text-xs font-bold uppercase tracking-wider">Hệ thống HSK 3.0 Tiêu Chuẩn</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Chào mừng <span id="welcome-display-name" class="text-crimson-700">bạn</span> trở lại! <span class="font-chinese text-crimson-700">加油！</span></h2>
-                    <p class="text-gray-600 max-w-xl text-sm sm:text-base">Học từ vựng trực quan qua hình ảnh sinh động, luyện nghe phát âm chuẩn bản xứ và tự động lưu tiến trình học tập riêng của bạn.</p>
-                    <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-3">
-                        <button onclick="switchTab('review')" class="px-5 py-2.5 bg-crimson-600 hover:bg-crimson-700 text-white font-semibold rounded-xl shadow-md shadow-crimson-600/20 transition flex items-center gap-2">
+            <div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/80 rounded-2xl p-4 sm:p-6 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
+                <div class="space-y-2 text-center md:text-left w-full">
+                    <span class="inline-block px-2.5 py-0.5 bg-crimson-100 text-crimson-700 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider">Hệ thống HSK 3.0 Tiêu Chuẩn</span>
+                    <h2 class="text-xl sm:text-3xl font-bold text-gray-900">Chào mừng <span id="welcome-display-name" class="text-crimson-700">bạn</span> trở lại! <span class="font-chinese text-crimson-700">加油！</span></h2>
+                    <p class="text-gray-600 max-w-xl text-xs sm:text-base leading-relaxed">Học từ vựng trực quan qua hình ảnh sinh động, luyện nghe phát âm chuẩn bản xứ và tự động lưu tiến trình học tập riêng của bạn.</p>
+                    <div class="pt-2 grid grid-cols-1 sm:flex sm:flex-wrap justify-center md:justify-start gap-2.5 sm:gap-3">
+                        <button onclick="switchTab('review')" class="w-full sm:w-auto justify-center px-5 py-3 sm:py-2.5 bg-crimson-600 hover:bg-crimson-700 text-white text-sm font-semibold rounded-xl shadow-md shadow-crimson-600/20 transition flex items-center gap-2 active:scale-98">
                             <i class="fas fa-play"></i> Ôn tập ngay hôm nay
                         </button>
-                        <button onclick="openImportModal()" class="admin-only hidden px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-md shadow-emerald-600/20 transition flex items-center gap-2">
+                        <button onclick="openImportModal()" class="admin-only hidden w-full sm:w-auto justify-center px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-md shadow-emerald-600/20 transition flex items-center gap-2">
                             <i class="fas fa-file-excel"></i> Nhập file Excel HSK
                         </button>
-                        <button onclick="autoFillMissingImages()" class="admin-only hidden px-5 py-2.5 bg-white hover:bg-amber-50 text-amber-800 border border-amber-300 font-semibold rounded-xl transition flex items-center gap-2">
+                        <button onclick="autoFillMissingImages()" class="admin-only hidden w-full sm:w-auto justify-center px-5 py-2.5 bg-white hover:bg-amber-50 text-amber-800 border border-amber-300 text-sm font-semibold rounded-xl transition flex items-center gap-2">
                             <i class="fas fa-magic text-amber-500"></i> Tự động tìm ảnh thiếu
                         </button>
                     </div>
                 </div>
-                <div class="hidden sm:flex items-center justify-center w-36 h-36 rounded-2xl bg-gradient-to-br from-crimson-600 to-amber-500 text-white shadow-lg transform rotate-3">
+                <div class="hidden sm:flex items-center justify-center w-36 h-36 rounded-2xl bg-gradient-to-br from-crimson-600 to-amber-500 text-white shadow-lg transform rotate-3 shrink-0">
                     <div class="text-center">
                         <div class="font-chinese text-4xl font-bold mb-1">学习</div>
                         <div class="text-xs font-medium tracking-widest uppercase opacity-90">Xuéxí</div>
@@ -208,51 +217,51 @@
             </div>
 
             <!-- Stats Grid -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div class="bg-white p-3.5 sm:p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-3 sm:gap-4">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg sm:text-xl shrink-0">
                         <i class="fas fa-book"></i>
                     </div>
-                    <div>
-                        <p class="text-xs text-gray-500 font-medium">Tổng từ vựng</p>
-                        <h3 class="text-2xl font-bold text-gray-900" id="stat-total">0</h3>
+                    <div class="min-w-0">
+                        <p class="text-[11px] sm:text-xs text-gray-500 font-medium truncate">Tổng từ vựng</p>
+                        <h3 class="text-xl sm:text-2xl font-bold text-gray-900" id="stat-total">0</h3>
                     </div>
                 </div>
-                <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+                <div class="bg-white p-3.5 sm:p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-3 sm:gap-4">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg sm:text-xl shrink-0">
                         <i class="fas fa-check-circle"></i>
                     </div>
-                    <div>
-                        <p class="text-xs text-gray-500 font-medium">Đã thuộc lòng</p>
-                        <h3 class="text-2xl font-bold text-emerald-600" id="stat-mastered">0</h3>
+                    <div class="min-w-0">
+                        <p class="text-[11px] sm:text-xs text-gray-500 font-medium truncate">Đã thuộc lòng</p>
+                        <h3 class="text-xl sm:text-2xl font-bold text-emerald-600" id="stat-mastered">0</h3>
                     </div>
                 </div>
-                <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+                <div class="bg-white p-3.5 sm:p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-3 sm:gap-4">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg sm:text-xl shrink-0">
                         <i class="fas fa-clock"></i>
                     </div>
-                    <div>
-                        <p class="text-xs text-gray-500 font-medium">Đang ôn tập</p>
-                        <h3 class="text-2xl font-bold text-amber-600" id="stat-learning">0</h3>
+                    <div class="min-w-0">
+                        <p class="text-[11px] sm:text-xs text-gray-500 font-medium truncate">Đang ôn tập</p>
+                        <h3 class="text-xl sm:text-2xl font-bold text-amber-600" id="stat-learning">0</h3>
                     </div>
                 </div>
-                <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl">
+                <div class="bg-white p-3.5 sm:p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center gap-3 sm:gap-4">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg sm:text-xl shrink-0">
                         <i class="fas fa-image"></i>
                     </div>
-                    <div>
-                        <p class="text-xs text-gray-500 font-medium">Từ có hình ảnh</p>
-                        <h3 class="text-2xl font-bold text-purple-600" id="stat-images">0</h3>
+                    <div class="min-w-0">
+                        <p class="text-[11px] sm:text-xs text-gray-500 font-medium truncate">Từ có hình ảnh</p>
+                        <h3 class="text-xl sm:text-2xl font-bold text-purple-600" id="stat-images">0</h3>
                     </div>
                 </div>
             </div>
 
             <!-- HSK Level Progress -->
-            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 sm:mb-6">
                     <div>
-                        <h3 class="text-lg font-bold text-gray-900">Tiến độ cá nhân theo cấp độ HSK 3.0</h3>
-                        <p class="text-sm text-gray-500">Dữ liệu tiến trình của riêng tài khoản bạn được đồng bộ tự động</p>
+                        <h3 class="text-base sm:text-lg font-bold text-gray-900">Tiến độ cá nhân theo cấp độ HSK 3.0</h3>
+                        <p class="text-xs sm:text-sm text-gray-500">Dữ liệu tiến trình của riêng tài khoản bạn được đồng bộ tự động</p>
                     </div>
                     <div class="flex flex-wrap gap-2">
                         <button onclick="openResetProgressModal()" class="text-xs font-semibold text-amber-800 hover:text-amber-900 flex items-center gap-1.5 bg-amber-100/80 hover:bg-amber-200/80 px-3 py-2 rounded-xl transition" title="Đặt lại trạng thái Đã thuộc lòng và Đang ôn tập của bạn">
@@ -267,45 +276,45 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4" id="hsk-progress-cards">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4" id="hsk-progress-cards">
                     <!-- Rendered dynamically -->
                 </div>
             </div>
         </section>
 
         <!-- ==================== TAB 2: VOCABULARY & IMAGE MANAGER ==================== -->
-        <section id="tab-vocab" class="tab-content hidden space-y-6">
+        <section id="tab-vocab" class="tab-content hidden space-y-4 sm:space-y-6">
             <!-- Top Controls -->
-            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-gray-100 shadow-sm space-y-4">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="bg-white p-3.5 sm:p-5 rounded-2xl border border-gray-100 shadow-sm space-y-3 sm:space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                     <div>
-                        <h2 class="text-xl font-bold text-gray-900">Kho Từ Vựng HSK 3.0 & Hình Ảnh</h2>
-                        <p id="vocab-subtitle" class="text-sm text-gray-500">Tra cứu từ vựng, nghe phát âm chuẩn và theo dõi trạng thái ghi nhớ cá nhân</p>
+                        <h2 class="text-lg sm:text-xl font-bold text-gray-900">Kho Từ Vựng HSK 3.0 & Hình Ảnh</h2>
+                        <p id="vocab-subtitle" class="text-xs sm:text-sm text-gray-500">Tra cứu từ vựng, nghe phát âm chuẩn và theo dõi trạng thái ghi nhớ cá nhân</p>
                     </div>
-                    <div class="admin-only hidden flex flex-wrap items-center gap-2.5">
-                        <button onclick="autoFillMissingImages()" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-2">
-                            <i class="fas fa-wand-magic-sparkles"></i> Tự động tìm ảnh thiếu
+                    <div class="admin-only hidden grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+                        <button onclick="autoFillMissingImages()" class="px-3 py-2 bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
+                            <i class="fas fa-wand-magic-sparkles"></i> Tìm ảnh thiếu
                         </button>
-                        <button onclick="openImportModal()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-2">
-                            <i class="fas fa-file-import"></i> Nhập Excel (.xlsx/.xlsm)
+                        <button onclick="openImportModal()" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
+                            <i class="fas fa-file-import"></i> Nhập Excel
                         </button>
-                        <button onclick="openAddWordModal()" class="px-4 py-2 bg-crimson-600 hover:bg-crimson-700 text-white text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-2">
+                        <button onclick="openAddWordModal()" class="col-span-2 sm:col-span-1 px-4 py-2 bg-crimson-600 hover:bg-crimson-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
                             <i class="fas fa-plus"></i> Thêm từ mới
                         </button>
                     </div>
                 </div>
 
                 <!-- Filters -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-gray-100">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 pt-2 border-t border-gray-100">
                     <!-- Search -->
-                    <div class="relative">
-                        <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"></i>
-                        <input type="text" id="vocab-search" oninput="renderVocabList()" placeholder="Tìm chữ Hán, Pinyin, nghĩa..." class="w-full pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500 focus:bg-white">
+                    <div class="relative col-span-2 lg:col-span-1">
+                        <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs sm:text-sm"></i>
+                        <input type="text" id="vocab-search" oninput="renderVocabList()" placeholder="Tìm chữ Hán, Pinyin, nghĩa..." class="w-full pl-9 pr-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500 focus:bg-white">
                     </div>
 
                     <!-- HSK Level Filter -->
-                    <select id="vocab-level-filter" onchange="renderVocabList()" class="w-full px-3.5 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
-                        <option value="all">Tất cả cấp độ (HSK 1 - 4B)</option>
+                    <select id="vocab-level-filter" onchange="renderVocabList()" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                        <option value="all">Tất cả cấp độ</option>
                         <option value="1">HSK 1 (3.0)</option>
                         <option value="2">HSK 2 (3.0)</option>
                         <option value="3">HSK 3 (3.0)</option>
@@ -314,7 +323,7 @@
                     </select>
 
                     <!-- Status Filter -->
-                    <select id="vocab-status-filter" onchange="renderVocabList()" class="w-full px-3.5 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                    <select id="vocab-status-filter" onchange="renderVocabList()" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
                         <option value="all">Tất cả trạng thái</option>
                         <option value="new">Chưa học</option>
                         <option value="learning">Đang ôn tập</option>
@@ -322,7 +331,7 @@
                     </select>
 
                     <!-- Image Filter -->
-                    <select id="vocab-image-filter" onchange="renderVocabList()" class="w-full px-3.5 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                    <select id="vocab-image-filter" onchange="renderVocabList()" class="col-span-2 lg:col-span-1 w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
                         <option value="all">Tất cả (Có & Chưa có ảnh)</option>
                         <option value="has-image">Đã có ảnh minh họa</option>
                         <option value="no-image">Chưa có ảnh minh họa</option>
@@ -331,17 +340,17 @@
             </div>
 
             <!-- Vocab Grid -->
-            <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
                 <!-- Cards rendered via JS -->
             </div>
         </section>
 
         <!-- ==================== TAB 3: SMART FLASHCARD REVIEW ==================== -->
-        <section id="tab-review" class="tab-content hidden max-w-3xl mx-auto space-y-6">
+        <section id="tab-review" class="tab-content hidden max-w-3xl mx-auto space-y-4 sm:space-y-6">
             <!-- Review Controls -->
-            <div class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm flex flex-wrap items-center justify-between gap-4">
-                <div class="flex flex-wrap items-center gap-2.5">
-                    <select id="review-level-select" onchange="initReviewSession()" class="px-3.5 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-crimson-500">
+            <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-gray-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
+                <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+                    <select id="review-level-select" onchange="initReviewSession()" class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-crimson-500">
                         <option value="all">Tất cả HSK 1 - 4B</option>
                         <option value="1">HSK 1</option>
                         <option value="2">HSK 2</option>
@@ -349,28 +358,28 @@
                         <option value="4A">HSK 4A</option>
                         <option value="4B">HSK 4B</option>
                     </select>
-                    <select id="review-mode-select" onchange="initReviewSession()" class="px-3.5 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-crimson-500">
-                        <option value="due">Cần ôn tập / Chưa thuộc</option>
+                    <select id="review-mode-select" onchange="initReviewSession()" class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                        <option value="due">Cần ôn / Chưa thuộc</option>
                         <option value="all">Ôn tất cả từ</option>
                     </select>
-                    <select id="speech-rate-select" class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs font-medium text-gray-700" title="Tốc độ đọc tiếng Trung">
-                        <option value="0.85">Tốc độ: Chuẩn (0.85x)</option>
-                        <option value="0.6">Tốc độ: Chậm (0.6x)</option>
-                        <option value="1.05">Tốc độ: Nhanh (1.05x)</option>
+                    <select id="speech-rate-select" class="col-span-2 sm:col-span-1 px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs font-medium text-gray-700" title="Tốc độ đọc tiếng Trung">
+                        <option value="0.85">Tốc độ đọc: Chuẩn (0.85x)</option>
+                        <option value="0.6">Tốc độ đọc: Chậm (0.6x)</option>
+                        <option value="1.05">Tốc độ đọc: Nhanh (1.05x)</option>
                     </select>
                 </div>
-                <div class="text-sm font-semibold text-gray-600 bg-amber-50 px-3.5 py-1.5 rounded-xl border border-amber-200">
+                <div class="text-xs sm:text-sm font-semibold text-gray-600 bg-amber-50 px-3.5 py-1.5 rounded-xl border border-amber-200 text-center">
                     Thẻ: <span id="review-counter" class="text-crimson-600">0 / 0</span>
                 </div>
             </div>
 
             <!-- Flashcard Container -->
             <div id="flashcard-area" class="relative">
-                <div class="perspective-1000 w-full h-[440px] sm:h-[460px] cursor-pointer" onclick="flipFlashcard()">
+                <div class="perspective-1000 w-full h-[380px] sm:h-[450px] cursor-pointer" onclick="flipFlashcard()">
                     <div id="flashcard-inner" class="relative w-full h-full transform-style-3d shadow-xl rounded-3xl">
                         
                         <!-- FRONT OF CARD -->
-                        <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border-2 border-amber-100 p-6 sm:p-8 flex flex-col justify-between">
+                        <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border-2 border-amber-100 p-4 sm:p-8 flex flex-col justify-between">
                             <div class="flex justify-between items-center">
                                 <span id="fc-level-badge" class="px-3 py-1 bg-crimson-100 text-crimson-700 text-xs font-bold rounded-full">HSK 1</span>
                                 <div class="flex items-center gap-2">
@@ -383,16 +392,16 @@
                                 </div>
                             </div>
 
-                            <div class="flex-1 flex flex-col items-center justify-center text-center my-2">
+                            <div class="flex-1 flex flex-col items-center justify-center text-center my-1">
                                 <!-- Optional Image Hint on Front -->
-                                <div id="fc-front-img-wrap" class="mb-4 hidden">
-                                    <img id="fc-front-img" src="" alt="Minh họa" class="w-32 h-32 sm:w-36 sm:h-36 object-cover rounded-2xl shadow-md border border-gray-100 mx-auto">
+                                <div id="fc-front-img-wrap" class="mb-3 hidden">
+                                    <img id="fc-front-img" src="" alt="Minh họa" class="w-24 h-24 sm:w-36 sm:h-36 object-cover rounded-2xl shadow-md border border-gray-100 mx-auto">
                                 </div>
-                                <h2 id="fc-hanzi" class="font-chinese text-6xl sm:text-7xl font-bold text-gray-900 tracking-wide mb-3">你好</h2>
-                                <button onclick="event.stopPropagation(); toggleHintPinyin()" id="fc-pinyin-hint-btn" class="text-xs text-gray-400 hover:text-crimson-600 underline">
+                                <h2 id="fc-hanzi" class="font-chinese text-5xl sm:text-7xl font-bold text-gray-900 tracking-wide mb-2 sm:mb-3">你好</h2>
+                                <button onclick="event.stopPropagation(); toggleHintPinyin()" id="fc-pinyin-hint-btn" class="text-xs text-gray-400 hover:text-crimson-600 underline py-1">
                                     Hiện gợi ý Pinyin
                                 </button>
-                                <p id="fc-front-pinyin" class="text-xl text-crimson-600 font-medium mt-1 hidden">nǐ hǎo</p>
+                                <p id="fc-front-pinyin" class="text-lg sm:text-xl text-crimson-600 font-medium mt-1 hidden">nǐ hǎo</p>
                             </div>
 
                             <div class="text-center text-xs text-gray-400 flex items-center justify-center gap-1.5">
@@ -401,18 +410,18 @@
                         </div>
 
                         <!-- BACK OF CARD -->
-                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-b from-white to-amber-50/50 rounded-3xl border-2 border-crimson-200 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
-                            <div class="flex justify-between items-start border-b border-gray-100 pb-4">
-                                <div class="flex items-center gap-4">
-                                    <img id="fc-back-img" src="" alt="" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-gray-200 shadow-sm hidden">
-                                    <div>
-                                        <div class="flex items-baseline gap-2.5">
-                                            <h3 id="fc-back-hanzi" class="font-chinese text-3xl sm:text-4xl font-bold text-gray-900">你好</h3>
-                                            <span id="fc-back-pinyin" class="text-lg sm:text-xl font-semibold text-crimson-600">nǐ hǎo</span>
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-b from-white to-amber-50/50 rounded-3xl border-2 border-crimson-200 p-4 sm:p-8 flex flex-col justify-between overflow-y-auto">
+                            <div class="flex justify-between items-start border-b border-gray-100 pb-3 sm:pb-4 gap-2">
+                                <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                                    <img id="fc-back-img" src="" alt="" class="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl object-cover border border-gray-200 shadow-sm hidden shrink-0">
+                                    <div class="min-w-0">
+                                        <div class="flex flex-wrap items-baseline gap-2">
+                                            <h3 id="fc-back-hanzi" class="font-chinese text-2xl sm:text-4xl font-bold text-gray-900">你好</h3>
+                                            <span id="fc-back-pinyin" class="text-base sm:text-xl font-semibold text-crimson-600">nǐ hǎo</span>
                                         </div>
-                                        <div class="flex items-center gap-2 mt-1">
-                                            <span id="fc-pos" class="px-2 py-0.5 bg-gray-200 text-gray-700 text-xs rounded font-medium">Đại từ</span>
-                                            <p id="fc-meaning" class="text-lg sm:text-xl font-bold text-gray-800">Xin chào</p>
+                                        <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                                            <span id="fc-pos" class="px-2 py-0.5 bg-gray-200 text-gray-700 text-[11px] rounded font-medium">Đại từ</span>
+                                            <p id="fc-meaning" class="text-base sm:text-xl font-bold text-gray-800">Xin chào</p>
                                         </div>
                                     </div>
                                 </div>
@@ -422,19 +431,19 @@
                             </div>
 
                             <!-- Example Box -->
-                            <div class="my-auto bg-white p-4 sm:p-5 rounded-2xl border border-amber-200/70 shadow-sm space-y-2">
+                            <div class="my-auto bg-white p-3.5 sm:p-5 rounded-2xl border border-amber-200/70 shadow-sm space-y-1.5 sm:space-y-2">
                                 <div class="flex items-center justify-between">
-                                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Câu ví dụ thực tế</span>
+                                    <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-amber-600">Câu ví dụ thực tế</span>
                                     <button onclick="event.stopPropagation(); speakChinese(currentReviewWord.exampleHanzi)" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-800 px-2.5 py-1 rounded-lg font-medium flex items-center gap-1 transition">
                                         <i class="fas fa-volume-up"></i> Nghe câu
                                     </button>
                                 </div>
-                                <p id="fc-ex-hanzi" class="font-chinese text-xl sm:text-2xl font-medium text-gray-900">你好，很高兴认识你！</p>
-                                <p id="fc-ex-pinyin" class="text-sm text-crimson-600 font-medium">Nǐ hǎo, hěn gāoxìng rènshi nǐ!</p>
-                                <p id="fc-ex-vi" class="text-sm sm:text-base text-gray-600 italic">Xin chào, rất vui được làm quen với bạn!</p>
+                                <p id="fc-ex-hanzi" class="font-chinese text-lg sm:text-2xl font-medium text-gray-900">你好，很高兴认识你！</p>
+                                <p id="fc-ex-pinyin" class="text-xs sm:text-sm text-crimson-600 font-medium">Nǐ hǎo, hěn gāoxìng rènshi nǐ!</p>
+                                <p id="fc-ex-vi" class="text-xs sm:text-base text-gray-600 italic">Xin chào, rất vui được làm quen với bạn!</p>
                             </div>
 
-                            <div class="text-center text-xs text-gray-400 pt-2">
+                            <div class="text-center text-[11px] sm:text-xs text-gray-400 pt-2">
                                 Đánh giá mức độ ghi nhớ bên dưới để chuyển thẻ tiếp theo
                             </div>
                         </div>
@@ -443,33 +452,33 @@
                 </div>
 
                 <!-- SRS Rating Buttons -->
-                <div class="mt-6 grid grid-cols-4 gap-2.5 sm:gap-4">
-                    <button onclick="rateFlashcard('new')" class="py-3 px-2 bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 rounded-2xl font-semibold text-xs sm:text-sm transition flex flex-col items-center gap-1">
-                        <span class="text-base sm:text-lg">😵</span>
+                <div class="mt-4 sm:mt-6 grid grid-cols-4 gap-2 sm:gap-4">
+                    <button onclick="rateFlashcard('new')" class="py-2.5 sm:py-3 px-1 bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 rounded-2xl font-semibold text-[11px] sm:text-sm transition flex flex-col items-center gap-1 active:scale-95">
+                        <span class="text-lg">😵</span>
                         <span>Quên rồi</span>
                     </button>
-                    <button onclick="rateFlashcard('learning')" class="py-3 px-2 bg-orange-50 hover:bg-orange-100 border border-orange-200 text-orange-700 rounded-2xl font-semibold text-xs sm:text-sm transition flex flex-col items-center gap-1">
-                        <span class="text-base sm:text-lg">🤔</span>
+                    <button onclick="rateFlashcard('learning')" class="py-2.5 sm:py-3 px-1 bg-orange-50 hover:bg-orange-100 border border-orange-200 text-orange-700 rounded-2xl font-semibold text-[11px] sm:text-sm transition flex flex-col items-center gap-1 active:scale-95">
+                        <span class="text-lg">🤔</span>
                         <span>Hơi khó</span>
                     </button>
-                    <button onclick="rateFlashcard('learning_good')" class="py-3 px-2 bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 rounded-2xl font-semibold text-xs sm:text-sm transition flex flex-col items-center gap-1">
-                        <span class="text-base sm:text-lg">🙂</span>
+                    <button onclick="rateFlashcard('learning_good')" class="py-2.5 sm:py-3 px-1 bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 rounded-2xl font-semibold text-[11px] sm:text-sm transition flex flex-col items-center gap-1 active:scale-95">
+                        <span class="text-lg">🙂</span>
                         <span>Nhớ tốt</span>
                     </button>
-                    <button onclick="rateFlashcard('mastered')" class="py-3 px-2 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 rounded-2xl font-semibold text-xs sm:text-sm transition flex flex-col items-center gap-1">
-                        <span class="text-base sm:text-lg">🤩</span>
+                    <button onclick="rateFlashcard('mastered')" class="py-2.5 sm:py-3 px-1 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 rounded-2xl font-semibold text-[11px] sm:text-sm transition flex flex-col items-center gap-1 active:scale-95">
+                        <span class="text-lg">🤩</span>
                         <span>Đã thuộc</span>
                     </button>
                 </div>
             </div>
 
             <!-- Empty Review State -->
-            <div id="review-empty" class="hidden bg-white rounded-3xl p-10 text-center border border-gray-100 shadow-sm space-y-4">
-                <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto">
+            <div id="review-empty" class="hidden bg-white rounded-3xl p-6 sm:p-10 text-center border border-gray-100 shadow-sm space-y-4">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-2xl sm:text-3xl mx-auto">
                     <i class="fas fa-check-double"></i>
                 </div>
-                <h3 class="text-2xl font-bold text-gray-900">Tuyệt vời! Bạn đã ôn hết từ trong mục này</h3>
-                <p class="text-gray-500 max-w-md mx-auto">Bạn có thể chọn chế độ "Ôn tất cả từ" hoặc chuyển sang cấp độ HSK cao hơn để tiếp tục chinh phục.</p>
+                <h3 class="text-xl sm:text-2xl font-bold text-gray-900">Tuyệt vời! Bạn đã ôn hết từ trong mục này</h3>
+                <p class="text-sm text-gray-500 max-w-md mx-auto">Bạn có thể chọn chế độ "Ôn tất cả từ" hoặc chuyển sang cấp độ HSK cao hơn để tiếp tục chinh phục.</p>
                 <button onclick="document.getElementById('review-mode-select').value='all'; initReviewSession();" class="px-6 py-2.5 bg-crimson-600 text-white font-semibold rounded-xl hover:bg-crimson-700 transition">
                     Ôn lại toàn bộ thẻ
                 </button>
@@ -477,11 +486,11 @@
         </section>
 
         <!-- ==================== TAB 4: QUICK QUIZ ==================== -->
-        <section id="tab-quiz" class="tab-content hidden max-w-3xl mx-auto space-y-6">
+        <section id="tab-quiz" class="tab-content hidden max-w-3xl mx-auto space-y-4 sm:space-y-6">
             <!-- Quiz Setup / Header -->
-            <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-wrap items-center justify-between gap-4">
-                <div class="flex flex-wrap items-center gap-3">
-                    <select id="quiz-level" onchange="startQuickQuiz()" class="px-3.5 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-crimson-500">
+            <div class="bg-white p-3.5 sm:p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5">
+                    <select id="quiz-level" onchange="startQuickQuiz()" class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-crimson-500">
                         <option value="all">Cấp độ: Tất cả HSK 1-4B</option>
                         <option value="1">Cấp độ: HSK 1</option>
                         <option value="2">Cấp độ: HSK 2</option>
@@ -489,121 +498,121 @@
                         <option value="4A">Cấp độ: HSK 4A</option>
                         <option value="4B">Cấp độ: HSK 4B</option>
                     </select>
-                    <select id="quiz-type" onchange="startQuickQuiz()" class="px-3.5 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                    <select id="quiz-type" onchange="startQuickQuiz()" class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-crimson-500">
                         <option value="mixed">Dạng bài: Tổng hợp ngẫu nhiên</option>
                         <option value="hanzi-to-vi">Nhìn Chữ Hán / Ảnh -> Chọn Nghĩa</option>
                         <option value="listen-to-hanzi">Nghe Phát Âm -> Chọn Chữ Hán</option>
                         <option value="vi-to-hanzi">Nhìn Nghĩa Việt / Ảnh -> Chọn Chữ Hán</option>
                     </select>
                 </div>
-                <div class="flex items-center gap-3">
-                    <span class="px-3 py-1.5 bg-emerald-50 text-emerald-700 font-bold rounded-xl text-sm border border-emerald-200">
+                <div class="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-100">
+                    <span class="px-3 py-1.5 bg-emerald-50 text-emerald-700 font-bold rounded-xl text-xs sm:text-sm border border-emerald-200">
                         Điểm: <span id="quiz-score">0</span>
                     </span>
-                    <button onclick="startQuickQuiz()" class="p-2 text-gray-500 hover:text-crimson-600 rounded-xl hover:bg-gray-100" title="Làm mới câu hỏi">
-                        <i class="fas fa-redo"></i>
+                    <button onclick="startQuickQuiz()" class="px-3 py-1.5 text-xs font-semibold text-gray-600 hover:text-crimson-600 rounded-xl bg-gray-100 hover:bg-gray-200 flex items-center gap-1.5" title="Làm mới câu hỏi">
+                        <i class="fas fa-redo"></i> Làm mới
                     </button>
                 </div>
             </div>
 
             <!-- Quiz Card -->
-            <div id="quiz-container" class="bg-white rounded-3xl border border-gray-100 shadow-lg p-6 sm:p-8 space-y-6">
-                <div class="flex justify-between items-center text-xs font-bold text-gray-400 uppercase tracking-wider">
-                    <span id="quiz-q-type-label">Nhìn chữ Hán chọn nghĩa đúng</span>
-                    <span id="quiz-q-progress">Câu 1 / 10</span>
+            <div id="quiz-container" class="bg-white rounded-3xl border border-gray-100 shadow-lg p-4 sm:p-8 space-y-5">
+                <div class="flex justify-between items-center text-[11px] sm:text-xs font-bold text-gray-400 uppercase tracking-wider gap-2">
+                    <span id="quiz-q-type-label" class="truncate">Nhìn chữ Hán chọn nghĩa đúng</span>
+                    <span id="quiz-q-progress" class="shrink-0">Câu 1 / 10</span>
                 </div>
 
                 <!-- Question Prompt -->
-                <div id="quiz-prompt-area" class="text-center py-4 space-y-3">
+                <div id="quiz-prompt-area" class="text-center py-2 sm:py-4 space-y-2.5">
                     <!-- Dynamic prompt -->
                 </div>
 
                 <!-- Options Grid -->
-                <div id="quiz-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div id="quiz-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5">
                     <!-- Dynamic options -->
                 </div>
 
                 <!-- Feedback & Next -->
-                <div id="quiz-feedback" class="hidden p-4 rounded-2xl flex items-center justify-between">
-                    <div id="quiz-feedback-text" class="font-medium text-sm"></div>
-                    <button onclick="nextQuizQuestion()" class="px-5 py-2 bg-gray-900 text-white text-sm font-semibold rounded-xl hover:bg-gray-800 transition">
+                <div id="quiz-feedback" class="hidden p-3.5 sm:p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div id="quiz-feedback-text" class="font-medium text-xs sm:text-sm"></div>
+                    <button onclick="nextQuizQuestion()" class="w-full sm:w-auto px-5 py-2.5 bg-gray-900 text-white text-xs sm:text-sm font-semibold rounded-xl hover:bg-gray-800 transition shrink-0">
                         Câu tiếp theo <i class="fas fa-arrow-right ml-1"></i>
                     </button>
                 </div>
             </div>
 
             <!-- Quiz Summary -->
-            <div id="quiz-summary" class="hidden bg-white rounded-3xl border border-gray-100 shadow-lg p-8 text-center space-y-5">
-                <div class="w-20 h-20 rounded-full bg-gold-100 text-gold-600 flex items-center justify-center text-4xl mx-auto">
+            <div id="quiz-summary" class="hidden bg-white rounded-3xl border border-gray-100 shadow-lg p-6 sm:p-8 text-center space-y-5">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gold-100 text-gold-600 flex items-center justify-center text-3xl sm:text-4xl mx-auto">
                     <i class="fas fa-trophy"></i>
                 </div>
-                <h3 class="text-2xl font-bold text-gray-900">Hoàn thành bài kiểm tra nhanh!</h3>
-                <p class="text-gray-600">Bạn trả lời đúng <span id="quiz-final-score" class="font-bold text-crimson-600 text-xl">8/10</span> câu hỏi.</p>
-                <button onclick="startQuickQuiz()" class="px-6 py-3 bg-crimson-600 hover:bg-crimson-700 text-white font-semibold rounded-xl shadow-md transition">
+                <h3 class="text-xl sm:text-2xl font-bold text-gray-900">Hoàn thành bài kiểm tra nhanh!</h3>
+                <p class="text-sm sm:text-base text-gray-600">Bạn trả lời đúng <span id="quiz-final-score" class="font-bold text-crimson-600 text-xl">8/10</span> câu hỏi.</p>
+                <button onclick="startQuickQuiz()" class="w-full sm:w-auto px-6 py-3 bg-crimson-600 hover:bg-crimson-700 text-white font-semibold rounded-xl shadow-md transition">
                     Luyện tập lượt mới
                 </button>
             </div>
         </section>
 
         <!-- ==================== TAB 5: MOCK HSK EXAM ==================== -->
-        <section id="tab-exam" class="tab-content hidden max-w-4xl mx-auto space-y-6">
+        <section id="tab-exam" class="tab-content hidden max-w-4xl mx-auto space-y-4 sm:space-y-6">
             <!-- Exam Lobby (Start Screen) -->
-            <div id="exam-lobby" class="bg-white rounded-3xl border border-gray-100 shadow-sm p-5 sm:p-8 lg:p-10 space-y-6 sm:space-y-8">
-                <div class="text-center max-w-xl mx-auto space-y-2.5">
+            <div id="exam-lobby" class="bg-white rounded-3xl border border-gray-100 shadow-sm p-4 sm:p-8 lg:p-10 space-y-5 sm:space-y-8">
+                <div class="text-center max-w-xl mx-auto space-y-2">
                     <span class="inline-block px-3 py-1 bg-crimson-100 text-crimson-700 rounded-full text-xs font-bold uppercase tracking-wider">Phòng Thi Mô Phỏng HSK 3.0</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Chọn Cấp Độ Thi Thử</h2>
-                    <p class="text-sm sm:text-base text-gray-500">Đề thi gồm Phần I (Nghe hiểu) và Phần II (Đọc hiểu) có tính giờ tự động và chấm điểm chuẩn thang 200.</p>
+                    <h2 class="text-xl sm:text-3xl font-bold text-gray-900">Chọn Cấp Độ Thi Thử</h2>
+                    <p class="text-xs sm:text-base text-gray-500">Đề thi gồm Phần I (Nghe hiểu) và Phần II (Đọc hiểu) có tính giờ tự động và chấm điểm chuẩn thang 200.</p>
                 </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-                    <div onclick="selectExamLevel('1')" class="exam-level-card cursor-pointer border-2 border-crimson-600 bg-crimson-50/40 rounded-2xl p-4 text-center transition hover:shadow-md active:scale-95" data-level="1">
-                        <div class="font-chinese text-lg sm:text-xl font-bold text-crimson-700 mb-1">HSK 一级</div>
-                        <div class="font-bold text-gray-900 text-sm">Cấp độ HSK 1</div>
-                        <p class="text-xs text-gray-500 mt-1">15 câu • 15 phút</p>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-4">
+                    <div onclick="selectExamLevel('1')" class="exam-level-card cursor-pointer border-2 border-crimson-600 bg-crimson-50/40 rounded-2xl p-3.5 sm:p-4 text-center transition hover:shadow-md active:scale-95" data-level="1">
+                        <div class="font-chinese text-base sm:text-xl font-bold text-crimson-700 mb-0.5">HSK 一级</div>
+                        <div class="font-bold text-gray-900 text-xs sm:text-sm">Cấp độ HSK 1</div>
+                        <p class="text-[11px] sm:text-xs text-gray-500 mt-1">15 câu • 15 phút</p>
                     </div>
-                    <div onclick="selectExamLevel('2')" class="exam-level-card cursor-pointer border-2 border-gray-200 hover:border-crimson-300 rounded-2xl p-4 text-center transition hover:shadow-md active:scale-95" data-level="2">
-                        <div class="font-chinese text-lg sm:text-xl font-bold text-crimson-700 mb-1">HSK 二级</div>
-                        <div class="font-bold text-gray-900 text-sm">Cấp độ HSK 2</div>
-                        <p class="text-xs text-gray-500 mt-1">15 câu • 15 phút</p>
+                    <div onclick="selectExamLevel('2')" class="exam-level-card cursor-pointer border-2 border-gray-200 hover:border-crimson-300 rounded-2xl p-3.5 sm:p-4 text-center transition hover:shadow-md active:scale-95" data-level="2">
+                        <div class="font-chinese text-base sm:text-xl font-bold text-crimson-700 mb-0.5">HSK 二级</div>
+                        <div class="font-bold text-gray-900 text-xs sm:text-sm">Cấp độ HSK 2</div>
+                        <p class="text-[11px] sm:text-xs text-gray-500 mt-1">15 câu • 15 phút</p>
                     </div>
-                    <div onclick="selectExamLevel('3')" class="exam-level-card cursor-pointer border-2 border-gray-200 hover:border-crimson-300 rounded-2xl p-4 text-center transition hover:shadow-md active:scale-95" data-level="3">
-                        <div class="font-chinese text-lg sm:text-xl font-bold text-crimson-700 mb-1">HSK 三级</div>
-                        <div class="font-bold text-gray-900 text-sm">Cấp độ HSK 3</div>
-                        <p class="text-xs text-gray-500 mt-1">20 câu • 20 phút</p>
+                    <div onclick="selectExamLevel('3')" class="exam-level-card cursor-pointer border-2 border-gray-200 hover:border-crimson-300 rounded-2xl p-3.5 sm:p-4 text-center transition hover:shadow-md active:scale-95" data-level="3">
+                        <div class="font-chinese text-base sm:text-xl font-bold text-crimson-700 mb-0.5">HSK 三级</div>
+                        <div class="font-bold text-gray-900 text-xs sm:text-sm">Cấp độ HSK 3</div>
+                        <p class="text-[11px] sm:text-xs text-gray-500 mt-1">20 câu • 20 phút</p>
                     </div>
-                    <div onclick="selectExamLevel('4A')" class="exam-level-card cursor-pointer border-2 border-gray-200 hover:border-crimson-300 rounded-2xl p-4 text-center transition hover:shadow-md active:scale-95" data-level="4A">
-                        <div class="font-chinese text-lg sm:text-xl font-bold text-crimson-700 mb-1">HSK 四级 A</div>
-                        <div class="font-bold text-gray-900 text-sm">Cấp độ HSK 4A</div>
-                        <p class="text-xs text-gray-500 mt-1">20 câu • 20 phút</p>
+                    <div onclick="selectExamLevel('4A')" class="exam-level-card cursor-pointer border-2 border-gray-200 hover:border-crimson-300 rounded-2xl p-3.5 sm:p-4 text-center transition hover:shadow-md active:scale-95" data-level="4A">
+                        <div class="font-chinese text-base sm:text-xl font-bold text-crimson-700 mb-0.5">HSK 四级 A</div>
+                        <div class="font-bold text-gray-900 text-xs sm:text-sm">Cấp độ HSK 4A</div>
+                        <p class="text-[11px] sm:text-xs text-gray-500 mt-1">20 câu • 20 phút</p>
                     </div>
-                    <div onclick="selectExamLevel('4B')" class="exam-level-card col-span-2 sm:col-span-1 cursor-pointer border-2 border-gray-200 hover:border-crimson-300 rounded-2xl p-4 text-center transition hover:shadow-md active:scale-95" data-level="4B">
-                        <div class="font-chinese text-lg sm:text-xl font-bold text-crimson-700 mb-1">HSK 四级 B</div>
-                        <div class="font-bold text-gray-900 text-sm">Cấp độ HSK 4B</div>
-                        <p class="text-xs text-gray-500 mt-1">20 câu • 20 phút</p>
+                    <div onclick="selectExamLevel('4B')" class="exam-level-card col-span-2 sm:col-span-1 cursor-pointer border-2 border-gray-200 hover:border-crimson-300 rounded-2xl p-3.5 sm:p-4 text-center transition hover:shadow-md active:scale-95" data-level="4B">
+                        <div class="font-chinese text-base sm:text-xl font-bold text-crimson-700 mb-0.5">HSK 四级 B</div>
+                        <div class="font-bold text-gray-900 text-xs sm:text-sm">Cấp độ HSK 4B</div>
+                        <p class="text-[11px] sm:text-xs text-gray-500 mt-1">20 câu • 20 phút</p>
                     </div>
                 </div>
 
-                <div class="text-center pt-2">
-                    <button onclick="startMockExam()" class="w-full sm:w-auto px-8 py-3.5 bg-crimson-600 hover:bg-crimson-700 text-white font-bold rounded-2xl shadow-lg shadow-crimson-600/25 transition text-base inline-flex items-center justify-center gap-2.5 active:scale-95">
+                <div class="text-center pt-1">
+                    <button onclick="startMockExam()" class="w-full sm:w-auto px-8 py-3.5 bg-crimson-600 hover:bg-crimson-700 text-white font-bold rounded-2xl shadow-lg shadow-crimson-600/25 transition text-sm sm:text-base inline-flex items-center justify-center gap-2.5 active:scale-95">
                         <i class="fas fa-play-circle text-xl"></i> Bắt đầu làm bài thi ngay
                     </button>
                 </div>
             </div>
 
             <!-- Active Exam Room -->
-            <div id="exam-room" class="hidden space-y-5">
+            <div id="exam-room" class="hidden space-y-4 sm:space-y-5">
                 <!-- Sticky Exam Top Bar -->
-                <div class="bg-white/95 backdrop-blur p-3.5 sm:p-4 rounded-2xl border border-gray-200 shadow-md flex flex-wrap items-center justify-between gap-2.5 sticky top-[104px] md:top-16 z-30">
-                    <div class="flex items-center gap-2 sm:gap-3">
-                        <span id="exam-room-title" class="px-2.5 sm:px-3 py-1 bg-crimson-600 text-white text-xs font-bold rounded-lg">HSK 1</span>
+                <div class="bg-white/95 backdrop-blur p-3 sm:p-4 rounded-2xl border border-gray-200 shadow-md flex items-center justify-between gap-2 sticky top-14 sm:top-16 z-30">
+                    <div class="flex items-center gap-2">
+                        <span id="exam-room-title" class="px-2.5 py-1 bg-crimson-600 text-white text-xs font-bold rounded-lg">HSK 1</span>
                         <span class="text-xs sm:text-sm font-semibold text-gray-700">Đã làm: <span id="exam-answered-count" class="text-crimson-600 font-bold">0</span>/<span id="exam-total-count">15</span></span>
                     </div>
-                    <div class="flex items-center gap-2 sm:gap-3 ml-auto">
-                        <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl font-mono text-sm sm:text-base font-bold text-amber-800">
+                    <div class="flex items-center gap-2">
+                        <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-2.5 sm:px-3 py-1.5 rounded-xl font-mono text-xs sm:text-base font-bold text-amber-800">
                             <i class="fas fa-stopwatch text-amber-600"></i>
                             <span id="exam-timer">15:00</span>
                         </div>
-                        <button onclick="submitMockExam()" class="px-3.5 sm:px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition active:scale-95">
+                        <button onclick="submitMockExam()" class="px-3 sm:px-4 py-1.5 sm:py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition active:scale-95">
                             Nộp bài
                         </button>
                     </div>
@@ -664,8 +673,27 @@
                     <h2 class="text-xl font-bold text-gray-900">Quản Lý Tài Khoản Học Viên</h2>
                     <p class="text-sm text-gray-500">Tạo tài khoản cấp cho người học. Học viên có tiến trình riêng biệt và không thể thêm/sửa/xóa kho từ vựng.</p>
                 </div>
-                <button onclick="openCreateUserModal()" class="px-5 py-2.5 bg-crimson-600 hover:bg-crimson-700 text-white text-sm font-semibold rounded-xl shadow-sm transition flex items-center justify-center gap-2 shrink-0">
-                    <i class="fas fa-user-plus"></i> Tạo tài khoản học viên
+                <div class="flex flex-wrap gap-2.5 shrink-0">
+                    <button onclick="openCloudConfigModal()" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                        <i class="fas fa-cloud"></i> Kết nối Cloud đa thiết bị
+                    </button>
+                    <button onclick="openCreateUserModal()" class="px-5 py-2.5 bg-crimson-600 hover:bg-crimson-700 text-white text-sm font-semibold rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                        <i class="fas fa-user-plus"></i> Tạo tài khoản học viên
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cloud Status Banner -->
+            <div id="cloud-status-banner" class="p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-amber-50 border-amber-200 text-amber-900">
+                <div class="flex items-start gap-3">
+                    <i id="cloud-status-icon" class="fas fa-exclamation-triangle text-amber-600 text-lg mt-0.5"></i>
+                    <div class="text-xs sm:text-sm">
+                        <div id="cloud-status-title" class="font-bold">Chế độ lưu nội bộ (Chỉ dùng trên 1 thiết bị)</div>
+                        <div id="cloud-status-desc" class="text-amber-800 mt-0.5">Trên Vercel, hãy bấm <strong>"Kết nối Cloud đa thiết bị"</strong> và dán cấu hình Firebase miễn phí của bạn (1 lần duy nhất) để học viên đăng nhập được từ mọi điện thoại/máy tính.</div>
+                    </div>
+                </div>
+                <button onclick="copyInviteLinkWithCloud()" id="btn-copy-cloud-link" class="hidden px-3.5 py-2 bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 rounded-xl text-xs font-bold shrink-0 shadow-xs transition">
+                    <i class="fas fa-link mr-1"></i> Copy Link Lớp Học Cho Học Viên
                 </button>
             </div>
 
@@ -731,8 +759,38 @@
             <!-- <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-3.5 text-xs text-amber-900 space-y-1">
                 <div class="font-bold flex items-center gap-1.5"><i class="fas fa-key text-amber-600"></i> Tài khoản Quản trị (Admin) mặc định:</div>
                 <div>Tài khoản: <code class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-bold">admin</code> • Mật khẩu: <code class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-bold">admin123</code></div>
-                <div class="text-[11px] text-amber-700 pt-0.5">Admin có thể tạo tài khoản mới cho học viên và đổi mật khẩu sau khi đăng nhập.</div>
+                <div id="login-cloud-indicator" class="text-[11px] text-amber-700 pt-0.5">Trạng thái máy chủ: Đang kiểm tra kết nối...</div>
             </div> -->
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: CLOUD SYNC CONFIG (VERCEL MULTI-DEVICE) ==================== -->
+    <div id="cloud-config-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl p-6 space-y-4">
+            <div class="flex justify-between items-center border-b border-gray-100 pb-3">
+                <h3 class="text-lg font-bold text-gray-900 flex items-center gap-2">
+                    <i class="fas fa-cloud text-blue-600"></i> Cấu Hình Đồng Bộ Đa Thiết Bị (Vercel)
+                </h3>
+                <button onclick="closeCloudConfigModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="text-xs sm:text-sm text-gray-600 space-y-2">
+                <p>Để tài khoản và tiến trình học đồng bộ giữa mọi thiết bị trên Vercel, hãy tạo 1 dự án miễn phí tại <strong>console.firebase.google.com</strong> (bật <em>Authentication -> Anonymous</em> và <em>Firestore Database</em>), sau đó dán đoạn mã <code>firebaseConfig</code> vào ô dưới đây:</p>
+            </div>
+            <form onsubmit="saveCloudConfigForm(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Dán đoạn cấu hình Firebase Config (JSON hoặc object JS):</label>
+                    <textarea id="cloud-config-input" rows="6" placeholder='{&#10;  "apiKey": "AIzaSy...",&#10;  "authDomain": "your-app.firebaseapp.com",&#10;  "projectId": "your-app",&#10;  "storageBucket": "your-app.appspot.com",&#10;  "messagingSenderId": "123456",&#10;  "appId": "1:123456:web:abc"&#10;}' class="w-full p-3 border border-gray-300 rounded-xl text-xs font-mono bg-gray-50 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+                </div>
+                <div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-gray-100">
+                    <button type="button" onclick="clearCloudConfig()" class="px-3.5 py-2 bg-red-50 hover:bg-red-100 text-red-600 font-semibold rounded-xl text-xs">Ngắt kết nối Cloud</button>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="closeCloudConfigModal()" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-xl text-sm">Đóng</button>
+                        <button type="submit" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl text-sm shadow-sm">Lưu & Kết nối ngay</button>
+                    </div>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -964,14 +1022,44 @@
     </div>
 
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // ==================== CẤU HÌNH ĐỒNG BỘ ĐÁM MÂY (FIRESTORE) CHO VERCEL ====================
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'hsk30-vercel-prod';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
 
+        function resolveFirebaseConfig() {
+            // 1. Ưu tiên đọc từ link mời của Admin (?cloud=...) để học viên mở link là tự kết nối ngay
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const cloudParam = params.get('cloud');
+                if (cloudParam) {
+                    const decoded = JSON.parse(decodeURIComponent(escape(atob(cloudParam))));
+                    if (decoded && decoded.apiKey && decoded.projectId) {
+                        localStorage.setItem('hsk30_custom_firebase_cfg', JSON.stringify(decoded));
+                        return decoded;
+                    }
+                }
+            } catch (e) {}
+
+            // 2. Đọc từ cấu hình Admin đã lưu trên trình duyệt
+            try {
+                const savedCfg = localStorage.getItem('hsk30_custom_firebase_cfg');
+                if (savedCfg) {
+                    const parsed = JSON.parse(savedCfg);
+                    if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+                }
+            } catch (e) {}
+
+            // 3. Biến môi trường hệ thống (nếu có)
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                return JSON.parse(__firebase_config);
+            }
+            return null;
+        }
+
+        let firebaseConfig = resolveFirebaseConfig();
         let db = null;
         let auth = null;
         let cloudReady = false;
@@ -980,8 +1068,16 @@
         let unsubProgress = null;
 
         async function initCloudBackend() {
-            if (!firebaseConfig) return false;
+            const loginInd = document.getElementById('login-cloud-indicator');
+            if (!firebaseConfig) {
+                if (loginInd) loginInd.innerHTML = 'Chế độ: <strong>Lưu nội bộ trên thiết bị này</strong> (Admin có thể bật Cloud Sync sau khi đăng nhập).';
+                updateCloudStatusUI(false);
+                return false;
+            }
             try {
+                if (getApps().length > 0) {
+                    await Promise.all(getApps().map(a => deleteApp(a)));
+                }
                 const app = initializeApp(firebaseConfig);
                 auth = getAuth(app);
                 db = getFirestore(app);
@@ -991,10 +1087,41 @@
                     await signInAnonymously(auth);
                 }
                 cloudReady = Boolean(auth.currentUser);
+                if (loginInd) {
+                    loginInd.innerHTML = cloudReady
+                        ? '<span class="text-emerald-700 font-bold"><i class="fas fa-check-circle"></i> Đã kết nối Cloud Đa Thiết Bị</span>'
+                        : 'Chế độ: Lưu nội bộ trên thiết bị này.';
+                }
+                updateCloudStatusUI(cloudReady);
                 return cloudReady;
             } catch (err) {
-                console.warn("Chạy ở chế độ lưu trữ trình duyệt dự phòng:", err);
+                console.warn("Lỗi kết nối Firebase:", err);
+                if (loginInd) loginInd.innerHTML = '<span class="text-red-600 font-bold">Lỗi kết nối Cloud — kiểm tra lại cấu hình Firebase!</span>';
+                updateCloudStatusUI(false);
                 return false;
+            }
+        }
+
+        function updateCloudStatusUI(isConnected) {
+            const banner = document.getElementById('cloud-status-banner');
+            const icon = document.getElementById('cloud-status-icon');
+            const title = document.getElementById('cloud-status-title');
+            const desc = document.getElementById('cloud-status-desc');
+            const copyBtn = document.getElementById('btn-copy-cloud-link');
+            if (!banner) return;
+
+            if (isConnected) {
+                banner.className = 'p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-emerald-50 border-emerald-200 text-emerald-900';
+                icon.className = 'fas fa-check-circle text-emerald-600 text-lg mt-0.5';
+                title.innerText = 'Đã kết nối Cloud Đa Thiết Bị (Đồng bộ thời gian thực)';
+                desc.innerHTML = 'Mọi tài khoản học viên và tiến trình học đều được lưu trên đám mây. Hãy gửi <strong>Link Lớp Học</strong> bên cạnh cho học viên đăng nhập trên bất kỳ thiết bị nào.';
+                copyBtn.classList.remove('hidden');
+            } else {
+                banner.className = 'p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-amber-50 border-amber-200 text-amber-900';
+                icon.className = 'fas fa-exclamation-triangle text-amber-600 text-lg mt-0.5';
+                title.innerText = 'Cảnh báo: Đang chạy chế độ lưu nội bộ (1 thiết bị)';
+                desc.innerHTML = 'Tài khoản tạo ở chế độ này chỉ nằm trên trình duyệt hiện tại. Bấm <strong>"Kết nối Cloud đa thiết bị"</strong> để học viên đăng nhập được từ máy khác trên Vercel.';
+                copyBtn.classList.add('hidden');
             }
         }
 
@@ -1326,66 +1453,101 @@
             const passwordInput = document.getElementById('login-password').value.trim();
             const errBox = document.getElementById('login-error-box');
             const errText = document.getElementById('login-error-text');
+            const submitBtn = document.getElementById('login-submit-btn');
 
             errBox.classList.add('hidden');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang kiểm tra tài khoản...';
 
-            // Đảm bảo dữ liệu tài khoản mới nhất từ Firestore nếu cloudReady
-            if (cloudReady && auth.currentUser && userAccounts.length === 0) {
-                const snap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hsk_accounts', usernameInput));
-                if (snap.exists()) {
-                    userAccounts.push({ id: snap.id, ...snap.data() });
+            try {
+                // Luôn tải trực tiếp danh sách tài khoản mới nhất từ Firestore khi đăng nhập trên thiết bị mới
+                if (cloudReady && auth.currentUser) {
+                    const colSnap = await getDocs(collection(db, 'artifacts', appId, 'public', 'data', 'hsk_accounts'));
+                    if (!colSnap.empty) {
+                        userAccounts = colSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    }
                 }
+
+                const matched = userAccounts.find(
+                    acc => String(acc.username || '').toLowerCase() === usernameInput && String(acc.password || '') === passwordInput
+                );
+
+                if (!matched) {
+                    errText.innerText = cloudReady
+                        ? "Tên đăng nhập hoặc mật khẩu không chính xác!"
+                        : "Sai tài khoản/mật khẩu (Lưu ý: Thiết bị này chưa kết nối Cloud với máy Admin).";
+                    errBox.classList.remove('hidden');
+                    return;
+                }
+
+                applyAuthenticatedUser(matched);
+                showToast(`Xin chào ${matched.displayName}!`);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Đăng nhập vào lớp học';
             }
-
-            const matched = userAccounts.find(
-                acc => String(acc.username || '').toLowerCase() === usernameInput && String(acc.password || '') === passwordInput
-            );
-
-            if (!matched) {
-                errText.innerText = "Tên đăng nhập hoặc mật khẩu không chính xác!";
-                errBox.classList.remove('hidden');
-                return;
-            }
-
-            applyAuthenticatedUser(matched);
-            showToast(`Xin chào ${matched.displayName}!`);
         }
 
-        function applyAuthenticatedUser(userObj) {
+        async function applyAuthenticatedUser(userObj) {
             currentUser = userObj;
             try {
                 sessionStorage.setItem('hsk30_active_uid', userObj.id);
             } catch (e) {}
 
-            // Ẩn màn hình đăng nhập
+            // Ẩn màn hình đăng nhập, hiển thị thông tin người dùng
             document.getElementById('login-screen').classList.add('hidden');
             document.getElementById('user-badge-wrap').classList.remove('hidden');
             document.getElementById('header-username').innerText = userObj.displayName || userObj.username;
             document.getElementById('welcome-display-name').innerText = userObj.displayName || userObj.username;
 
-            const isAdmin = userObj.role === 'admin';
             const roleTag = document.getElementById('header-role-tag');
+            const isAdmin = userObj.role === 'admin';
             roleTag.innerText = isAdmin ? 'Admin' : 'Học viên';
             roleTag.className = isAdmin
                 ? 'px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-gold-400 text-crimson-950'
                 : 'px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-emerald-400 text-emerald-950';
 
-            // Hiển thị hoặc ẩn các chức năng chỉ dành cho Admin (thêm, sửa, xóa từ, quản lý tài khoản)
+            // Phân quyền giao diện Admin vs Học viên
             document.querySelectorAll('.admin-only').forEach(el => {
                 if (isAdmin) el.classList.remove('hidden');
                 else el.classList.add('hidden');
             });
 
-            // Điều chỉnh lưới thanh điều hướng di động (6 cột nếu là Admin, 5 cột nếu là Học viên)
-            const mobileNav = document.getElementById('mobile-nav-bar');
-            if (mobileNav) {
-                mobileNav.classList.toggle('grid-cols-6', isAdmin);
-                mobileNav.classList.toggle('grid-cols-5', !isAdmin);
+            const mobileNavBar = document.getElementById('mobile-nav-bar');
+            if (mobileNavBar) {
+                mobileNavBar.classList.toggle('grid-cols-6', isAdmin);
+                mobileNavBar.classList.toggle('grid-cols-5', !isAdmin);
             }
 
             // Tải tiến trình học tập riêng của tài khoản này
-            subscribeUserProgress(userObj.id);
+            if (unsubProgress) {
+                unsubProgress();
+                unsubProgress = null;
+            }
+
+            if (cloudReady && auth.currentUser) {
+                const progRef = doc(db, 'artifacts', appId, 'public', 'data', 'hsk_user_progress', userObj.id);
+                const snap = await getDoc(progRef);
+                const data = snap.exists() ? snap.data() : {};
+                userProgressMap = data.statuses || {};
+                await updateStreakForAccount(data);
+                rebuildMergedVocabList();
+
+                unsubProgress = onSnapshot(progRef, (docSnap) => {
+                    if (docSnap.exists()) {
+                        userProgressMap = docSnap.data().statuses || {};
+                        rebuildMergedVocabList();
+                    }
+                });
+            } else {
+                const savedProg = JSON.parse(localStorage.getItem(`hsk30_prog_${userObj.id}`) || '{}');
+                userProgressMap = savedProg.statuses || {};
+                await updateStreakForAccount(savedProg);
+                rebuildMergedVocabList();
+            }
+
             switchTab('dashboard');
+            if (isAdmin) renderUsersTable();
         }
 
         function logoutUser() {
@@ -1393,41 +1555,21 @@
                 unsubProgress();
                 unsubProgress = null;
             }
+            clearInterval(examTimerInterval);
             currentUser = null;
             userProgressMap = {};
             try {
                 sessionStorage.removeItem('hsk30_active_uid');
             } catch (e) {}
 
+            document.getElementById('user-badge-wrap').classList.add('hidden');
+            document.querySelectorAll('.admin-only').forEach(el => el.classList.add('hidden'));
+            document.getElementById('login-username').value = '';
             document.getElementById('login-password').value = '';
             document.getElementById('login-error-box').classList.add('hidden');
-            document.getElementById('user-badge-wrap').classList.add('hidden');
             document.getElementById('login-screen').classList.remove('hidden');
-            showToast("Đã đăng xuất khỏi tài khoản.", "info");
-        }
-
-        function subscribeUserProgress(accountId) {
-            if (unsubProgress) unsubProgress();
-            if (cloudReady && auth.currentUser) {
-                const progRef = doc(db, 'artifacts', appId, 'public', 'data', 'hsk_user_progress', accountId);
-                unsubProgress = onSnapshot(progRef, (snap) => {
-                    if (snap.exists()) {
-                        const data = snap.data();
-                        userProgressMap = data.statuses || {};
-                        updateStreakForAccount(data);
-                    } else {
-                        userProgressMap = {};
-                        updateStreakForAccount({});
-                    }
-                    rebuildMergedVocabList();
-                }, (err) => console.error(err));
-            } else {
-                const savedProg = localStorage.getItem(`hsk30_prog_${accountId}`);
-                const parsed = savedProg ? JSON.parse(savedProg) : {};
-                userProgressMap = parsed.statuses || {};
-                updateStreakForAccount(parsed);
-                rebuildMergedVocabList();
-            }
+            rebuildMergedVocabList();
+            showToast("Đã đăng xuất khỏi tài khoản!", "info");
         }
 
         async function saveUserProgressToCloud() {
@@ -1684,85 +1826,86 @@
             container.innerHTML = '';
 
             ['1', '2', '3', '4A', '4B'].forEach(lvl => {
-                const levelWords = vocabList.filter(w => String(w.level) === lvl);
-                const levelMastered = levelWords.filter(w => w.status === 'mastered').length;
-                const percent = levelWords.length > 0 ? Math.round((levelMastered / levelWords.length) * 100) : 0;
+                const lvlWords = vocabList.filter(w => String(w.level) === lvl);
+                const lvlMastered = lvlWords.filter(w => w.status === 'mastered').length;
+                const pct = lvlWords.length > 0 ? Math.round((lvlMastered / lvlWords.length) * 100) : 0;
 
-                const card = document.createElement('div');
-                card.className = 'p-4 rounded-2xl border border-gray-200/80 bg-gray-50/50 hover:bg-white hover:shadow-md transition space-y-3';
-                card.innerHTML = `
-                    <div class="flex justify-between items-center">
-                        <span class="px-2.5 py-1 bg-crimson-100 text-crimson-800 font-bold text-xs rounded-lg">HSK ${lvl}</span>
-                        <span class="text-xs font-bold text-gray-500">${levelMastered}/${levelWords.length} từ</span>
-                    </div>
-                    <div class="w-full bg-gray-200 rounded-full h-2.5 overflow-hidden">
-                        <div class="bg-gradient-to-r from-crimson-600 to-amber-500 h-2.5 rounded-full transition-all duration-500" style="width: ${percent}%"></div>
-                    </div>
-                    <div class="flex justify-between items-center pt-1">
-                        <span class="text-xs font-semibold text-gray-600">Đạt: ${percent}%</span>
-                        <button onclick="filterVocabByLevel('${lvl}')" class="text-xs font-bold text-crimson-600 hover:underline">Học ngay &rarr;</button>
+                container.innerHTML += `
+                    <div class="p-3.5 sm:p-4 rounded-2xl border border-gray-100 bg-gray-50/70 hover:bg-white hover:shadow-md transition space-y-2.5 cursor-pointer" onclick="filterVocabByLevel('${lvl}')">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-gray-900 text-sm sm:text-base">HSK ${lvl}</span>
+                            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-crimson-100 text-crimson-700">${pct}%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+                            <div class="bg-gradient-to-r from-crimson-600 to-amber-500 h-2 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                        <div class="flex justify-between text-[11px] sm:text-xs text-gray-500">
+                            <span>Đã thuộc: <strong class="text-gray-800">${lvlMastered}</strong></span>
+                            <span>Tổng: <strong class="text-gray-800">${lvlWords.length}</strong></span>
+                        </div>
                     </div>
                 `;
-                container.appendChild(card);
             });
         }
 
         function filterVocabByLevel(lvl) {
-            document.getElementById('vocab-level-filter').value = String(lvl);
             switchTab('vocab');
+            const filterEl = document.getElementById('vocab-level-filter');
+            if (filterEl) filterEl.value = lvl;
+            renderVocabList();
         }
 
-        // ==================== TAB 2: VOCABULARY LIST & MODALS ====================
+        // ==================== TAB 2: VOCABULARY & IMAGE MANAGER ====================
         function renderVocabList() {
             const grid = document.getElementById('vocab-grid');
             if (!grid) return;
 
-            const search = (document.getElementById('vocab-search').value || '').toLowerCase().trim();
-            const levelFilter = document.getElementById('vocab-level-filter').value;
-            const statusFilter = document.getElementById('vocab-status-filter').value;
-            const imageFilter = document.getElementById('vocab-image-filter').value;
+            const search = (document.getElementById('vocab-search')?.value || '').trim().toLowerCase();
+            const levelFilter = document.getElementById('vocab-level-filter')?.value || 'all';
+            const statusFilter = document.getElementById('vocab-status-filter')?.value || 'all';
+            const imageFilter = document.getElementById('vocab-image-filter')?.value || 'all';
+            const isAdmin = currentUser && currentUser.role === 'admin';
 
             const filtered = vocabList.filter(w => {
                 const matchSearch = !search ||
-                    (w.hanzi && w.hanzi.toLowerCase().includes(search)) ||
-                    (w.pinyin && w.pinyin.toLowerCase().includes(search)) ||
-                    (w.meaning && w.meaning.toLowerCase().includes(search));
+                    String(w.hanzi || '').toLowerCase().includes(search) ||
+                    String(w.pinyin || '').toLowerCase().includes(search) ||
+                    String(w.meaning || '').toLowerCase().includes(search);
                 const matchLevel = levelFilter === 'all' || String(w.level) === levelFilter;
                 const matchStatus = statusFilter === 'all' || w.status === statusFilter;
-                const hasImg = w.image && w.image.trim() !== '';
-                const matchImage = imageFilter === 'all' ||
-                    (imageFilter === 'has-image' && hasImg) ||
-                    (imageFilter === 'no-image' && !hasImg);
+                const hasImg = Boolean(w.image && w.image.trim() !== '');
+                const matchImage = imageFilter === 'all' || (imageFilter === 'has-image' ? hasImg : !hasImg);
                 return matchSearch && matchLevel && matchStatus && matchImage;
             });
 
             if (filtered.length === 0) {
                 grid.innerHTML = `
-                    <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-gray-100 space-y-3">
-                        <i class="fas fa-search text-4xl text-gray-300"></i>
-                        <h3 class="text-lg font-bold text-gray-800">Không tìm thấy từ vựng phù hợp</h3>
-                        <p class="text-sm text-gray-500">Hãy thử thay đổi bộ lọc hoặc thêm từ mới vào kho.</p>
+                    <div class="col-span-full bg-white rounded-2xl border border-gray-100 p-8 sm:p-12 text-center space-y-2">
+                        <div class="w-14 h-14 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center text-2xl mx-auto">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-gray-800">Không tìm thấy từ vựng phù hợp</h3>
+                        <p class="text-xs sm:text-sm text-gray-500">Thử thay đổi từ khóa tìm kiếm hoặc bộ lọc cấp độ HSK.</p>
                     </div>
                 `;
                 return;
             }
 
             const statusBadges = {
-                new: '<span class="px-2 py-0.5 bg-gray-100 text-gray-600 rounded-md text-[11px] font-semibold">Chưa học</span>',
-                learning: '<span class="px-2 py-0.5 bg-amber-100 text-amber-700 rounded-md text-[11px] font-semibold">Đang ôn</span>',
-                mastered: '<span class="px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded-md text-[11px] font-semibold">Đã thuộc</span>'
+                new: '<span class="px-2 py-0.5 bg-gray-100 text-gray-600 rounded-md text-[10px] sm:text-xs font-semibold">Chưa học</span>',
+                learning: '<span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded-md text-[10px] sm:text-xs font-semibold">Đang ôn tập</span>',
+                mastered: '<span class="px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded-md text-[10px] sm:text-xs font-semibold">Đã thuộc lòng</span>'
             };
-            const isAdmin = currentUser && currentUser.role === 'admin';
 
             grid.innerHTML = filtered.map(word => {
                 const imgSrc = word.image || generateSmartIllustrationUrl(word.hanzi, word.pinyin, word.meaning, word.level);
                 return `
-                    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col justify-between group">
-                        <div>
-                            <div class="relative h-40 bg-gray-100 overflow-hidden">
+                    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition overflow-hidden flex flex-row sm:flex-col justify-between group">
+                        <div class="flex flex-row sm:flex-col flex-1 min-w-0">
+                            <div class="relative w-24 sm:w-full h-auto sm:h-40 bg-gray-100 overflow-hidden shrink-0">
                                 <img src="${imgSrc}" alt="${word.hanzi}" onerror="this.src='${generateSmartIllustrationUrl(word.hanzi, word.pinyin, word.meaning, word.level)}'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 bg-crimson-700/90 text-white text-xs font-bold rounded-lg shadow-sm">HSK ${word.level}</span>
-                                <div class="absolute top-2.5 right-2.5 flex gap-1.5">
+                                <span class="absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 px-1.5 sm:px-2.5 py-0.5 bg-crimson-700/90 text-white text-[10px] sm:text-xs font-bold rounded-md sm:rounded-lg shadow-sm">HSK ${word.level}</span>
+                                <div class="hidden sm:flex absolute top-2.5 right-2.5 gap-1.5">
                                     <button onclick="speakChinese('${word.hanzi.replace(/'/g, "\\'")}')" class="w-8 h-8 rounded-full bg-white/90 hover:bg-crimson-600 text-crimson-600 hover:text-white shadow flex items-center justify-center transition" title="Phát âm">
                                         <i class="fas fa-volume-up text-xs"></i>
                                     </button>
@@ -1773,24 +1916,46 @@
                                     ` : ''}
                                 </div>
                             </div>
-                            <div class="p-4 space-y-1.5">
-                                <div class="flex items-baseline justify-between gap-2">
-                                    <h3 class="font-chinese text-2xl font-bold text-gray-900">${word.hanzi}</h3>
-                                    <span class="text-sm font-semibold text-crimson-600">${word.pinyin}</span>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    ${word.pos ? `<span class="text-[11px] px-1.5 py-0.5 bg-gray-100 text-gray-600 rounded">${word.pos}</span>` : ''}
-                                    <p class="text-sm font-bold text-gray-800">${word.meaning}</p>
-                                </div>
-                                ${word.exampleHanzi ? `
-                                    <div class="pt-2 mt-2 border-t border-gray-100 text-xs space-y-0.5">
-                                        <p class="font-chinese text-gray-800 font-medium">${word.exampleHanzi}</p>
-                                        <p class="text-gray-500 italic">${word.exampleVi || ''}</p>
+                            <div class="p-3 sm:p-4 flex-1 min-w-0 flex flex-col justify-between space-y-1.5">
+                                <div>
+                                    <div class="flex items-start justify-between gap-2">
+                                        <div class="flex flex-wrap items-baseline gap-1.5 min-w-0">
+                                            <h3 class="font-chinese text-xl sm:text-2xl font-bold text-gray-900 leading-tight">${word.hanzi}</h3>
+                                            <span class="text-xs sm:text-sm font-semibold text-crimson-600">${word.pinyin}</span>
+                                        </div>
+                                        <div class="flex sm:hidden items-center gap-1 shrink-0">
+                                            <button onclick="speakChinese('${word.hanzi.replace(/'/g, "\\'")}')" class="w-8 h-8 rounded-full bg-crimson-50 active:bg-crimson-600 text-crimson-600 active:text-white flex items-center justify-center transition" title="Phát âm">
+                                                <i class="fas fa-volume-up text-xs"></i>
+                                            </button>
+                                            ${isAdmin ? `
+                                                <button onclick="openEditWordModal('${word.id}')" class="w-8 h-8 rounded-full bg-gray-100 active:bg-amber-500 text-gray-700 active:text-white flex items-center justify-center transition" title="Sửa">
+                                                    <i class="fas fa-pen text-[11px]"></i>
+                                                </button>
+                                            ` : ''}
+                                        </div>
                                     </div>
-                                ` : ''}
+                                    <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                                        ${word.pos ? `<span class="text-[10px] sm:text-[11px] px-1.5 py-0.5 bg-gray-100 text-gray-600 rounded">${word.pos}</span>` : ''}
+                                        <p class="text-xs sm:text-sm font-bold text-gray-800 line-clamp-2">${word.meaning}</p>
+                                    </div>
+                                    ${word.exampleHanzi ? `
+                                        <div class="hidden sm:block pt-2 mt-2 border-t border-gray-100 text-xs space-y-0.5">
+                                            <p class="font-chinese text-gray-800 font-medium">${word.exampleHanzi}</p>
+                                            <p class="text-gray-500 italic">${word.exampleVi || ''}</p>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                                <div class="sm:hidden pt-1 flex items-center justify-between">
+                                    ${statusBadges[word.status] || statusBadges.new}
+                                    ${isAdmin ? `
+                                        <button onclick="deleteWord('${word.id}')" class="p-1 text-xs text-gray-400 active:text-red-600 transition" title="Xóa từ">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </button>
+                                    ` : ''}
+                                </div>
                             </div>
                         </div>
-                        <div class="px-4 py-2.5 bg-gray-50/80 border-t border-gray-100 flex items-center justify-between">
+                        <div class="hidden sm:flex px-4 py-2.5 bg-gray-50/80 border-t border-gray-100 items-center justify-between">
                             ${statusBadges[word.status] || statusBadges.new}
                             ${isAdmin ? `
                                 <button onclick="deleteWord('${word.id}')" class="text-xs text-gray-400 hover:text-red-600 transition" title="Xóa từ">
@@ -2706,6 +2871,78 @@
             }
         }
 
+        // ==================== CLOUD SYNC MODAL & INVITE LINK ====================
+        function openCloudConfigModal() {
+            if (!currentUser || currentUser.role !== 'admin') return;
+            const currentCfg = localStorage.getItem('hsk30_custom_firebase_cfg');
+            document.getElementById('cloud-config-input').value = currentCfg ? JSON.stringify(JSON.parse(currentCfg), null, 2) : '';
+            document.getElementById('cloud-config-modal').classList.remove('hidden');
+        }
+
+        function closeCloudConfigModal() {
+            document.getElementById('cloud-config-modal').classList.add('hidden');
+        }
+
+        async function saveCloudConfigForm(event) {
+            event.preventDefault();
+            if (!currentUser || currentUser.role !== 'admin') return;
+            const raw = document.getElementById('cloud-config-input').value.trim();
+            try {
+                // Hỗ trợ dán cả object JS lẫn chuỗi JSON chuẩn
+                const jsonLike = raw
+                    .replace(/^[^{]*\{/, '{')
+                    .replace(/\}[^}]*$/, '}')
+                    .replace(/(['"])?([a-zA-Z0-9_]+)(['"])?\s*:/g, '"$2":')
+                    .replace(/,\s*\}/g, '}');
+                const parsed = JSON.parse(jsonLike);
+                if (!parsed.apiKey || !parsed.projectId) {
+                    throw new Error("Thiếu apiKey hoặc projectId");
+                }
+                localStorage.setItem('hsk30_custom_firebase_cfg', JSON.stringify(parsed));
+                firebaseConfig = parsed;
+
+                const ok = await initCloudBackend();
+                if (ok) {
+                    // Đẩy toàn bộ tài khoản và từ vựng hiện tại lên Cloud để đồng bộ ngay
+                    for (const acc of userAccounts) {
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hsk_accounts', acc.id), acc, { merge: true });
+                    }
+                    await saveSharedWordsToCloud();
+                    await ensureDefaultAdminAndWords();
+                    closeCloudConfigModal();
+                    showToast("Đã kết nối Cloud và đồng bộ toàn bộ tài khoản lên đám mây!");
+                } else {
+                    showToast("Không thể kết nối Firebase. Hãy kiểm tra lại Anonymous Auth và Firestore Rules!", "error");
+                }
+            } catch (e) {
+                showToast("Cấu hình không hợp lệ! Hãy dán đúng đoạn firebaseConfig.", "error");
+            }
+        }
+
+        function clearCloudConfig() {
+            localStorage.removeItem('hsk30_custom_firebase_cfg');
+            firebaseConfig = null;
+            cloudReady = false;
+            updateCloudStatusUI(false);
+            closeCloudConfigModal();
+            showToast("Đã ngắt kết nối Cloud.", "info");
+        }
+
+        function copyInviteLinkWithCloud() {
+            if (!firebaseConfig) return;
+            const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(firebaseConfig))));
+            const baseUrl = window.location.origin + window.location.pathname;
+            const inviteUrl = `${baseUrl}?cloud=${encodeURIComponent(encoded)}`;
+
+            const tempInput = document.createElement('input');
+            tempInput.value = inviteUrl;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast("Đã copy Link Lớp Học! Hãy gửi link này cho học viên đăng nhập trên mọi thiết bị.");
+        }
+
         // Gắn các hàm xử lý sự kiện HTML inline ra phạm vi window (do sử dụng script type="module")
         Object.assign(window, {
             switchTab, resetDefaultDataset, openResetProgressModal, closeResetProgressModal,
@@ -2717,7 +2954,9 @@
             startQuickQuiz, selectQuizOption, nextQuizQuestion,
             selectExamLevel, startMockExam, recordExamAnswer, submitMockExam, resetExamLobby,
             handleLoginSubmit, logoutUser, openCreateUserModal, openEditUserModal,
-            closeUserModal, saveUserAccountForm, deleteUserAccount, inspectUserProgress
+            closeUserModal, saveUserAccountForm, deleteUserAccount, inspectUserProgress,
+            openCloudConfigModal, closeCloudConfigModal, saveCloudConfigForm, clearCloudConfig,
+            copyInviteLinkWithCloud
         });
     </script>
 </body>
