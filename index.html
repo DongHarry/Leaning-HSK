@@ -116,35 +116,45 @@
 
                 <!-- Desktop Nav -->
                 <nav class="hidden md:flex items-center space-x-1">
-                    <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-2 bg-white/20 text-white">
+                    <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-1.5 bg-white/20 text-white">
                         <i class="fas fa-chart-pie"></i> Tổng quan
                     </button>
-                    <button onclick="switchTab('vocab')" id="nav-vocab" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-crimson-100 hover:bg-white/10 transition-all flex items-center gap-2">
+                    <button onclick="switchTab('vocab')" id="nav-vocab" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium text-crimson-100 hover:bg-white/10 transition-all flex items-center gap-1.5">
                         <i class="fas fa-book-open"></i> Kho từ vựng
                     </button>
-                    <button onclick="switchTab('review')" id="nav-review" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-crimson-100 hover:bg-white/10 transition-all flex items-center gap-2">
+                    <button onclick="switchTab('review')" id="nav-review" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium text-crimson-100 hover:bg-white/10 transition-all flex items-center gap-1.5">
                         <i class="fas fa-layer-group"></i> Ôn tập thẻ
                     </button>
-                    <button onclick="switchTab('quiz')" id="nav-quiz" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-crimson-100 hover:bg-white/10 transition-all flex items-center gap-2">
-                        <i class="fas fa-bolt"></i> Kiểm tra nhanh
+                    <button onclick="switchTab('quiz')" id="nav-quiz" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium text-crimson-100 hover:bg-white/10 transition-all flex items-center gap-1.5">
+                        <i class="fas fa-bolt"></i> Kiểm tra
                     </button>
-                    <button onclick="switchTab('exam')" id="nav-exam" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-crimson-100 hover:bg-white/10 transition-all flex items-center gap-2">
-                        <i class="fas fa-award"></i> Thi thử HSK
+                    <button onclick="switchTab('exam')" id="nav-exam" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium text-crimson-100 hover:bg-white/10 transition-all flex items-center gap-1.5">
+                        <i class="fas fa-award"></i> Thi thử
+                    </button>
+                    <button onclick="switchTab('users')" id="nav-users" class="admin-only hidden nav-btn px-3 py-2 rounded-xl text-sm font-medium text-gold-200 hover:bg-white/10 transition-all flex items-center gap-1.5">
+                        <i class="fas fa-users-cog"></i> Tài khoản
                     </button>
                 </nav>
 
-                <!-- Streak Badge -->
-                <div class="flex items-center gap-3">
-                    <div class="bg-crimson-900/60 border border-gold-400/30 px-3 py-1.5 rounded-full flex items-center gap-1.5 text-sm font-semibold text-gold-300" title="Chuỗi ngày học liên tiếp">
+                <!-- User Info & Streak Badge -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="bg-crimson-900/60 border border-gold-400/30 px-2.5 sm:px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-gold-300" title="Chuỗi ngày học liên tiếp">
                         <i class="fas fa-fire text-orange-400"></i>
                         <span id="header-streak">1</span> <span class="hidden sm:inline">ngày</span>
+                    </div>
+                    <div id="user-badge-wrap" class="hidden flex items-center gap-2 bg-white/10 border border-white/20 pl-2.5 pr-1.5 py-1 rounded-full">
+                        <span id="header-username" class="text-xs font-bold text-white max-w-[95px] truncate">Học viên</span>
+                        <span id="header-role-tag" class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-gold-400 text-crimson-950">Admin</span>
+                        <button onclick="logoutUser()" class="w-7 h-7 rounded-full bg-crimson-900/70 hover:bg-red-600 text-white flex items-center justify-center transition" title="Đăng xuất">
+                            <i class="fas fa-sign-out-alt text-xs"></i>
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- Mobile Bottom/Sub Nav -->
-        <div class="md:hidden grid grid-cols-5 bg-crimson-900/95 px-1.5 py-1.5 gap-1 border-t border-crimson-600/40">
+        <div id="mobile-nav-bar" class="md:hidden grid grid-cols-5 bg-crimson-900/95 px-1.5 py-1.5 gap-1 border-t border-crimson-600/40">
             <button onclick="switchTab('dashboard')" id="m-nav-dashboard" class="m-nav-btn py-2 px-1 rounded-xl text-[11px] font-medium text-center leading-tight bg-white/20 text-white active:scale-95 transition">
                 <i class="fas fa-chart-pie block text-sm mb-0.5"></i> Tổng quan
             </button>
@@ -160,6 +170,9 @@
             <button onclick="switchTab('exam')" id="m-nav-exam" class="m-nav-btn py-2 px-1 rounded-xl text-[11px] font-medium text-center leading-tight text-crimson-200 active:scale-95 transition">
                 <i class="fas fa-award block text-sm mb-0.5"></i> Thi thử
             </button>
+            <button onclick="switchTab('users')" id="m-nav-users" class="admin-only hidden m-nav-btn py-2 px-1 rounded-xl text-[11px] font-medium text-center leading-tight text-gold-300 active:scale-95 transition">
+                <i class="fas fa-users-cog block text-sm mb-0.5"></i> Tài khoản
+            </button>
         </div>
     </header>
 
@@ -172,16 +185,16 @@
             <div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/80 rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="space-y-2 text-center md:text-left">
                     <span class="inline-block px-3 py-1 bg-crimson-100 text-crimson-700 rounded-full text-xs font-bold uppercase tracking-wider">Hệ thống HSK 3.0 Tiêu Chuẩn</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Chào mừng bạn trở lại! <span class="font-chinese text-crimson-700">加油！</span></h2>
-                    <p class="text-gray-600 max-w-xl text-sm sm:text-base">Học từ vựng trực quan qua hình ảnh sinh động, luyện nghe phát âm chuẩn bản xứ và chinh phục kỳ thi HSK 1 - 4 mỗi ngày.</p>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Chào mừng <span id="welcome-display-name" class="text-crimson-700">bạn</span> trở lại! <span class="font-chinese text-crimson-700">加油！</span></h2>
+                    <p class="text-gray-600 max-w-xl text-sm sm:text-base">Học từ vựng trực quan qua hình ảnh sinh động, luyện nghe phát âm chuẩn bản xứ và tự động lưu tiến trình học tập riêng của bạn.</p>
                     <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-3">
                         <button onclick="switchTab('review')" class="px-5 py-2.5 bg-crimson-600 hover:bg-crimson-700 text-white font-semibold rounded-xl shadow-md shadow-crimson-600/20 transition flex items-center gap-2">
                             <i class="fas fa-play"></i> Ôn tập ngay hôm nay
                         </button>
-                        <button onclick="openImportModal()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-md shadow-emerald-600/20 transition flex items-center gap-2">
+                        <button onclick="openImportModal()" class="admin-only hidden px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-md shadow-emerald-600/20 transition flex items-center gap-2">
                             <i class="fas fa-file-excel"></i> Nhập file Excel HSK
                         </button>
-                        <button onclick="autoFillMissingImages()" class="px-5 py-2.5 bg-white hover:bg-amber-50 text-amber-800 border border-amber-300 font-semibold rounded-xl transition flex items-center gap-2">
+                        <button onclick="autoFillMissingImages()" class="admin-only hidden px-5 py-2.5 bg-white hover:bg-amber-50 text-amber-800 border border-amber-300 font-semibold rounded-xl transition flex items-center gap-2">
                             <i class="fas fa-magic text-amber-500"></i> Tự động tìm ảnh thiếu
                         </button>
                     </div>
@@ -238,18 +251,18 @@
             <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
                     <div>
-                        <h3 class="text-lg font-bold text-gray-900">Tiến độ theo cấp độ HSK 3.0 (ISEUL)</h3>
-                        <p class="text-sm text-gray-500">Theo dõi mức độ hoàn thành từ vựng từ HSK 1 đến HSK 4A / 4B</p>
+                        <h3 class="text-lg font-bold text-gray-900">Tiến độ cá nhân theo cấp độ HSK 3.0</h3>
+                        <p class="text-sm text-gray-500">Dữ liệu tiến trình của riêng tài khoản bạn được đồng bộ tự động</p>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <button onclick="openResetProgressModal()" class="text-xs font-semibold text-amber-800 hover:text-amber-900 flex items-center gap-1.5 bg-amber-100/80 hover:bg-amber-200/80 px-3 py-2 rounded-xl transition" title="Đặt lại trạng thái Đã thuộc lòng và Đang ôn tập">
+                        <button onclick="openResetProgressModal()" class="text-xs font-semibold text-amber-800 hover:text-amber-900 flex items-center gap-1.5 bg-amber-100/80 hover:bg-amber-200/80 px-3 py-2 rounded-xl transition" title="Đặt lại trạng thái Đã thuộc lòng và Đang ôn tập của bạn">
                             <i class="fas fa-rotate-left"></i> Reset tiến độ học
                         </button>
-                        <button onclick="resetDefaultDataset()" class="text-xs font-semibold text-gray-600 hover:text-crimson-600 flex items-center gap-1.5 bg-gray-100 hover:bg-crimson-50 px-3 py-2 rounded-xl transition" title="Nạp lại bộ từ vựng chuẩn có sẵn đầy đủ ảnh">
-                            <i class="fas fa-sync-alt"></i> Khôi phục bộ từ mẫu có ảnh
+                        <button onclick="resetDefaultDataset()" class="admin-only hidden text-xs font-semibold text-gray-600 hover:text-crimson-600 flex items-center gap-1.5 bg-gray-100 hover:bg-crimson-50 px-3 py-2 rounded-xl transition" title="Nạp lại bộ từ vựng chuẩn có sẵn đầy đủ ảnh">
+                            <i class="fas fa-sync-alt"></i> Khôi phục bộ từ mẫu
                         </button>
-                        <button onclick="openImportModal()" class="text-xs font-semibold text-crimson-600 hover:text-crimson-700 flex items-center gap-1.5 bg-crimson-50 px-3.5 py-2 rounded-xl">
-                            <i class="fas fa-file-excel"></i> Nhập thêm file Excel/CSV
+                        <button onclick="openImportModal()" class="admin-only hidden text-xs font-semibold text-crimson-600 hover:text-crimson-700 flex items-center gap-1.5 bg-crimson-50 px-3.5 py-2 rounded-xl">
+                            <i class="fas fa-file-excel"></i> Nhập thêm Excel/CSV
                         </button>
                     </div>
                 </div>
@@ -267,11 +280,11 @@
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div>
                         <h2 class="text-xl font-bold text-gray-900">Kho Từ Vựng HSK 3.0 & Hình Ảnh</h2>
-                        <p class="text-sm text-gray-500">Tự động gán hình minh họa sinh động hoặc tùy chỉnh ảnh riêng cho từng từ vựng</p>
+                        <p id="vocab-subtitle" class="text-sm text-gray-500">Tra cứu từ vựng, nghe phát âm chuẩn và theo dõi trạng thái ghi nhớ cá nhân</p>
                     </div>
-                    <div class="flex flex-wrap items-center gap-2.5">
+                    <div class="admin-only hidden flex flex-wrap items-center gap-2.5">
                         <button onclick="autoFillMissingImages()" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-2">
-                            <i class="fas fa-wand-magic-sparkles"></i> Tự động tìm ảnh cho từ thiếu
+                            <i class="fas fa-wand-magic-sparkles"></i> Tự động tìm ảnh thiếu
                         </button>
                         <button onclick="openImportModal()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-2">
                             <i class="fas fa-file-import"></i> Nhập Excel (.xlsx/.xlsm)
@@ -361,7 +374,7 @@
                             <div class="flex justify-between items-center">
                                 <span id="fc-level-badge" class="px-3 py-1 bg-crimson-100 text-crimson-700 text-xs font-bold rounded-full">HSK 1</span>
                                 <div class="flex items-center gap-2">
-                                    <button onclick="event.stopPropagation(); openEditWordModal(currentReviewWord.id)" class="w-9 h-9 rounded-full bg-gray-100 hover:bg-amber-100 text-gray-600 hover:text-amber-700 flex items-center justify-center transition" title="Thêm/Sửa ảnh cho từ này">
+                                    <button onclick="event.stopPropagation(); openEditWordModal(currentReviewWord.id)" class="admin-only hidden w-9 h-9 rounded-full bg-gray-100 hover:bg-amber-100 text-gray-600 hover:text-amber-700 flex items-center justify-center transition" title="Thêm/Sửa ảnh cho từ này">
                                         <i class="fas fa-camera"></i>
                                     </button>
                                     <button onclick="event.stopPropagation(); speakChinese(currentReviewWord.hanzi)" class="w-10 h-10 rounded-full bg-crimson-50 hover:bg-crimson-100 text-crimson-600 flex items-center justify-center transition" title="Nghe phát âm">
@@ -643,7 +656,123 @@
             </div>
         </section>
 
+        <!-- ==================== TAB 6: ADMIN USER MANAGEMENT ==================== -->
+        <section id="tab-users" class="tab-content hidden max-w-5xl mx-auto space-y-6">
+            <div class="bg-white p-5 sm:p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 bg-gold-100 text-gold-800 rounded-md text-xs font-bold uppercase mb-1">Quản trị hệ thống</span>
+                    <h2 class="text-xl font-bold text-gray-900">Quản Lý Tài Khoản Học Viên</h2>
+                    <p class="text-sm text-gray-500">Tạo tài khoản cấp cho người học. Học viên có tiến trình riêng biệt và không thể thêm/sửa/xóa kho từ vựng.</p>
+                </div>
+                <button onclick="openCreateUserModal()" class="px-5 py-2.5 bg-crimson-600 hover:bg-crimson-700 text-white text-sm font-semibold rounded-xl shadow-sm transition flex items-center justify-center gap-2 shrink-0">
+                    <i class="fas fa-user-plus"></i> Tạo tài khoản học viên
+                </button>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 border-b border-gray-200 text-xs font-bold text-gray-500 uppercase tracking-wider">
+                                <th class="py-3.5 px-5">Tên hiển thị</th>
+                                <th class="py-3.5 px-5">Tên đăng nhập</th>
+                                <th class="py-3.5 px-5">Vai trò</th>
+                                <th class="py-3.5 px-5">Tiến trình học</th>
+                                <th class="py-3.5 px-5 text-right">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body" class="divide-y divide-gray-100 text-sm">
+                            <!-- Rendered dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
     </main>
+
+    <!-- ==================== LOGIN GATE OVERLAY ==================== -->
+    <div id="login-screen" class="fixed inset-0 bg-gradient-to-br from-crimson-950 via-crimson-900 to-amber-950 z-50 flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl p-6 sm:p-8 space-y-6 my-auto">
+            <div class="text-center space-y-2">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-crimson-600 to-amber-500 text-white flex items-center justify-center font-chinese font-bold text-4xl shadow-lg mx-auto">
+                    汉
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 pt-1">Hán Ngữ HSK 3.0</h2>
+                <p class="text-sm text-gray-500">Đăng nhập bằng tài khoản được cấp để lưu tiến trình học tập của bạn</p>
+            </div>
+
+            <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">Tên đăng nhập</label>
+                    <div class="relative">
+                        <i class="fas fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" id="login-username" required autocomplete="username" placeholder="Nhập tên đăng nhập..." class="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-crimson-500 focus:bg-white">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">Mật khẩu</label>
+                    <div class="relative">
+                        <i class="fas fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input type="password" id="login-password" required autocomplete="current-password" placeholder="Nhập mật khẩu..." class="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-crimson-500 focus:bg-white">
+                    </div>
+                </div>
+
+                <div id="login-error-box" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold flex items-center gap-2">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span id="login-error-text">Sai tên đăng nhập hoặc mật khẩu.</span>
+                </div>
+
+                <button type="submit" id="login-submit-btn" class="w-full py-3.5 bg-crimson-600 hover:bg-crimson-700 text-white font-bold rounded-xl shadow-lg shadow-crimson-600/25 transition flex items-center justify-center gap-2">
+                    <i class="fas fa-sign-in-alt"></i> Đăng nhập vào lớp học
+                </button>
+            </form>
+
+            <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-3.5 text-xs text-amber-900 space-y-1">
+                <div class="font-bold flex items-center gap-1.5"><i class="fas fa-key text-amber-600"></i> Tài khoản Quản trị (Admin) mặc định:</div>
+                <div>Tài khoản: <code class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-bold">admin</code> • Mật khẩu: <code class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-bold">admin123</code></div>
+                <div class="text-[11px] text-amber-700 pt-0.5">Admin có thể tạo tài khoản mới cho học viên và đổi mật khẩu sau khi đăng nhập.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: CREATE / EDIT USER (ADMIN) ==================== -->
+    <div id="user-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl p-6 space-y-5">
+            <div class="flex justify-between items-center border-b border-gray-100 pb-3">
+                <h3 id="user-modal-title" class="text-lg font-bold text-gray-900">Tạo Tài Khoản Học Viên</h3>
+                <button onclick="closeUserModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form onsubmit="saveUserAccountForm(event)" class="space-y-4">
+                <input type="hidden" id="edit-account-id">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1">Tên hiển thị của học viên *</label>
+                    <input type="text" id="acc-display-name" required placeholder="VD: Nguyễn Văn A" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1">Tên đăng nhập (viết liền không dấu) *</label>
+                    <input type="text" id="acc-username" required placeholder="VD: hocvien01" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm font-mono">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1">Mật khẩu *</label>
+                    <input type="text" id="acc-password" required placeholder="Nhập mật khẩu cấp cho học viên..." class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm font-mono">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1">Vai trò phân quyền</label>
+                    <select id="acc-role" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm font-medium bg-gray-50">
+                        <option value="student">Học viên (Chỉ học & ôn tập, không thêm/sửa/xóa từ)</option>
+                        <option value="admin">Admin (Toàn quyền quản lý từ vựng & tài khoản)</option>
+                    </select>
+                </div>
+                <div class="flex justify-end gap-2.5 pt-3 border-t border-gray-100">
+                    <button type="button" onclick="closeUserModal()" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-xl text-sm">Hủy</button>
+                    <button type="submit" class="px-5 py-2 bg-crimson-600 hover:bg-crimson-700 text-white font-semibold rounded-xl text-sm shadow-sm">Lưu tài khoản</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <!-- ==================== MODAL: ADD / EDIT WORD & IMAGE ==================== -->
     <div id="word-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -834,7 +963,41 @@
         </div>
     </div>
 
-    <script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ==================== CẤU HÌNH ĐỒNG BỘ ĐÁM MÂY (FIRESTORE) CHO VERCEL ====================
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'hsk30-vercel-prod';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        let db = null;
+        let auth = null;
+        let cloudReady = false;
+        let unsubWords = null;
+        let unsubUsers = null;
+        let unsubProgress = null;
+
+        async function initCloudBackend() {
+            if (!firebaseConfig) return false;
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                cloudReady = Boolean(auth.currentUser);
+                return cloudReady;
+            } catch (err) {
+                console.warn("Chạy ở chế độ lưu trữ trình duyệt dự phòng:", err);
+                return false;
+            }
+        }
+
         // ==================== KHO TỪ VỰNG CHUẨN HSK 1 - 4B (3.0 ISEUL) KÈM ẢNH MINH HỌA ====================
         // Bộ từ điển ánh xạ chủ đề -> Ảnh minh họa chất lượng cao (Unsplash & SVG nghệ thuật)
         const TOPIC_IMAGE_BANK = [
@@ -1029,7 +1192,12 @@
         ];
 
         // ==================== GLOBAL STATE ====================
-        let vocabList = [];
+        let currentUser = null; // { id, username, password, displayName, role }
+        let userAccounts = [];
+        let sharedWords = [];   // Danh sách từ vựng dùng chung do Admin quản lý
+        let userProgressMap = {}; // { [wordId]: 'new' | 'learning' | 'mastered' } của riêng currentUser
+        let vocabList = [];     // Danh sách hợp nhất (sharedWords + userProgressMap)
+
         let reviewQueue = [];
         let currentReviewIndex = 0;
         let currentReviewWord = null;
@@ -1047,56 +1215,293 @@
         let examTimerInterval = null;
         let examSecondsLeft = 900;
 
-        // ==================== INITIALIZATION ====================
-        window.onload = function() {
-            loadFromStorage();
-            updateStreak();
-            renderDashboard();
-            renderVocabList();
-            initReviewSession();
-            startQuickQuiz();
+        // ==================== INITIALIZATION & AUTH ====================
+        window.onload = async function() {
+            await initCloudBackend();
+            await ensureDefaultAdminAndWords();
+            restoreSessionIfAvailable();
         };
 
-        function loadFromStorage() {
+        async function ensureDefaultAdminAndWords() {
+            if (cloudReady && auth.currentUser) {
+                // 1. Đảm bảo có tài khoản Admin mặc định trên Firestore
+                const adminRef = doc(db, 'artifacts', appId, 'public', 'data', 'hsk_accounts', 'admin');
+                const adminSnap = await getDoc(adminRef);
+                if (!adminSnap.exists()) {
+                    await setDoc(adminRef, {
+                        id: 'admin',
+                        username: 'admin',
+                        password: 'admin123',
+                        displayName: 'Quản trị viên',
+                        role: 'admin',
+                        createdAt: Date.now()
+                    });
+                }
+
+                // 2. Đảm bảo kho từ vựng chuẩn dùng chung đã được khởi tạo
+                const metaRef = doc(db, 'artifacts', appId, 'public', 'data', 'hsk_meta', 'seed_v1');
+                const metaSnap = await getDoc(metaRef);
+                if (!metaSnap.exists()) {
+                    await setDoc(metaRef, { seeded: true, count: DEFAULT_VOCABULARY.length });
+                    // Lưu theo từng nhóm cấp độ để tối ưu tốc độ tải trên Vercel
+                    const groups = { '1': [], '2': [], '3': [], '4A': [], '4B': [] };
+                    DEFAULT_VOCABULARY.forEach(w => {
+                        const lvl = String(w.level);
+                        if (!groups[lvl]) groups[lvl] = [];
+                        const { status, ...cleanWord } = w;
+                        groups[lvl].push(cleanWord);
+                    });
+                    for (const [lvl, items] of Object.entries(groups)) {
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hsk_word_banks', `level_${lvl}`), {
+                            level: lvl,
+                            words: items
+                        });
+                    }
+                }
+
+                // Lắng nghe danh sách tài khoản realtime
+                if (unsubUsers) unsubUsers();
+                unsubUsers = onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'hsk_accounts'), (snap) => {
+                    userAccounts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    if (currentUser && currentUser.role === 'admin') renderUsersTable();
+                }, (err) => console.error(err));
+
+                // Lắng nghe kho từ vựng dùng chung realtime
+                if (unsubWords) unsubWords();
+                unsubWords = onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'hsk_word_banks'), (snap) => {
+                    const merged = [];
+                    snap.docs.forEach(d => {
+                        const data = d.data();
+                        if (Array.isArray(data.words)) merged.push(...data.words);
+                    });
+                    sharedWords = merged.length > 0 ? merged : DEFAULT_VOCABULARY.map(({ status, ...w }) => w);
+                    rebuildMergedVocabList();
+                }, (err) => console.error(err));
+            } else {
+                // Dự phòng khi chạy offline hoặc trên Vercel chưa gắn biến môi trường Firebase
+                const savedShared = localStorage.getItem('hsk30_shared_words');
+                sharedWords = savedShared ? JSON.parse(savedShared) : DEFAULT_VOCABULARY.map(({ status, ...w }) => w);
+
+                const savedAccs = localStorage.getItem('hsk30_user_accounts');
+                userAccounts = savedAccs ? JSON.parse(savedAccs) : [
+                    { id: 'admin', username: 'admin', password: 'admin123', displayName: 'Quản trị viên', role: 'admin' }
+                ];
+                if (!savedAccs) {
+                    localStorage.setItem('hsk30_user_accounts', JSON.stringify(userAccounts));
+                }
+                rebuildMergedVocabList();
+            }
+        }
+
+        function rebuildMergedVocabList() {
+            vocabList = sharedWords.map(w => ({
+                ...w,
+                status: userProgressMap[w.id] || 'new'
+            }));
+            if (currentUser) {
+                renderDashboard();
+                renderVocabList();
+            }
+        }
+
+        function restoreSessionIfAvailable() {
             try {
-                const saved = localStorage.getItem('hsk30_vocab_v3');
-                if (saved) {
-                    vocabList = JSON.parse(saved);
+                const savedUserId = sessionStorage.getItem('hsk30_active_uid');
+                if (savedUserId) {
+                    const tryRestore = setInterval(() => {
+                        const found = userAccounts.find(u => u.id === savedUserId);
+                        if (found) {
+                            clearInterval(tryRestore);
+                            applyAuthenticatedUser(found);
+                        }
+                    }, 150);
+                    setTimeout(() => clearInterval(tryRestore), 3000);
+                }
+            } catch (e) {}
+        }
+
+        async function handleLoginSubmit(event) {
+            event.preventDefault();
+            const usernameInput = document.getElementById('login-username').value.trim().toLowerCase();
+            const passwordInput = document.getElementById('login-password').value.trim();
+            const errBox = document.getElementById('login-error-box');
+            const errText = document.getElementById('login-error-text');
+
+            errBox.classList.add('hidden');
+
+            // Đảm bảo dữ liệu tài khoản mới nhất từ Firestore nếu cloudReady
+            if (cloudReady && auth.currentUser && userAccounts.length === 0) {
+                const snap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hsk_accounts', usernameInput));
+                if (snap.exists()) {
+                    userAccounts.push({ id: snap.id, ...snap.data() });
+                }
+            }
+
+            const matched = userAccounts.find(
+                acc => String(acc.username || '').toLowerCase() === usernameInput && String(acc.password || '') === passwordInput
+            );
+
+            if (!matched) {
+                errText.innerText = "Tên đăng nhập hoặc mật khẩu không chính xác!";
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            applyAuthenticatedUser(matched);
+            showToast(`Xin chào ${matched.displayName}!`);
+        }
+
+        function applyAuthenticatedUser(userObj) {
+            currentUser = userObj;
+            try {
+                sessionStorage.setItem('hsk30_active_uid', userObj.id);
+            } catch (e) {}
+
+            // Ẩn màn hình đăng nhập
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('user-badge-wrap').classList.remove('hidden');
+            document.getElementById('header-username').innerText = userObj.displayName || userObj.username;
+            document.getElementById('welcome-display-name').innerText = userObj.displayName || userObj.username;
+
+            const isAdmin = userObj.role === 'admin';
+            const roleTag = document.getElementById('header-role-tag');
+            roleTag.innerText = isAdmin ? 'Admin' : 'Học viên';
+            roleTag.className = isAdmin
+                ? 'px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-gold-400 text-crimson-950'
+                : 'px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-emerald-400 text-emerald-950';
+
+            // Hiển thị hoặc ẩn các chức năng chỉ dành cho Admin (thêm, sửa, xóa từ, quản lý tài khoản)
+            document.querySelectorAll('.admin-only').forEach(el => {
+                if (isAdmin) el.classList.remove('hidden');
+                else el.classList.add('hidden');
+            });
+
+            // Điều chỉnh lưới thanh điều hướng di động (6 cột nếu là Admin, 5 cột nếu là Học viên)
+            const mobileNav = document.getElementById('mobile-nav-bar');
+            if (mobileNav) {
+                mobileNav.classList.toggle('grid-cols-6', isAdmin);
+                mobileNav.classList.toggle('grid-cols-5', !isAdmin);
+            }
+
+            // Tải tiến trình học tập riêng của tài khoản này
+            subscribeUserProgress(userObj.id);
+            switchTab('dashboard');
+        }
+
+        function logoutUser() {
+            if (unsubProgress) {
+                unsubProgress();
+                unsubProgress = null;
+            }
+            currentUser = null;
+            userProgressMap = {};
+            try {
+                sessionStorage.removeItem('hsk30_active_uid');
+            } catch (e) {}
+
+            document.getElementById('login-password').value = '';
+            document.getElementById('login-error-box').classList.add('hidden');
+            document.getElementById('user-badge-wrap').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            showToast("Đã đăng xuất khỏi tài khoản.", "info");
+        }
+
+        function subscribeUserProgress(accountId) {
+            if (unsubProgress) unsubProgress();
+            if (cloudReady && auth.currentUser) {
+                const progRef = doc(db, 'artifacts', appId, 'public', 'data', 'hsk_user_progress', accountId);
+                unsubProgress = onSnapshot(progRef, (snap) => {
+                    if (snap.exists()) {
+                        const data = snap.data();
+                        userProgressMap = data.statuses || {};
+                        updateStreakForAccount(data);
+                    } else {
+                        userProgressMap = {};
+                        updateStreakForAccount({});
+                    }
+                    rebuildMergedVocabList();
+                }, (err) => console.error(err));
+            } else {
+                const savedProg = localStorage.getItem(`hsk30_prog_${accountId}`);
+                const parsed = savedProg ? JSON.parse(savedProg) : {};
+                userProgressMap = parsed.statuses || {};
+                updateStreakForAccount(parsed);
+                rebuildMergedVocabList();
+            }
+        }
+
+        async function saveUserProgressToCloud() {
+            if (!currentUser) return;
+            if (cloudReady && auth.currentUser) {
+                try {
+                    const progRef = doc(db, 'artifacts', appId, 'public', 'data', 'hsk_user_progress', currentUser.id);
+                    await setDoc(progRef, {
+                        accountId: currentUser.id,
+                        statuses: userProgressMap,
+                        updatedAt: Date.now()
+                    }, { merge: true });
+                } catch (e) {
+                    showToast("Lỗi đồng bộ tiến trình lên máy chủ!", "error");
+                }
+            } else {
+                const existing = JSON.parse(localStorage.getItem(`hsk30_prog_${currentUser.id}`) || '{}');
+                localStorage.setItem(`hsk30_prog_${currentUser.id}`, JSON.stringify({
+                    ...existing,
+                    accountId: currentUser.id,
+                    statuses: userProgressMap,
+                    updatedAt: Date.now()
+                }));
+            }
+        }
+
+        async function saveSharedWordsToCloud() {
+            if (!currentUser || currentUser.role !== 'admin') return;
+            if (cloudReady && auth.currentUser) {
+                try {
+                    const groups = { '1': [], '2': [], '3': [], '4A': [], '4B': [] };
+                    sharedWords.forEach(w => {
+                        const lvl = String(w.level);
+                        if (!groups[lvl]) groups[lvl] = [];
+                        const { status, ...cleanWord } = w;
+                        groups[lvl].push(cleanWord);
+                    });
+                    for (const [lvl, items] of Object.entries(groups)) {
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hsk_word_banks', `level_${lvl}`), {
+                            level: lvl,
+                            words: items
+                        });
+                    }
+                } catch (e) {
+                    showToast("Lỗi lưu kho từ vựng dùng chung (kiểm tra kích thước ảnh)!", "error");
+                }
+            } else {
+                localStorage.setItem('hsk30_shared_words', JSON.stringify(sharedWords));
+            }
+        }
+
+        async function updateStreakForAccount(existingData) {
+            if (!currentUser) return;
+            const today = new Date().toDateString();
+            const lastVisit = existingData.lastVisit;
+            let streak = parseInt(existingData.streak || '1', 10);
+
+            if (lastVisit !== today) {
+                const yesterday = new Date(Date.now() - 86400000).toDateString();
+                streak = (lastVisit === yesterday) ? streak + 1 : 1;
+                if (cloudReady && auth.currentUser) {
+                    const progRef = doc(db, 'artifacts', appId, 'public', 'data', 'hsk_user_progress', currentUser.id);
+                    await setDoc(progRef, { lastVisit: today, streak }, { merge: true });
                 } else {
-                    vocabList = [...DEFAULT_VOCABULARY];
-                    saveToStorage();
+                    const existing = JSON.parse(localStorage.getItem(`hsk30_prog_${currentUser.id}`) || '{}');
+                    localStorage.setItem(`hsk30_prog_${currentUser.id}`, JSON.stringify({
+                        ...existing,
+                        lastVisit: today,
+                        streak
+                    }));
                 }
-            } catch (e) {
-                console.error("Lỗi đọc LocalStorage:", e);
-                vocabList = [...DEFAULT_VOCABULARY];
             }
-        }
-
-        function saveToStorage() {
-            try {
-                localStorage.setItem('hsk30_vocab_v3', JSON.stringify(vocabList));
-            } catch (e) {
-                showToast("Bộ nhớ trình duyệt đầy (do ảnh quá lớn). Hãy dùng ảnh kích thước nhỏ hơn hoặc URL ảnh!", "error");
-            }
-        }
-
-        function updateStreak() {
-            try {
-                const today = new Date().toDateString();
-                const lastVisit = localStorage.getItem('hsk30_last_visit');
-                let streak = parseInt(localStorage.getItem('hsk30_streak') || '1', 10);
-
-                if (lastVisit !== today) {
-                    const yesterday = new Date(Date.now() - 86400000).toDateString();
-                    streak = (lastVisit === yesterday) ? streak + 1 : 1;
-                    localStorage.setItem('hsk30_streak', String(streak));
-                    localStorage.setItem('hsk30_last_visit', today);
-                }
-                const el = document.getElementById('header-streak');
-                if (el) el.innerText = streak;
-            } catch (e) {
-                console.warn(e);
-            }
+            const el = document.getElementById('header-streak');
+            if (el) el.innerText = streak;
         }
 
         function showToast(message, type = 'success') {
@@ -1127,6 +1532,11 @@
 
         // ==================== NAVIGATION TABS ====================
         function switchTab(tabName) {
+            if (tabName === 'users' && (!currentUser || currentUser.role !== 'admin')) {
+                showToast("Bạn không có quyền truy cập mục quản trị này!", "error");
+                return;
+            }
+
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
             const target = document.getElementById('tab-' + tabName);
             if (target) target.classList.remove('hidden');
@@ -1158,26 +1568,28 @@
             if (tabName === 'review') initReviewSession();
             if (tabName === 'quiz') startQuickQuiz();
             if (tabName === 'exam') resetExamLobby();
+            if (tabName === 'users') renderUsersTable();
         }
 
-        function resetDefaultDataset() {
-            const existingMap = new Map(vocabList.map(w => [w.hanzi, w]));
+        async function resetDefaultDataset() {
+            if (!currentUser || currentUser.role !== 'admin') return;
+            const existingMap = new Map(sharedWords.map(w => [w.hanzi, w]));
             DEFAULT_VOCABULARY.forEach(defWord => {
-                if (existingMap.has(defWord.hanzi)) {
-                    const curr = existingMap.get(defWord.hanzi);
-                    if (!curr.image) curr.image = defWord.image;
+                const { status, ...cleanDef } = defWord;
+                if (existingMap.has(cleanDef.hanzi)) {
+                    const curr = existingMap.get(cleanDef.hanzi);
+                    if (!curr.image) curr.image = cleanDef.image;
                 } else {
-                    existingMap.set(defWord.hanzi, { ...defWord });
+                    existingMap.set(cleanDef.hanzi, cleanDef);
                 }
             });
-            vocabList = Array.from(existingMap.values());
-            saveToStorage();
-            renderDashboard();
-            renderVocabList();
-            showToast("Đã đồng bộ và khôi phục đầy đủ bộ từ vựng HSK 1 - 4B kèm hình ảnh!");
+            sharedWords = Array.from(existingMap.values());
+            rebuildMergedVocabList();
+            await saveSharedWordsToCloud();
+            showToast("Đã đồng bộ và khôi phục bộ từ vựng chuẩn dùng chung!");
         }
 
-        // ==================== RESET TIẾN ĐỘ HỌC TẬP ====================
+        // ==================== RESET TIẾN ĐỘ HỌC TẬP CÁ NHÂN ====================
         function openResetProgressModal() {
             document.getElementById('reset-progress-modal').classList.remove('hidden');
         }
@@ -1186,7 +1598,7 @@
             document.getElementById('reset-progress-modal').classList.add('hidden');
         }
 
-        function confirmResetProgress() {
+        async function confirmResetProgress() {
             const scopeLevel = document.getElementById('reset-scope-level').value;
             const resetMastered = document.getElementById('reset-chk-mastered').checked;
             const resetLearning = document.getElementById('reset-chk-learning').checked;
@@ -1202,27 +1614,30 @@
                 if (!matchLevel) return;
 
                 if ((resetMastered && word.status === 'mastered') || (resetLearning && word.status === 'learning')) {
-                    word.status = 'new';
+                    delete userProgressMap[word.id];
                     resetCount++;
                 }
             });
 
-            saveToStorage();
-            renderDashboard();
-            renderVocabList();
+            rebuildMergedVocabList();
+            await saveUserProgressToCloud();
             initReviewSession();
             closeResetProgressModal();
 
             if (resetCount > 0) {
-                showToast(`Đã reset ${resetCount} từ về trạng thái Chưa học!`);
+                showToast(`Đã reset ${resetCount} từ trong tiến trình của bạn về Chưa học!`);
             } else {
                 showToast("Không có từ nào thuộc mục đã chọn để reset.", "info");
             }
         }
 
-        function autoFillMissingImages() {
+        async function autoFillMissingImages() {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast("Chỉ tài khoản Admin mới có quyền chỉnh sửa hình ảnh kho từ vựng!", "error");
+                return;
+            }
             let updatedCount = 0;
-            vocabList.forEach(word => {
+            sharedWords.forEach(word => {
                 if (!word.image || word.image.trim() === '') {
                     word.image = generateSmartIllustrationUrl(word.hanzi, word.pinyin, word.meaning, word.level);
                     updatedCount++;
@@ -1230,9 +1645,8 @@
             });
 
             if (updatedCount > 0) {
-                saveToStorage();
-                renderDashboard();
-                renderVocabList();
+                rebuildMergedVocabList();
+                await saveSharedWordsToCloud();
                 showToast(`Đã tự động tìm và gắn ảnh minh họa cho ${updatedCount} từ vựng!`);
             } else {
                 showToast("Tất cả từ vựng trong kho đều đã có ảnh minh họa sinh động!", "info");
@@ -1338,6 +1752,7 @@
                 learning: '<span class="px-2 py-0.5 bg-amber-100 text-amber-700 rounded-md text-[11px] font-semibold">Đang ôn</span>',
                 mastered: '<span class="px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded-md text-[11px] font-semibold">Đã thuộc</span>'
             };
+            const isAdmin = currentUser && currentUser.role === 'admin';
 
             grid.innerHTML = filtered.map(word => {
                 const imgSrc = word.image || generateSmartIllustrationUrl(word.hanzi, word.pinyin, word.meaning, word.level);
@@ -1351,9 +1766,11 @@
                                     <button onclick="speakChinese('${word.hanzi.replace(/'/g, "\\'")}')" class="w-8 h-8 rounded-full bg-white/90 hover:bg-crimson-600 text-crimson-600 hover:text-white shadow flex items-center justify-center transition" title="Phát âm">
                                         <i class="fas fa-volume-up text-xs"></i>
                                     </button>
-                                    <button onclick="openEditWordModal('${word.id}')" class="w-8 h-8 rounded-full bg-white/90 hover:bg-amber-500 text-gray-700 hover:text-white shadow flex items-center justify-center transition" title="Sửa từ / Đổi ảnh">
-                                        <i class="fas fa-pen text-xs"></i>
-                                    </button>
+                                    ${isAdmin ? `
+                                        <button onclick="openEditWordModal('${word.id}')" class="w-8 h-8 rounded-full bg-white/90 hover:bg-amber-500 text-gray-700 hover:text-white shadow flex items-center justify-center transition" title="Sửa từ / Đổi ảnh">
+                                            <i class="fas fa-pen text-xs"></i>
+                                        </button>
+                                    ` : ''}
                                 </div>
                             </div>
                             <div class="p-4 space-y-1.5">
@@ -1375,9 +1792,11 @@
                         </div>
                         <div class="px-4 py-2.5 bg-gray-50/80 border-t border-gray-100 flex items-center justify-between">
                             ${statusBadges[word.status] || statusBadges.new}
-                            <button onclick="deleteWord('${word.id}')" class="text-xs text-gray-400 hover:text-red-600 transition" title="Xóa từ">
-                                <i class="fas fa-trash-alt"></i>
-                            </button>
+                            ${isAdmin ? `
+                                <button onclick="deleteWord('${word.id}')" class="text-xs text-gray-400 hover:text-red-600 transition" title="Xóa từ">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            ` : '<span class="text-[11px] text-gray-400">Chỉ đọc</span>'}
                         </div>
                     </div>
                 `;
@@ -1385,6 +1804,10 @@
         }
 
         function openAddWordModal() {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast("Tài khoản học viên không có quyền thêm từ mới!", "error");
+                return;
+            }
             document.getElementById('word-modal-title').innerText = 'Thêm từ vựng & Hình ảnh';
             document.getElementById('word-form').reset();
             document.getElementById('edit-word-id').value = '';
@@ -1394,7 +1817,11 @@
         }
 
         function openEditWordModal(id) {
-            const word = vocabList.find(w => w.id === id);
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast("Tài khoản học viên không có quyền chỉnh sửa từ vựng!", "error");
+                return;
+            }
+            const word = sharedWords.find(w => w.id === id);
             if (!word) return;
             document.getElementById('word-modal-title').innerText = 'Chỉnh sửa từ vựng & Hình ảnh';
             document.getElementById('edit-word-id').value = word.id;
@@ -1468,14 +1895,19 @@
                 showToast("Hãy nhập Chữ Hán hoặc Nghĩa tiếng Việt trước khi tìm ảnh!", "info");
                 return;
             }
+
             const autoUrl = generateSmartIllustrationUrl(hanzi || '汉', pinyin, meaning, level);
             document.getElementById('form-img-url').value = autoUrl;
             handleImageUrlInput(autoUrl);
-            showToast("Đã tự động tạo & chọn ảnh minh họa phù hợp!");
+            showToast("Đã tự động tạo ảnh minh họa phù hợp!");
         }
 
-        function saveWordForm(event) {
+        async function saveWordForm(event) {
             event.preventDefault();
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast("Bạn không có quyền thực hiện thao tác này!", "error");
+                return;
+            }
             const id = document.getElementById('edit-word-id').value;
             const levelVal = document.getElementById('form-level').value;
             const hanziVal = document.getElementById('form-hanzi').value.trim();
@@ -1500,40 +1932,45 @@
             };
 
             if (id) {
-                const idx = vocabList.findIndex(w => w.id === id);
+                const idx = sharedWords.findIndex(w => w.id === id);
                 if (idx !== -1) {
-                    vocabList[idx] = { ...vocabList[idx], ...wordData };
-                    showToast("Đã cập nhật từ vựng!");
+                    sharedWords[idx] = { ...sharedWords[idx], ...wordData };
+                    showToast("Đã cập nhật từ vựng dùng chung!");
                 }
             } else {
-                vocabList.unshift({
+                sharedWords.unshift({
                     id: 'custom_' + Date.now(),
-                    ...wordData,
-                    status: 'new'
+                    ...wordData
                 });
-                showToast("Đã thêm từ vựng mới vào kho!");
+                showToast("Đã thêm từ vựng mới vào kho dùng chung!");
             }
 
-            saveToStorage();
+            rebuildMergedVocabList();
+            await saveSharedWordsToCloud();
             closeWordModal();
-            renderVocabList();
-            renderDashboard();
             if (currentReviewWord && currentReviewWord.id === id) {
                 currentReviewWord = vocabList.find(w => w.id === id);
                 renderCurrentFlashcard();
             }
         }
 
-        function deleteWord(id) {
-            vocabList = vocabList.filter(w => w.id !== id);
-            saveToStorage();
-            renderVocabList();
-            renderDashboard();
-            showToast("Đã xóa từ vựng khỏi kho!", "info");
+        async function deleteWord(id) {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast("Tài khoản học viên không có quyền xóa từ vựng!", "error");
+                return;
+            }
+            sharedWords = sharedWords.filter(w => w.id !== id);
+            rebuildMergedVocabList();
+            await saveSharedWordsToCloud();
+            showToast("Đã xóa từ vựng khỏi kho dùng chung!", "info");
         }
 
         // ==================== IMPORT MODAL ====================
         function openImportModal() {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showToast("Chỉ tài khoản Admin mới có quyền nhập dữ liệu Excel!", "error");
+                return;
+            }
             document.getElementById('import-modal').classList.remove('hidden');
         }
 
@@ -1542,6 +1979,7 @@
         }
 
         function handleSpreadsheetImport(event) {
+            if (!currentUser || currentUser.role !== 'admin') return;
             const files = Array.from(event.target.files || []);
             if (files.length === 0) return;
 
@@ -1559,7 +1997,7 @@
                 else if (fileNameUpper.includes('HSK 1') || fileNameUpper.includes('HSK1')) detectedLevel = '1';
 
                 const reader = new FileReader();
-                reader.onload = function(e) {
+                reader.onload = async function(e) {
                     try {
                         const data = new Uint8Array(e.target.result);
                         const workbook = XLSX.read(data, { type: 'array' });
@@ -1607,10 +2045,10 @@
                                 });
 
                                 if (hanzi && (meaning || pinyin)) {
-                                    const exists = vocabList.some(w => w.hanzi === hanzi);
+                                    const exists = sharedWords.some(w => w.hanzi === hanzi);
                                     if (!exists) {
                                         const finalMeaning = meaning || pinyin;
-                                        vocabList.unshift({
+                                        sharedWords.unshift({
                                             id: `imp_${Date.now()}_${processedFiles}_${sIdx}_${index}`,
                                             level: detectedLevel,
                                             hanzi: hanzi,
@@ -1620,8 +2058,7 @@
                                             image: autoImageEnabled ? generateSmartIllustrationUrl(hanzi, pinyin, finalMeaning, detectedLevel) : '',
                                             exampleHanzi: exHanzi,
                                             examplePinyin: '',
-                                            exampleVi: exVi,
-                                            status: 'new'
+                                            exampleVi: exVi
                                         });
                                         totalAddedCount++;
                                     }
@@ -1633,9 +2070,8 @@
                     } finally {
                         processedFiles++;
                         if (processedFiles === files.length) {
-                            saveToStorage();
-                            renderVocabList();
-                            renderDashboard();
+                            rebuildMergedVocabList();
+                            await saveSharedWordsToCloud();
                             closeImportModal();
                             event.target.value = '';
                             showToast(`Đã nhập thành công ${totalAddedCount} từ vựng từ ${files.length} file kèm ảnh minh họa!`);
@@ -1646,7 +2082,8 @@
             });
         }
 
-        function handleBulkTextImport() {
+        async function handleBulkTextImport() {
+            if (!currentUser || currentUser.role !== 'admin') return;
             const raw = document.getElementById('bulk-paste-area').value.trim();
             if (!raw) {
                 showToast("Vui lòng dán danh sách từ trước khi thêm!", "info");
@@ -1663,8 +2100,8 @@
                     const hanzi = parts[0];
                     const pinyin = parts[1] || '';
                     const meaning = parts[2] || parts[1] || '';
-                    if (!vocabList.some(w => w.hanzi === hanzi)) {
-                        vocabList.unshift({
+                    if (!sharedWords.some(w => w.hanzi === hanzi)) {
+                        sharedWords.unshift({
                             id: `bulk_${Date.now()}_${idx}`,
                             level: level,
                             hanzi: hanzi,
@@ -1674,17 +2111,15 @@
                             image: autoImage ? generateSmartIllustrationUrl(hanzi, pinyin, meaning, level) : '',
                             exampleHanzi: '',
                             examplePinyin: '',
-                            exampleVi: '',
-                            status: 'new'
+                            exampleVi: ''
                         });
                         count++;
                     }
                 }
             });
 
-            saveToStorage();
-            renderVocabList();
-            renderDashboard();
+            rebuildMergedVocabList();
+            await saveSharedWordsToCloud();
             closeImportModal();
             document.getElementById('bulk-paste-area').value = '';
             showToast(`Đã thêm ${count} từ mới từ danh sách văn bản!`);
@@ -1768,15 +2203,17 @@
             document.getElementById('fc-pinyin-hint-btn').classList.add('hidden');
         }
 
-        function rateFlashcard(rating) {
+        async function rateFlashcard(rating) {
             if (!currentReviewWord) return;
-            const target = vocabList.find(w => w.id === currentReviewWord.id);
-            if (target) {
-                if (rating === 'mastered') target.status = 'mastered';
-                else if (rating === 'new') target.status = 'new';
-                else target.status = 'learning';
-                saveToStorage();
+            if (rating === 'mastered') {
+                userProgressMap[currentReviewWord.id] = 'mastered';
+            } else if (rating === 'new') {
+                delete userProgressMap[currentReviewWord.id];
+            } else {
+                userProgressMap[currentReviewWord.id] = 'learning';
             }
+            rebuildMergedVocabList();
+            await saveUserProgressToCloud();
             currentReviewIndex++;
             renderCurrentFlashcard();
         }
@@ -2096,6 +2533,192 @@
             document.getElementById('exam-room').classList.add('hidden');
             document.getElementById('exam-lobby').classList.remove('hidden');
         }
+
+        // ==================== TAB 6: ADMIN USER MANAGEMENT LOGIC ====================
+        async function renderUsersTable() {
+            if (!currentUser || currentUser.role !== 'admin') return;
+            const tbody = document.getElementById('users-table-body');
+            if (!tbody) return;
+
+            tbody.innerHTML = userAccounts.map(acc => {
+                const isAdminAcc = acc.role === 'admin';
+                const isSelf = currentUser.id === acc.id;
+                return `
+                    <tr class="hover:bg-gray-50/80 transition">
+                        <td class="py-3.5 px-5 font-bold text-gray-900">
+                            ${acc.displayName || acc.username}
+                            ${isSelf ? '<span class="ml-1.5 text-[10px] px-1.5 py-0.5 bg-blue-100 text-blue-700 rounded">Bạn</span>' : ''}
+                        </td>
+                        <td class="py-3.5 px-5 font-mono text-gray-700">${acc.username}</td>
+                        <td class="py-3.5 px-5">
+                            ${isAdminAcc
+                                ? '<span class="px-2.5 py-1 bg-gold-100 text-gold-800 rounded-lg text-xs font-bold">Admin</span>'
+                                : '<span class="px-2.5 py-1 bg-emerald-100 text-emerald-700 rounded-lg text-xs font-bold">Học viên</span>'}
+                        </td>
+                        <td class="py-3.5 px-5 text-xs text-gray-500" id="user-prog-cell-${acc.id}">
+                            <button onclick="inspectUserProgress('${acc.id}')" class="text-crimson-600 hover:underline font-semibold">Xem tiến trình</button>
+                        </td>
+                        <td class="py-3.5 px-5 text-right space-x-2">
+                            <button onclick="openEditUserModal('${acc.id}')" class="px-3 py-1.5 bg-gray-100 hover:bg-amber-100 text-gray-700 hover:text-amber-800 rounded-lg text-xs font-semibold transition">
+                                <i class="fas fa-key mr-1"></i> Sửa / Đổi MK
+                            </button>
+                            ${acc.username !== 'admin' && !isSelf ? `
+                                <button onclick="deleteUserAccount('${acc.id}')" class="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg text-xs font-semibold transition">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            ` : ''}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function inspectUserProgress(accountId) {
+            const cell = document.getElementById(`user-prog-cell-${accountId}`);
+            if (!cell) return;
+            cell.innerText = 'Đang tải...';
+            if (cloudReady && auth.currentUser) {
+                const snap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hsk_user_progress', accountId));
+                if (snap.exists()) {
+                    const statuses = snap.data().statuses || {};
+                    const vals = Object.values(statuses);
+                    const mastered = vals.filter(v => v === 'mastered').length;
+                    const learning = vals.filter(v => v === 'learning').length;
+                    cell.innerHTML = `<span class="text-emerald-700 font-bold">${mastered} thuộc</span> • <span class="text-amber-700 font-bold">${learning} đang ôn</span>`;
+                } else {
+                    cell.innerText = '0 từ đã học';
+                }
+            } else {
+                const saved = JSON.parse(localStorage.getItem(`hsk30_prog_${accountId}`) || '{}');
+                const vals = Object.values(saved.statuses || {});
+                const mastered = vals.filter(v => v === 'mastered').length;
+                const learning = vals.filter(v => v === 'learning').length;
+                cell.innerHTML = `<span class="text-emerald-700 font-bold">${mastered} thuộc</span> • <span class="text-amber-700 font-bold">${learning} đang ôn</span>`;
+            }
+        }
+
+        function openCreateUserModal() {
+            if (!currentUser || currentUser.role !== 'admin') return;
+            document.getElementById('user-modal-title').innerText = 'Tạo Tài Khoản Học Viên Mới';
+            document.getElementById('edit-account-id').value = '';
+            document.getElementById('acc-display-name').value = '';
+            document.getElementById('acc-username').value = '';
+            document.getElementById('acc-username').disabled = false;
+            document.getElementById('acc-password').value = '';
+            document.getElementById('acc-role').value = 'student';
+            document.getElementById('user-modal').classList.remove('hidden');
+        }
+
+        function openEditUserModal(accountId) {
+            if (!currentUser || currentUser.role !== 'admin') return;
+            const acc = userAccounts.find(u => u.id === accountId);
+            if (!acc) return;
+            document.getElementById('user-modal-title').innerText = 'Cập Nhật Tài Khoản / Đổi Mật Khẩu';
+            document.getElementById('edit-account-id').value = acc.id;
+            document.getElementById('acc-display-name').value = acc.displayName || '';
+            document.getElementById('acc-username').value = acc.username;
+            document.getElementById('acc-username').disabled = true;
+            document.getElementById('acc-password').value = acc.password || '';
+            document.getElementById('acc-role').value = acc.role || 'student';
+            document.getElementById('user-modal').classList.remove('hidden');
+        }
+
+        function closeUserModal() {
+            document.getElementById('user-modal').classList.add('hidden');
+        }
+
+        async function saveUserAccountForm(event) {
+            event.preventDefault();
+            if (!currentUser || currentUser.role !== 'admin') return;
+
+            const editId = document.getElementById('edit-account-id').value;
+            const displayName = document.getElementById('acc-display-name').value.trim();
+            const username = document.getElementById('acc-username').value.trim().toLowerCase().replace(/\s+/g, '');
+            const password = document.getElementById('acc-password').value.trim();
+            const role = document.getElementById('acc-role').value;
+
+            if (!username || !password) {
+                showToast("Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu!", "error");
+                return;
+            }
+
+            if (cloudReady && auth.currentUser) {
+                if (editId) {
+                    const accRef = doc(db, 'artifacts', appId, 'public', 'data', 'hsk_accounts', editId);
+                    await updateDoc(accRef, { displayName, password, role });
+                    showToast("Đã cập nhật thông tin tài khoản!");
+                } else {
+                    if (userAccounts.some(u => u.username === username)) {
+                        showToast("Tên đăng nhập này đã tồn tại!", "error");
+                        return;
+                    }
+                    const newAccRef = doc(db, 'artifacts', appId, 'public', 'data', 'hsk_accounts', username);
+                    await setDoc(newAccRef, {
+                        id: username,
+                        username,
+                        password,
+                        displayName,
+                        role,
+                        createdAt: Date.now()
+                    });
+                    showToast(`Đã tạo tài khoản "${username}" cho học viên!`);
+                }
+            } else {
+                if (editId) {
+                    const idx = userAccounts.findIndex(u => u.id === editId);
+                    if (idx !== -1) {
+                        userAccounts[idx] = { ...userAccounts[idx], displayName, password, role };
+                    }
+                    showToast("Đã cập nhật thông tin tài khoản!");
+                } else {
+                    if (userAccounts.some(u => u.username === username)) {
+                        showToast("Tên đăng nhập này đã tồn tại!", "error");
+                        return;
+                    }
+                    userAccounts.push({
+                        id: username,
+                        username,
+                        password,
+                        displayName,
+                        role,
+                        createdAt: Date.now()
+                    });
+                    showToast(`Đã tạo tài khoản "${username}" cho học viên!`);
+                }
+                localStorage.setItem('hsk30_user_accounts', JSON.stringify(userAccounts));
+                renderUsersTable();
+            }
+            closeUserModal();
+        }
+
+        async function deleteUserAccount(accountId) {
+            if (!currentUser || currentUser.role !== 'admin' || accountId === 'admin') return;
+            if (cloudReady && auth.currentUser) {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hsk_accounts', accountId));
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hsk_user_progress', accountId));
+                showToast("Đã xóa tài khoản và dữ liệu tiến trình liên quan!", "info");
+            } else {
+                userAccounts = userAccounts.filter(u => u.id !== accountId);
+                localStorage.setItem('hsk30_user_accounts', JSON.stringify(userAccounts));
+                localStorage.removeItem(`hsk30_prog_${accountId}`);
+                renderUsersTable();
+                showToast("Đã xóa tài khoản và dữ liệu tiến trình liên quan!", "info");
+            }
+        }
+
+        // Gắn các hàm xử lý sự kiện HTML inline ra phạm vi window (do sử dụng script type="module")
+        Object.assign(window, {
+            switchTab, resetDefaultDataset, openResetProgressModal, closeResetProgressModal,
+            confirmResetProgress, autoFillMissingImages, speakChinese, filterVocabByLevel,
+            openAddWordModal, openEditWordModal, closeWordModal, handleImageFileUpload,
+            handleImageUrlInput, autoFindImageForForm, saveWordForm, deleteWord,
+            openImportModal, closeImportModal, handleSpreadsheetImport, handleBulkTextImport,
+            initReviewSession, flipFlashcard, toggleHintPinyin, rateFlashcard,
+            startQuickQuiz, selectQuizOption, nextQuizQuestion,
+            selectExamLevel, startMockExam, recordExamAnswer, submitMockExam, resetExamLobby,
+            handleLoginSubmit, logoutUser, openCreateUserModal, openEditUserModal,
+            closeUserModal, saveUserAccountForm, deleteUserAccount, inspectUserProgress
+        });
     </script>
 </body>
 </html>
