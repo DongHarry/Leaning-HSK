@@ -1029,8 +1029,19 @@
         // ==================== CẤU HÌNH ĐỒNG BỘ ĐÁM MÂY (FIRESTORE) CHO VERCEL ====================
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'hsk30-vercel-prod';
 
+        // Cấu hình Firebase mặc định đã được tích hợp sẵn cho bản deploy Vercel
+        const BUILTIN_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyBxYnuRoFtTP4Qnn3JnzVkJ1BGZbSfZn2g",
+            authDomain: "hsk-leaning.firebaseapp.com",
+            projectId: "hsk-leaning",
+            storageBucket: "hsk-leaning.firebasestorage.app",
+            messagingSenderId: "650924092878",
+            appId: "1:650924092878:web:d3eb054106146f19fb4f9f",
+            measurementId: "G-8BJQ37EFBK"
+        };
+
         function resolveFirebaseConfig() {
-            // 1. Ưu tiên đọc từ link mời của Admin (?cloud=...) để học viên mở link là tự kết nối ngay
+            // 1. Ưu tiên đọc từ link mời của Admin (?cloud=...) nếu có
             try {
                 const params = new URLSearchParams(window.location.search);
                 const cloudParam = params.get('cloud');
@@ -1043,7 +1054,7 @@
                 }
             } catch (e) {}
 
-            // 2. Đọc từ cấu hình Admin đã lưu trên trình duyệt
+            // 2. Đọc từ cấu hình Admin đã lưu tùy chỉnh trên trình duyệt (nếu có)
             try {
                 const savedCfg = localStorage.getItem('hsk30_custom_firebase_cfg');
                 if (savedCfg) {
@@ -1056,7 +1067,9 @@
             if (typeof __firebase_config !== 'undefined' && __firebase_config) {
                 return JSON.parse(__firebase_config);
             }
-            return null;
+
+            // 4. Sử dụng cấu hình Firebase mặc định của bạn trên mọi thiết bị
+            return BUILTIN_FIREBASE_CONFIG;
         }
 
         let firebaseConfig = resolveFirebaseConfig();
@@ -2888,11 +2901,14 @@
             if (!currentUser || currentUser.role !== 'admin') return;
             const raw = document.getElementById('cloud-config-input').value.trim();
             try {
-                // Hỗ trợ dán cả object JS lẫn chuỗi JSON chuẩn
-                const jsonLike = raw
-                    .replace(/^[^{]*\{/, '{')
-                    .replace(/\}[^}]*$/, '}')
+                // Trích xuất chính xác khối { ... } chứa apiKey (bỏ qua các dòng import { ... } ở đầu file)
+                const configBlockMatch = raw.match(/\{[^{}]*apiKey[\s\S]*?\}/);
+                const targetBlock = configBlockMatch ? configBlockMatch[0] : raw;
+
+                const jsonLike = targetBlock
+                    .replace(/\/\/.*$/gm, '')
                     .replace(/(['"])?([a-zA-Z0-9_]+)(['"])?\s*:/g, '"$2":')
+                    .replace(/'([^']*)'/g, '"$1"')
                     .replace(/,\s*\}/g, '}');
                 const parsed = JSON.parse(jsonLike);
                 if (!parsed.apiKey || !parsed.projectId) {
@@ -2915,7 +2931,7 @@
                     showToast("Không thể kết nối Firebase. Hãy kiểm tra lại Anonymous Auth và Firestore Rules!", "error");
                 }
             } catch (e) {
-                showToast("Cấu hình không hợp lệ! Hãy dán đúng đoạn firebaseConfig.", "error");
+                showToast("Cấu hình không hợp lệ! Hãy kiểm tra lại đoạn firebaseConfig.", "error");
             }
         }
 
