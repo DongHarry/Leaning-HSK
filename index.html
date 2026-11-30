@@ -113,7 +113,7 @@
                     </div>
                     <div class="truncate">
                         <h1 class="font-bold text-base sm:text-xl tracking-tight leading-tight truncate">Hán Ngữ HSK 3.0</h1>
-                        <span class="hidden sm:block text-xs text-gold-200 font-medium">Chinh phục HSK 1 - 4</span>
+                        <span class="hidden sm:block text-xs text-gold-200 font-medium">Chinh phục HSK 1 - 4B</span>
                     </div>
                 </div>
 
@@ -160,7 +160,7 @@
         </div>
     </header>
 
-    <!-- Fixed Mobile Bottom Navigation Bar (Chuẩn ứng dụng di động, dễ bấm bằng ngón cái) -->
+    <!-- Fixed Mobile Bottom Navigation Bar -->
     <nav id="mobile-nav-bar" class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-gray-200 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] z-40 grid grid-cols-6 px-1 pt-1.5 pb-safe gap-0.5">
         <button onclick="switchTab('dashboard')" id="m-nav-dashboard" class="m-nav-btn py-1.5 px-0.5 rounded-xl text-[10px] font-bold text-center leading-tight text-crimson-700 bg-crimson-50 ring-1 ring-crimson-200/80 shadow-xs active:scale-95 transition-all duration-200 flex flex-col items-center justify-center gap-1">
             <i class="fas fa-chart-pie text-sm"></i>
@@ -200,9 +200,9 @@
             <!-- Welcome Banner -->
             <div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/80 rounded-2xl p-4 sm:p-6 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
                 <div class="space-y-2 text-center md:text-left w-full">
-                    <span class="inline-block px-2.5 py-0.5 bg-crimson-100 text-crimson-700 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider">Hệ thống HSK 3.0 Tiêu Chuẩn</span>
+                    <span class="inline-block px-2.5 py-0.5 bg-crimson-100 text-crimson-700 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider">Hệ thống HSK 3.0 Tiêu Chuẩn (HSK 1 - 4B)</span>
                     <h2 class="text-xl sm:text-3xl font-bold text-gray-900">Chào mừng <span id="welcome-display-name" class="text-crimson-700">bạn</span> trở lại! <span class="font-chinese text-crimson-700">加油！</span></h2>
-                    <p class="text-gray-600 max-w-xl text-xs sm:text-base leading-relaxed">Học bài lý thuyết chuẩn giáo trình HSK 3.0, ghi nhớ từ vựng qua hình ảnh sinh động và luyện phát âm chuẩn bản xứ.</p>
+                    <p class="text-gray-600 max-w-xl text-xs sm:text-base leading-relaxed">Học trọn bộ 68 bài giáo trình HSK 3.0 (từ HSK 1 đến HSK 4B), ghi nhớ từ vựng qua hình ảnh sinh động và luyện phát âm chuẩn bản xứ.</p>
                     <div class="pt-2 grid grid-cols-1 sm:flex sm:flex-wrap justify-center md:justify-start gap-2.5 sm:gap-3">
                         <button onclick="switchTab('lessons')" class="w-full sm:w-auto justify-center px-5 py-3 sm:py-2.5 bg-crimson-600 hover:bg-crimson-700 text-white text-sm font-semibold rounded-xl shadow-md shadow-crimson-600/20 transition flex items-center gap-2 active:scale-98">
                             <i class="fas fa-graduation-cap"></i> Học giáo trình HSK 3.0
@@ -486,12 +486,12 @@
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 pt-2 border-t border-gray-100">
                     <!-- Search -->
                     <div class="relative col-span-2 lg:col-span-1">
-                        <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs sm:text-sm"></i>
-                        <input type="text" id="vocab-search" oninput="renderVocabList()" placeholder="Tìm chữ Hán, Pinyin, nghĩa..." class="w-full pl-9 pr-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500 focus:bg-white">
+                        <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs sm:text-sm pointer-events-none"></i>
+                        <input type="text" id="vocab-search" placeholder="Tìm chữ Hán, Pinyin, nghĩa..." class="w-full pl-9 pr-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500 focus:bg-white">
                     </div>
 
                     <!-- HSK Level Filter -->
-                    <select id="vocab-level-filter" onchange="renderVocabList()" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                    <select id="vocab-level-filter" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
                         <option value="all">Tất cả cấp độ</option>
                         <option value="1">HSK 1 (3.0)</option>
                         <option value="2">HSK 2 (3.0)</option>
@@ -501,7 +501,7 @@
                     </select>
 
                     <!-- Status Filter -->
-                    <select id="vocab-status-filter" onchange="renderVocabList()" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                    <select id="vocab-status-filter" class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
                         <option value="all">Tất cả trạng thái</option>
                         <option value="new">Chưa học</option>
                         <option value="learning">Đang ôn tập</option>
@@ -509,7 +509,7 @@
                     </select>
 
                     <!-- Image Filter -->
-                    <select id="vocab-image-filter" onchange="renderVocabList()" class="col-span-2 lg:col-span-1 w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                    <select id="vocab-image-filter" class="col-span-2 lg:col-span-1 w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
                         <option value="all">Tất cả (Có & Chưa có ảnh)</option>
                         <option value="has-image">Đã có ảnh minh họa</option>
                         <option value="no-image">Chưa có ảnh minh họa</option>
@@ -1279,7 +1279,6 @@
         // ==================== CẤU HÌNH ĐỒNG BỘ ĐÁM MÂY (FIRESTORE) CHO VERCEL ====================
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'hsk30-vercel-prod';
 
-        // Cấu hình Firebase mặc định đã được tích hợp sẵn cho bản deploy Vercel
         const BUILTIN_FIREBASE_CONFIG = {
             apiKey: "AIzaSyBxYnuRoFtTP4Qnn3JnzVkJ1BGZbSfZn2g",
             authDomain: "hsk-leaning.firebaseapp.com",
@@ -1291,7 +1290,6 @@
         };
 
         function resolveFirebaseConfig() {
-            // 1. Ưu tiên đọc từ link mời của Admin (?cloud=...) nếu có
             try {
                 const params = new URLSearchParams(window.location.search);
                 const cloudParam = params.get('cloud');
@@ -1304,7 +1302,6 @@
                 }
             } catch (e) {}
 
-            // 2. Đọc từ cấu hình Admin đã lưu tùy chỉnh trên trình duyệt (nếu có)
             try {
                 const savedCfg = localStorage.getItem('hsk30_custom_firebase_cfg');
                 if (savedCfg) {
@@ -1313,12 +1310,10 @@
                 }
             } catch (e) {}
 
-            // 3. Biến môi trường hệ thống (nếu có)
             if (typeof __firebase_config !== 'undefined' && __firebase_config) {
                 return JSON.parse(__firebase_config);
             }
 
-            // 4. Sử dụng cấu hình Firebase mặc định của bạn trên mọi thiết bị
             return BUILTIN_FIREBASE_CONFIG;
         }
 
@@ -1389,8 +1384,7 @@
             }
         }
 
-        // ==================== KHO TỪ VỰNG CHUẨN HSK 1 - 4B (3.0 ISEUL) KÈM ẢNH MINH HỌA ====================
-        // Bộ từ điển ánh xạ chủ đề -> Ảnh minh họa chất lượng cao (Unsplash & SVG nghệ thuật)
+        // ==================== KHO TỪ VỰNG CHUẨN HSK 1 - 4B (3.0) KÈM ẢNH MINH HỌA ====================
         const TOPIC_IMAGE_BANK = [
             { keys: ['chào', 'xin chào', 'hello', '你好', '您好', 'gặp'], url: 'https://images.unsplash.com/photo-1516534775068-ba3e7458af70?auto=format&fit=crop&w=450&q=80' },
             { keys: ['cảm ơn', 'thank', '谢谢', '感谢'], url: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=450&q=80' },
@@ -1424,7 +1418,6 @@
             { keys: ['kinh tế', 'xã hội', 'phát triển', 'khoa học', 'công nghệ', 'economy', 'science', '经济', '社会', '发展', '科学', '技术'], url: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=450&q=80' }
         ];
 
-        // Tạo ảnh minh họa SVG sắc nét theo phong cách thẻ học Hán ngữ khi từ trừu tượng không trùng ảnh chụp
         function generateSmartIllustrationUrl(hanzi, pinyin, meaning, level) {
             const textToSearch = `${hanzi} ${meaning}`.toLowerCase();
             for (const item of TOPIC_IMAGE_BANK) {
@@ -1459,7 +1452,6 @@
             return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
         }
 
-        // Kho 300 từ vựng chuẩn HSK 1 (3.0) từ file PDF của bạn + các từ tiêu biểu HSK 2, 3, 4A, 4B
         const HSK1_300_COMPACT = [
             ["爱","ài","Yêu, thích"],["八","bā","Tám (8)"],["爸爸","bàba","Bố, ba, cha"],["吧","ba","Nhé"],["白天","báitiān","Ban ngày"],
             ["百","bǎi","Trăm (100)"],["半","bàn","Rưỡi, một nửa"],["包子","bāozi","Bánh bao"],["杯子","bēizi","Cái cốc"],["本","běn","Quyển, cuốn"],
@@ -1551,16 +1543,39 @@
             { level: '4A', hanzi: '发展', pinyin: 'fāzhǎn', pos: 'Động từ / Danh từ', meaning: 'Phát triển', exampleHanzi: '近年来，中国的经济发展得很快。', examplePinyin: 'Jìnniánlái, Zhōngguó de jīngjì fāzhǎn de hěn kuài.', exampleVi: 'Những năm gần đây, kinh tế Trung Quốc phát triển rất nhanh.', status: 'new' },
             { level: '4A', hanzi: '成功', pinyin: 'chénggōng', pos: 'Động từ / Tính từ', meaning: 'Thành công', exampleHanzi: '失败是成功之母。', examplePinyin: 'Shībài shì chénggōng zhī mǔ.', exampleVi: 'Thất bại là mẹ thành công.', status: 'mastered' },
             { level: '4A', hanzi: '保护', pinyin: 'bǎohù', pos: 'Động từ', meaning: 'Bảo vệ', exampleHanzi: '我们要保护野生动物和自然环境。', examplePinyin: 'Wǒmen yào bǎohù yěshēng dòngwù hé zìrán huánjìng.', exampleVi: 'Chúng ta cần bảo vệ động vật hoang dã và môi trường tự nhiên.', status: 'new' },
-            // === HSK 4B (3.0) ===
+            // === HSK 4B (3.0) - BỔ SUNG ĐẦY ĐỦ TỪ VỰNG TRỌNG TÂM ===
             { level: '4B', hanzi: '态度', pinyin: 'tàidù', pos: 'Danh từ', meaning: 'Thái độ', exampleHanzi: '工作态度决定了你的职业高度。', examplePinyin: 'Gōngzuò tàidù juédìng le nǐ de zhíyè gāodù.', exampleVi: 'Thái độ làm việc quyết định tầm cao sự nghiệp của bạn.', status: 'new' },
             { level: '4B', hanzi: '责任', pinyin: 'zérèn', pos: 'Danh từ', meaning: 'Trách nhiệm', exampleHanzi: '他是一个非常有责任感的人。', examplePinyin: 'Tā shì yī gè fēicháng yǒu zérèngǎn de rén.', exampleVi: 'Anh ấy là một người vô cùng có tinh thần trách nhiệm.', status: 'learning' },
             { level: '4B', hanzi: '适应', pinyin: 'shìyìng', pos: 'Động từ', meaning: 'Thích nghi, thích ứng', exampleHanzi: '他很快就适应了这里的新环境。', examplePinyin: 'Tā hěn kuài jiù shìyìng le zhèlǐ de xīn huánjìng.', exampleVi: 'Anh ấy rất nhanh đã thích nghi với môi trường mới ở đây.', status: 'new' },
             { level: '4B', hanzi: '尊重', pinyin: 'zūnzhòng', pos: 'Động từ', meaning: 'Tôn trọng', exampleHanzi: '我们应该尊重不同国家的文化习俗。', examplePinyin: 'Wǒmen yīnggāi zūnzhòng bùtóng guójiā de wénhuà xísú.', exampleVi: 'Chúng ta nên tôn trọng phong tục văn hóa của các quốc gia khác nhau.', status: 'new' },
             { level: '4B', hanzi: '鼓励', pinyin: 'gǔlì', pos: 'Động từ', meaning: 'Cổ vũ, khích lệ', exampleHanzi: '老师经常鼓励我们勇敢发言。', examplePinyin: 'Lǎoshī jīngcháng gǔlì wǒmen yǒnggǎn fāyán.', exampleVi: 'Thầy giáo thường xuyên khích lệ chúng tôi dũng cảm phát biểu.', status: 'new' },
-            { level: '4B', hanzi: '珍惜', pinyin: 'zhēnxī', pos: 'Động từ', meaning: 'Trân trọng, quý trọng', exampleHanzi: '我们要珍惜现在的幸福生活。', examplePinyin: 'Wǒmen yào zhēnxī xiànzài de xìngfú shēnghuó.', exampleVi: 'Chúng ta cần trân trọng cuộc sống hạnh phúc hiện tại.', status: 'new' }
+            { level: '4B', hanzi: '珍惜', pinyin: 'zhēnxī', pos: 'Động từ', meaning: 'Trân trọng, quý trọng', exampleHanzi: '我们要珍惜现在的幸福生活。', examplePinyin: 'Wǒmen yào zhēnxī xiànzài de xìngfú shēnghuó.', exampleVi: 'Chúng ta cần trân trọng cuộc sống hạnh phúc hiện tại.', status: 'new' },
+            { level: '4B', hanzi: '交流', pinyin: 'jiāoliú', pos: 'Động từ / Danh từ', meaning: 'Giao lưu, trao đổi', exampleHanzi: '语言是人与人之间交流的重要工具。', examplePinyin: 'Yǔyán shì rén yǔ rén zhījiān jiāoliú de zhòngyào gōngjù.', exampleVi: 'Ngôn ngữ là công cụ quan trọng để giao lưu giữa người với người.', status: 'new' },
+            { level: '4B', hanzi: '误会', pinyin: 'wùhuì', pos: 'Động từ / Danh từ', meaning: 'Hiểu lầm', exampleHanzi: '只要把话说清楚，就能消除误会。', examplePinyin: 'Zhǐyào bǎ huà shuō qīngchu, jiù néng xiāochú wùhuì.', exampleVi: 'Chỉ cần nói rõ ràng thì có thể hóa giải hiểu lầm.', status: 'new' },
+            { level: '4B', hanzi: '礼貌', pinyin: 'lǐmào', pos: 'Danh từ / Tính từ', meaning: 'Lễ phép, lịch sự', exampleHanzi: '对长辈说话要有礼貌。', examplePinyin: 'Duì zhǎngbèi shuōhuà yào yǒu lǐmào.', exampleVi: 'Nói chuyện với người lớn tuổi cần phải lễ phép.', status: 'new' },
+            { level: '4B', hanzi: '幽默', pinyin: 'yōumò', pos: 'Tính từ', meaning: 'Hài hước', exampleHanzi: '他是一个非常幽默的人，大家都喜欢跟他聊天。', examplePinyin: 'Tā shì yī gè fēicháng yōumò de rén, dàjiā dōu xǐhuan gēn tā liáotiān.', exampleVi: 'Anh ấy là một người rất hài hước, mọi người đều thích trò chuyện với anh ấy.', status: 'new' },
+            { level: '4B', hanzi: '严格', pinyin: 'yángé', pos: 'Tính từ', meaning: 'Nghiêm khắc, nghiêm ngặt', exampleHanzi: '王老师对学生的要求非常严格。', examplePinyin: 'Wáng lǎoshī duì xuéshēng de yāoqiú fēicháng yángé.', exampleVi: 'Thầy Vương yêu cầu rất nghiêm khắc đối với học sinh.', status: 'new' },
+            { level: '4B', hanzi: '粗心', pinyin: 'cūxīn', pos: 'Tính từ', meaning: 'Cẩu thả, bất cẩn', exampleHanzi: '考试的时候千万不能粗心大意。', examplePinyin: 'Kǎoshì de shíhou qiānwàn bù néng cūxīn dàyì.', exampleVi: 'Lúc thi tuyệt đối không được cẩu thả bất cẩn.', status: 'new' },
+            { level: '4B', hanzi: '骄傲', pinyin: 'jiāo’ào', pos: 'Tính từ', meaning: 'Tự hào / Kiêu ngạo', exampleHanzi: '取得成绩时不要骄傲，要继续努力。', examplePinyin: 'Qǔdé chéngjì shí búyào jiāo’ào, yào jìxù nǔlì.', exampleVi: 'Khi đạt được thành tích đừng kiêu ngạo, hãy tiếp tục cố gắng.', status: 'new' },
+            { level: '4B', hanzi: '冷静', pinyin: 'lěngjìng', pos: 'Tính từ', meaning: 'Bình tĩnh, điềm tĩnh', exampleHanzi: '遇到困难时，我们要保持冷静。', examplePinyin: 'Yùdào kùnnan shí, wǒmen yào bǎochí lěngjìng.', exampleVi: 'Khi gặp khó khăn, chúng ta cần giữ bình tĩnh.', status: 'new' },
+            { level: '4B', hanzi: '后悔', pinyin: 'hòuhuǐ', pos: 'Động từ', meaning: 'Hối hận', exampleHanzi: '既然已经决定了，就不要后悔。', examplePinyin: 'Jìrán yǐjīng juédìng le, jiù búyào hòuhuǐ.', exampleVi: 'Đã quyết định rồi thì đừng hối hận nữa.', status: 'new' },
+            { level: '4B', hanzi: '拒绝', pinyin: 'jùjué', pos: 'Động từ', meaning: 'Từ chối', exampleHanzi: '学会礼貌地拒绝别人也是一种能力。', examplePinyin: 'Xuéhuì lǐmào de jùjué biérén yě shì yī zhǒng nénglì.', exampleVi: 'Học cách từ chối người khác một cách lịch sự cũng là một năng lực.', status: 'new' },
+            { level: '4B', hanzi: '原谅', pinyin: 'yuánliàng', pos: 'Động từ', meaning: 'Tha thứ, thứ lỗi', exampleHanzi: '他已经道过歉了，你就原谅他吧。', examplePinyin: 'Tā yǐjīng dào guo qiàn le, nǐ jiù yuánliàng tā ba.', exampleVi: 'Anh ấy đã xin lỗi rồi, bạn hãy tha thứ cho anh ấy đi.', status: 'new' },
+            { level: '4B', hanzi: '诚实', pinyin: 'chéngshí', pos: 'Tính từ', meaning: 'Thành thật, trung thực', exampleHanzi: '诚实守信是做人的基本原则。', examplePinyin: 'Chéngshí shǒuxìn shì zuòrén de jīběn yuánzé.', exampleVi: 'Trung thực giữ chữ tín là nguyên tắc cơ bản của việc làm người.', status: 'new' },
+            { level: '4B', hanzi: '自信', pinyin: 'zìxìn', pos: 'Tính từ / Danh từ', meaning: 'Tự tin', exampleHanzi: '自信的笑容能给人留下深刻的印象。', examplePinyin: 'Zìxìn de xiàoróng néng gěi rén liúxià shēnkè de yìnxiàng.', exampleVi: 'Nụ cười tự tin có thể để lại ấn tượng sâu sắc cho người khác.', status: 'new' },
+            { level: '4B', hanzi: '羡慕', pinyin: 'xiànmù', pos: 'Động từ', meaning: 'Ngưỡng mộ, ghen tị (tích cực)', exampleHanzi: '我很羡慕你能说一口流利的汉语。', examplePinyin: 'Wǒ hěn xiànmù nǐ néng shuō yī kǒu liúlì de Hànyǔ.', exampleVi: 'Tôi rất ngưỡng mộ bạn có thể nói tiếng Hán lưu loát.', status: 'new' },
+            { level: '4B', hanzi: '感动', pinyin: 'gǎndòng', pos: 'Động từ / Tính từ', meaning: 'Cảm động', exampleHanzi: '这个真实的故事感动了无数观众。', examplePinyin: 'Zhège zhēnshí de gùshi gǎndòng le wúshù guānzhòng.', exampleVi: 'Câu chuyện có thật này đã làm cảm động vô số khán giả.', status: 'new' },
+            { level: '4B', hanzi: '同情', pinyin: 'tóngqíng', pos: 'Động từ', meaning: 'Đồng cảm, thương cảm', exampleHanzi: '大家都很同情他的遭遇。', examplePinyin: 'Dàjiā dōu hěn tóngqíng tā de zāoyù.', exampleVi: 'Mọi người đều rất đồng cảm với hoàn cảnh của anh ấy.', status: 'new' },
+            { level: '4B', hanzi: '节约', pinyin: 'jiéyuē', pos: 'Động từ', meaning: 'Tiết kiệm', exampleHanzi: '节约用水用电是每个公民的义务。', examplePinyin: 'Jiéyuē yòng shuǐ yòng diàn shì měi gè gōngmín de yìwù.', exampleVi: 'Tiết kiệm điện nước là nghĩa vụ của mỗi công dân.', status: 'new' },
+            { level: '4B', hanzi: '浪费', pinyin: 'làngfèi', pos: 'Động từ', meaning: 'Lãng phí', exampleHanzi: '时间非常宝贵，我们不能随便浪费。', examplePinyin: 'Shíjiān fēicháng bǎoguì, wǒmen bù néng suíbiàn làngfèi.', exampleVi: 'Thời gian vô cùng quý báu, chúng ta không thể tùy tiện lãng phí.', status: 'new' },
+            { level: '4B', hanzi: '污染', pinyin: 'wūrǎn', pos: 'Động từ / Danh từ', meaning: 'Ô nhiễm', exampleHanzi: '减少塑料袋的使用可以减轻环境污染。', examplePinyin: 'Jiǎnshǎo sùliàodài de shǐyòng kěyǐ jiǎnqīng huánjìng wūrǎn.', exampleVi: 'Giảm sử dụng túi nilon có thể giảm bớt ô nhiễm môi trường.', status: 'new' },
+            { level: '4B', hanzi: '垃圾', pinyin: 'lājī', pos: 'Danh từ', meaning: 'Rác thải', exampleHanzi: '现在很多城市都在推行垃圾分类。', examplePinyin: 'Xiànzài hěn duō chéngshì dōu zài tuīxíng lājī fēnlèi.', exampleVi: 'Hiện nay nhiều thành phố đều đang triển khai phân loại rác.', status: 'new' },
+            { level: '4B', hanzi: '风景', pinyin: 'fēngjǐng', pos: 'Danh từ', meaning: 'Phong cảnh', exampleHanzi: '桂林的山水风景美得像一幅画。', examplePinyin: 'Guìlín de shānshuǐ fēngjǐng měi de xiàng yī fú huà.', exampleVi: 'Phong cảnh non nước Quế Lâm đẹp như một bức tranh.', status: 'new' },
+            { level: '4B', hanzi: '传统', pinyin: 'chuántǒng', pos: 'Danh từ / Tính từ', meaning: 'Truyền thống', exampleHanzi: '包饺子是春节的重要传统习俗。', examplePinyin: 'Bāo jiǎozi shì Chūnjié de zhòngyào chuántǒng xísú.', exampleVi: 'Gói sủi cảo là phong tục truyền thống quan trọng của Tết Nguyên Đán.', status: 'new' },
+            { level: '4B', hanzi: '科技', pinyin: 'kējì', pos: 'Danh từ', meaning: 'Khoa học công nghệ', exampleHanzi: '现代科技给我们的生活带来了巨大变化。', examplePinyin: 'Xiàndài kējì gěi wǒmen de shēnghuó dàilái le jùdà biànhuà.', exampleVi: 'Khoa học công nghệ hiện đại đã mang lại thay đổi to lớn cho cuộc sống chúng ta.', status: 'new' },
+            { level: '4B', hanzi: '理想', pinyin: 'lǐxiǎng', pos: 'Danh từ / Tính từ', meaning: 'Lý tưởng', exampleHanzi: '为了实现自己的理想，他付出了很多汗水。', examplePinyin: 'Wèile shíxiàn zìjǐ de lǐxiǎng, tā fùchū le hěn duō hànshuǐ.', exampleVi: 'Để thực hiện lý tưởng của bản thân, anh ấy đã bỏ ra rất nhiều mồ hôi công sức.', status: 'new' }
         ];
 
-        // Tự động gắn ảnh minh họa cho toàn bộ 300 từ HSK 1 + các từ HSK 2-4B
         const DEFAULT_VOCABULARY = [
             ...HSK1_300_COMPACT.map((item, idx) => ({
                 id: 'hsk1_300_' + (idx + 1),
@@ -1583,15 +1598,15 @@
         ];
 
         // ==================== GLOBAL STATE ====================
-        let currentUser = null; // { id, username, password, displayName, role }
+        let currentUser = null;
         let userAccounts = [];
-        let sharedWords = [];   // Danh sách từ vựng dùng chung do Admin quản lý
-        let userProgressMap = {}; // { [wordId]: 'new' | 'learning' | 'mastered' } của riêng currentUser
-        let vocabList = [];     // Danh sách hợp nhất (sharedWords + userProgressMap)
+        let sharedWords = [];
+        let userProgressMap = {};
+        let vocabList = [];
 
         // Textbook Lessons State
         let sharedLessons = [];
-        let completedLessonsMap = {}; // { [lessonId]: true }
+        let completedLessonsMap = {};
         let currentLessonLevelFilter = 'all';
         let activeLessonId = null;
         let showReaderPinyin = true;
@@ -1615,7 +1630,7 @@
         let examTimerInterval = null;
         let examSecondsLeft = 900;
 
-        // ==================== GIÁO TRÌNH LÝ THUYẾT TIÊU CHUẨN HSK 3.0 (ĐẦY ĐỦ 58 BÀI: HSK 1 - HSK 4A) ====================
+        // ==================== GIÁO TRÌNH LÝ THUYẾT TIÊU CHUẨN HSK 3.0 (ĐẦY ĐỦ 68 BÀI: HSK 1 - HSK 4B) ====================
         const CURRICULUM_BLUEPRINT_30 = {
             '1': [
                 ['AI小语，你好！', 'AI Xiǎoyǔ, nǐ hǎo!', 'Bài 1: AI Tiểu Ngữ, xin chào!', 'Chào hỏi cơ bản, làm quen với trợ lý AI và nắm vững 4 thanh điệu tiếng Trung.'],
@@ -1682,6 +1697,18 @@
                 ['生活中的不顺心', 'Shēnghuó zhōng de bú shùnxīn', 'Bài 8: Những điều không như ý trong cuộc sống', 'Câu bị động với "被 / 让 / 叫" và cách điều chỉnh tâm lý lạc quan.'],
                 ['阳光总在风雨后', 'Yángguāng zǒng zài fēngyǔ hòu', 'Bài 9: Ánh nắng luôn xuất hiện sau cơn mưa', 'Câu phức điều kiện vô điều kiện "无论 / 不管……，都……" và tinh thần kiên trì.'],
                 ['南方不懂北方的冷', 'Nánfāng bù dǒng běifāng de lěng', 'Bài 10: Miền Nam không hiểu cái lạnh của miền Bắc', 'Tổng kết HSK 4A: Sự khác biệt khí hậu, văn hóa vùng miền và cấu trúc nhấn mạnh "连……也/都……".']
+            ],
+            '4B': [
+                ['尊重不同的文化习俗', 'Zūnzhòng bùtóng de wénhuà xísú', 'Bài 11 (HSK 4B - Bài 1): Tôn trọng phong tục văn hóa khác nhau', 'Cách dùng "入乡随俗" (nhập gia tùy tục), cấu trúc "对于……来说" và giao lưu văn hóa quốc tế.'],
+                ['幽默是最好的润滑剂', 'Yōumò shì zuì hǎo de rùnhuájì', 'Bài 12 (HSK 4B - Bài 2): Hài hước là chất bôi trơn tốt nhất', 'Nghệ thuật giao tiếp, hóa giải hiểu lầm với "误会", "原谅" và cấu trúc "即使……，也……".'],
+                ['诚实守信是做人之本', 'Chéngshí shǒuxìn shì zuòrén zhī běn', 'Bài 13 (HSK 4B - Bài 3): Trung thực giữ chữ tín là gốc làm người', 'Phẩm chất đạo đức, trách nhiệm cá nhân ("责任", "诚实") và cấu trúc "由于……，因此……".'],
+                ['学会拒绝也是一种智慧', 'Xuéhuì jùjué yě shì yī zhǒng zhìhuì', 'Bài 14 (HSK 4B - Bài 4): Học cách từ chối cũng là một trí tuệ', 'Kỹ năng ứng xử khéo léo ("拒绝", "礼貌") và câu phức lựa chọn "与其……，不如……".'],
+                ['骄傲使人落后，虚心使人进步', 'Jiāo’ào shǐ rén luòhòu, xūxīn shǐ rén jìnbù', 'Bài 15 (HSK 4B - Bài 5): Kiêu ngạo khiến người ta tụt hậu', 'Thái độ học tập và làm việc ("态度", "骄傲", "粗心") cùng cấu trúc "在……方面".'],
+                ['冷静面对人生的挑战', 'Lěngjìng miànduì rénshēng de tiǎozhàn', 'Bài 16 (HSK 4B - Bài 6): Bình tĩnh đối mặt với thử thách cuộc đời', 'Quản lý cảm xúc ("冷静", "后悔", "自信") và cách dùng phó từ "千万" (nhất thiết/tuyệt đối đừng).'],
+                ['人与自然和谐相处', 'Rén yǔ zìrán héxié xiāngchǔ', 'Bài 17 (HSK 4B - Bài 7): Con người và thiên nhiên chung sống hài hòa', 'Chủ đề bảo vệ môi trường ("污染", "垃圾", "节约", "浪费") và cấu trúc "一方面……，另一方面……".'],
+                ['读万卷书，行万里路', 'Dú wàn juàn shū, xíng wàn lǐ lù', 'Bài 18 (HSK 4B - Bài 8): Đọc vạn quyển sách, đi vạn dặm đường', 'Khám phá danh lam thắng cảnh ("风景", "传统") và câu chữ "把" kết hợp bổ ngữ kết quả phức tạp.'],
+                ['科技改变生活', 'Kējì gǎibiàn shēnghuó', 'Bài 19 (HSK 4B - Bài 9): Khoa học công nghệ thay đổi cuộc sống', 'Tác động của công nghệ số ("科技", "交流") và cấu trúc "不仅……，甚至……".'],
+                ['珍惜当下，成就理想', 'Zhēnxī dāngxià, chéngjiù lǐxiǎng', 'Bài 20 (HSK 4B - Bài 10): Trân trọng hiện tại, thực hiện lý tưởng', 'Tổng kết toàn khóa HSK 4B: Hoài bão tuổi trẻ ("理想", "珍惜", "鼓励") và cấu trúc "只有……，才……".']
             ]
         };
 
@@ -1721,94 +1748,96 @@
                         }
                     ]
                 }],
-                ['1_15', {
+                ['4B_1', {
                     dialogue: [
-                        { speaker: 'A', hanzi: '明天你几点的飞机回国？', pinyin: 'Míngtiān nǐ jǐ diǎn de fēijī huí guó?', vi: 'Ngày mai chuyến bay về nước của bạn lúc mấy giờ?' },
-                        { speaker: 'B', hanzi: '下午三点半的飞机，我们两点在机场见面吧。', pinyin: 'Xiàwǔ sān diǎn bàn de fēijī, wǒmen liǎng diǎn zài jīchǎng jiànmiàn ba.', vi: 'Chuyến bay 3 giờ rưỡi chiều, chúng ta 2 giờ gặp nhau ở sân bay nhé.' },
-                        { speaker: 'A', hanzi: '好的，大兴机场见！一路平安！', pinyin: 'Hǎo de, Dàxīng Jīchǎng jiàn! Yílù píng’ān!', vi: 'Được thôi, hẹn gặp ở sân bay Đại Hưng! Thượng lộ bình an!' }
+                        { speaker: 'Tiểu Lâm', hanzi: '下个月我就要去北京留学了，心里既兴奋又有点儿紧张。', pinyin: 'Xià gè yuè wǒ jiù yào qù Běijīng liúxué le, xīnlǐ jì xīngfèn yòu yǒudiǎnr jǐnzhāng.', vi: 'Tháng sau tôi sắp đi Bắc Kinh du học rồi, trong lòng vừa hào hứng vừa hơi hồi hộp.' },
+                        { speaker: 'Thầy Lý', hanzi: '这很正常。对于留学生来说，最重要的是尊重当地的文化习俗，学会“入乡随俗”。', pinyin: 'Zhè hěn zhèngcháng. Duìyú liúxuéshēng lái shuō, zuì zhòngyào de shì zūnzhòng dāngdì de wénhuà xísú, xuéhuì “rù xiāng suí sú”.', vi: 'Điều này rất bình thường. Đối với du học sinh mà nói, điều quan trọng nhất là tôn trọng phong tục văn hóa địa phương, học cách "nhập gia tùy tục".' },
+                        { speaker: 'Tiểu Lâm', hanzi: '谢谢老师的鼓励！我一定会多跟中国朋友交流，尽快适应那里的生活。', pinyin: 'Xièxie lǎoshī de gǔlì! Wǒ yídìng huì duō gēn Zhōngguó péngyou jiāoliú, jǐnkuài shìyìng nàlǐ de shēnghuó.', vi: 'Cảm ơn sự khích lệ của thầy! Em nhất định sẽ giao lưu nhiều với bạn bè Trung Quốc để nhanh chóng thích nghi với cuộc sống ở đó.' }
                     ],
                     vocab: [
-                        { hanzi: '飞机', pinyin: 'fēijī', pos: 'Danh từ', meaning: 'Máy bay' },
-                        { hanzi: '机场', pinyin: 'jīchǎng', pos: 'Danh từ', meaning: 'Sân bay' },
-                        { hanzi: '见', pinyin: 'jiàn', pos: 'Động từ', meaning: 'Gặp, thấy' },
-                        { hanzi: '回', pinyin: 'huí', pos: 'Động từ', meaning: 'Về, quay lại' }
+                        { hanzi: '尊重', pinyin: 'zūnzhòng', pos: 'Động từ', meaning: 'Tôn trọng' },
+                        { hanzi: '习俗', pinyin: 'xísú', pos: 'Danh từ', meaning: 'Phong tục, tập quán' },
+                        { hanzi: '适应', pinyin: 'shìyìng', pos: 'Động từ', meaning: 'Thích nghi, thích ứng' },
+                        { hanzi: '交流', pinyin: 'jiāoliú', pos: 'Động từ', meaning: 'Giao lưu, trao đổi' },
+                        { hanzi: '鼓励', pinyin: 'gǔlì', pos: 'Động từ / Danh từ', meaning: 'Khích lệ, cổ vũ' }
                     ],
                     grammar: [
                         {
-                            title: '1. Cấu trúc hẹn gặp "Địa điểm / Thời gian + 见！"',
-                            explanation: 'Đặt địa điểm hoặc thời gian trước động từ "见" (gặp) để hẹn gặp ai đó.',
-                            exampleHanzi: '明天见！ / 大兴机场见！',
-                            examplePinyin: 'Míngtiān jiàn! / Dàxīng Jīchǎng jiàn!',
-                            exampleVi: 'Hẹn gặp ngày mai! / Hẹn gặp ở sân bay Đại Hưng!'
+                            title: '1. Cấu trúc "对于……来说" (Duìyú ... lái shuō - Đối với ... mà nói)',
+                            explanation: 'Dùng để nêu ra đối tượng hoặc góc độ nhìn nhận vấn đề. Trong khẩu ngữ có thể lược bỏ "于", nói thành "对……来说".',
+                            exampleHanzi: '对于刚来中国的留学生来说，适应饮食习惯需要一段时间。',
+                            examplePinyin: 'Duìyú gāng lái Zhōngguó de liúxuéshēng lái shuō, shìyìng yǐnshí xíguàn xūyào yí duàn shíjiān.',
+                            exampleVi: 'Đối với du học sinh mới đến Trung Quốc mà nói, việc thích nghi với thói quen ăn uống cần một khoảng thời gian.'
                         }
                     ],
                     exercises: [
                         {
-                            question: 'Cách nói "Hẹn gặp ở sân bay Đại Hưng!" trong tiếng Trung là:',
-                            options: ['见大兴机场！', '大兴机场见！', '去大兴机场见！', '在大兴机场！'],
-                            answerIndex: 1,
-                            explanation: 'Cấu trúc hẹn gặp chuẩn là "Địa điểm + 见": 大兴机场见！'
+                            question: 'Hoàn thành câu: "___老年人来说，身体健康比什么都重要。"',
+                            options: ['对于', '由于', '既然', '无论'],
+                            answerIndex: 0,
+                            explanation: 'Cấu trúc "对于 + Đối tượng + 来说" (Đối với... mà nói).'
                         }
                     ]
                 }],
-                ['2_1', {
+                ['4B_7', {
                     dialogue: [
-                        { speaker: 'A', hanzi: '昨天晚上你们去哪儿吃饭了？', pinyin: 'Zuótiān wǎnshang nǐmen qù nǎr chīfàn le?', vi: 'Tối qua các bạn đi đâu ăn cơm thế?' },
-                        { speaker: 'B', hanzi: '王老师请我们吃了北京烤鸭，味道真不错！', pinyin: 'Wáng lǎoshī qǐng wǒmen chī le Běijīng kǎoyā, wèidao zhēn bú cuò!', vi: 'Cô Vương mời chúng tôi ăn vịt quay Bắc Kinh, hương vị thật tuyệt!' },
-                        { speaker: 'A', hanzi: '太好了！我也一直想尝尝正宗的北京烤鸭。', pinyin: 'Tài hǎo le! Wǒ yě yìzhí xiǎng chángchang zhèngzōng de Běijīng kǎoyā.', vi: 'Tuyệt quá! Tôi cũng luôn muốn nếm thử vịt quay Bắc Kinh chính hiệu.' }
+                        { speaker: 'A', hanzi: '现在很多城市都在严格推行垃圾分类，你们小区开始了吗？', pinyin: 'Xiànzài hěn duō chéngshì dōu zài yángé tuīxíng lājī fēnlèi, nǐmen xiǎoqū kāishǐ le ma?', vi: 'Hiện nay rất nhiều thành phố đều đang triển khai nghiêm ngặt việc phân loại rác, khu dân cư nhà bạn đã bắt đầu chưa?' },
+                        { speaker: 'B', hanzi: '早就开始了！垃圾分类一方面可以减轻环境污染，另一方面还能节约资源。', pinyin: 'Zǎo jiù kāishǐ le! Lājī fēnlèi yì fāngmiàn kěyǐ jiǎnqīng huánjìng wūrǎn, lìng yì fāngmiàn hái néng jiéyuē zīyuán.', vi: 'Bắt đầu từ lâu rồi! Phân loại rác một mặt có thể giảm nhẹ ô nhiễm môi trường, mặt khác còn có thể tiết kiệm tài nguyên.' },
+                        { speaker: 'A', hanzi: '说得对，保护地球环境是我们每个人应尽的责任，绝不能浪费资源。', pinyin: 'Shuō de duì, bǎohù dìqiú huánjìng shì wǒmen měi gè rén yīng jìn de zérèn, jué bù néng làngfèi zīyuán.', vi: 'Nói đúng lắm, bảo vệ môi trường Trái Đất là trách nhiệm mỗi người chúng ta nên làm, tuyệt đối không được lãng phí tài nguyên.' }
                     ],
                     vocab: [
-                        { hanzi: '请', pinyin: 'qǐng', pos: 'Động từ', meaning: 'Mời, xin' },
-                        { hanzi: '吃', pinyin: 'chī', pos: 'Động từ', meaning: 'Ăn' },
-                        { hanzi: '北京', pinyin: 'Běijīng', pos: 'Danh từ', meaning: 'Bắc Kinh' },
-                        { hanzi: '不错', pinyin: 'bú cuò', pos: 'Tính từ', meaning: 'Khá tốt, không tồi' }
+                        { hanzi: '污染', pinyin: 'wūrǎn', pos: 'Động từ / Danh từ', meaning: 'Ô nhiễm' },
+                        { hanzi: '垃圾', pinyin: 'lājī', pos: 'Danh từ', meaning: 'Rác thải' },
+                        { hanzi: '节约', pinyin: 'jiéyuē', pos: 'Động từ', meaning: 'Tiết kiệm' },
+                        { hanzi: '浪费', pinyin: 'làngfèi', pos: 'Động từ', meaning: 'Lãng phí' },
+                        { hanzi: '责任', pinyin: 'zérèn', pos: 'Danh từ', meaning: 'Trách nhiệm' }
                     ],
                     grammar: [
                         {
-                            title: '1. Câu kiêm ngữ với động từ "请" (qǐng - mời)',
-                            explanation: 'Cấu trúc: Chủ ngữ + 请 + Tân ngữ 1 (Người) + Động từ 2 + Tân ngữ 2. Tân ngữ 1 vừa là tân ngữ của "请", vừa là chủ ngữ của hành động phía sau.',
-                            exampleHanzi: '他请我喝了一杯咖啡。',
-                            examplePinyin: 'Tā qǐng wǒ hē le yī bēi kāfēi.',
-                            exampleVi: 'Anh ấy mời tôi uống một ly cà phê.'
+                            title: '1. Cấu trúc song song "一方面……，另一方面……" (Một mặt..., mặt khác...)',
+                            explanation: 'Dùng để trình bày hai khía cạnh, hai nguyên nhân hoặc hai tác dụng cùng tồn tại của một sự vật, sự việc.',
+                            exampleHanzi: '骑自行车上班一方面能锻炼身体，另一方面还能减少空气污染。',
+                            examplePinyin: 'Qí zìxíngchē shàngbān yì fāngmiàn néng duànliàn shēntǐ, lìng yì fāngmiàn hái néng jiǎnshǎo kōngqì wūrǎn.',
+                            exampleVi: 'Đạp xe đi làm một mặt có thể rèn luyện sức khỏe, mặt khác còn có thể giảm ô nhiễm không khí.'
                         }
                     ],
                     exercises: [
                         {
-                            question: 'Sắp xếp câu đúng: "Cô ấy mời chúng tôi ăn vịt quay Bắc Kinh."',
-                            options: ['她请我们吃了北京烤鸭。', '她吃了我们请北京烤鸭。', '我们请她北京烤鸭吃了。', '她北京烤鸭请我们吃了。'],
+                            question: 'Từ trái nghĩa với "节约" (tiết kiệm) trong tiếng Trung là gì?',
+                            options: ['浪费', '污染', '尊重', '诚实'],
                             answerIndex: 0,
-                            explanation: 'Trật tự câu kiêm ngữ: 主语 (她) + 请 + 兼语 (我们) + 吃了北京烤鸭。'
+                            explanation: '"节约" (tiết kiệm) trái nghĩa với "浪费" (lãng phí).'
                         }
                     ]
                 }],
-                ['4A_10', {
+                ['4B_10', {
                     dialogue: [
-                        { speaker: 'Bạn miền Nam', hanzi: '听说北方冬天特别冷，外面经常下大雪，是真的吗？', pinyin: 'Tīngshuō běifāng dōngtiān tèbié lěng, wàimiàn jīngcháng xià dà xuě, shì zhēn de ma?', vi: 'Nghe nói mùa đông miền Bắc lạnh đặc biệt, bên ngoài thường xuyên có tuyết rơi lớn, có thật không?' },
-                        { speaker: 'Bạn miền Bắc', hanzi: '没错！不过北方室内都有暖气，穿一件毛衣就够了；反而是南方冬天没有暖气，湿冷得让人受不了。', pinyin: 'Méicuò! Búguò běifāng shìnèi dōu yǒu nuǎnqì, chuān yí jiàn máoyī jiù gòu le; fǎn’ér shì nánfāng dōngtiān méiyǒu nuǎnqì, shīlěng de ràng rén shòubuliǎo.', vi: 'Không sai! Nhưng trong nhà ở miền Bắc đều có hệ thống sưởi, mặc một chiếc áo len là đủ; ngược lại mùa đông miền Nam không có sưởi, lạnh ẩm khiến người ta không chịu nổi.' },
-                        { speaker: 'Bạn miền Nam', hanzi: '哈哈，难怪大家常说“南方不懂北方的冷，北方人也受不了南方的湿冷”！', pinyin: 'Hāhā, nánguài dàjiā cháng shuō “Nánfāng bù dǒng běifāng de lěng, běifāngrén yě shòubuliǎo nánfāng de shīlěng”!', vi: 'Haha, thảo nào mọi người hay nói "Miền Nam không hiểu cái lạnh miền Bắc, người miền Bắc cũng không chịu nổi cái lạnh ẩm miền Nam"!' }
+                        { speaker: 'Thầy Vương', hanzi: '同学们，经过一段时间的努力，大家已经学完了HSK 4B的全部课程。', pinyin: 'Tóngxuémen, jīngguò yí duàn shíjiān de nǔlì, dàjiā yǐjīng xué wán le HSK 4B de quánbù kèchéng.', vi: 'Các em học sinh thân mến, trải qua một khoảng thời gian nỗ lực, mọi người đã học xong toàn bộ giáo trình HSK 4B.' },
+                        { speaker: 'Minh Anh', hanzi: '谢谢老师的耐心指导！我深刻体会到，只有坚持不懈地努力，才能实现自己的理想。', pinyin: 'Xièxie lǎoshī de nàixīn zhǐdǎo! Wǒ shēnkè tǐhuì dào, zhǐyǒu jiānchí búxiè de nǔlì, cái néng shíxiàn zìjǐ de lǐxiǎng.', vi: 'Cảm ơn sự hướng dẫn tận tình của thầy! Em thấm thía sâu sắc rằng, chỉ có nỗ lực kiên trì không ngừng nghỉ mới có thể thực hiện được lý tưởng của bản thân.' },
+                        { speaker: 'Thầy Vương', hanzi: '说得真好！希望大家珍惜青春时光，保持自信与热情，在未来的道路上取得更大的成功！', pinyin: 'Shuō de zhēn hǎo! Xīwàng dàjiā zhēnxī qīngchūn shíguāng, bǎochí zìxìn yǔ rèqíng, zài wèilái de dàolù shàng qǔdé gèng dà de chénggōng!', vi: 'Nói hay lắm! Hy vọng các em trân trọng quãng thời gian thanh xuân, giữ vững sự tự tin và nhiệt huyết, đạt được thành công lớn hơn trên con đường tương lai!' }
                     ],
                     vocab: [
-                        { hanzi: '南方', pinyin: 'nánfāng', pos: 'Danh từ', meaning: 'Miền Nam, phương Nam' },
-                        { hanzi: '北方', pinyin: 'běifāng', pos: 'Danh từ', meaning: 'Miền Bắc, phương Bắc' },
-                        { hanzi: '暖气', pinyin: 'nuǎnqì', pos: 'Danh từ', meaning: 'Hệ thống sưởi, hơi ấm' },
-                        { hanzi: '反而', pinyin: 'fǎn’ér', pos: 'Phó từ', meaning: 'Ngược lại, trái lại' },
-                        { hanzi: '难怪', pinyin: 'nánguài', pos: 'Phó từ', meaning: 'Thảo nào, trách gì' }
+                        { hanzi: '珍惜', pinyin: 'zhēnxī', pos: 'Động từ', meaning: 'Trân trọng, quý trọng' },
+                        { hanzi: '理想', pinyin: 'lǐxiǎng', pos: 'Danh từ / Tính từ', meaning: 'Lý tưởng' },
+                        { hanzi: '自信', pinyin: 'zìxìn', pos: 'Tính từ / Danh từ', meaning: 'Tự tin' },
+                        { hanzi: '坚持', pinyin: 'jiānchí', pos: 'Động từ', meaning: 'Kiên trì' },
+                        { hanzi: '成功', pinyin: 'chénggōng', pos: 'Động từ / Danh từ', meaning: 'Thành công' }
                     ],
                     grammar: [
                         {
-                            title: '1. Phó từ "反而" (fǎn’ér - trái lại, ngược lại)',
-                            explanation: 'Dùng trong vế sau của câu phức, biểu thị sự việc phát triển theo hướng trái ngược hoàn toàn với dự đoán hoặc lẽ thường ở vế trước.',
-                            exampleHanzi: '下雨以后，天气不但没凉快，反而更闷热了。',
-                            examplePinyin: 'Xià yǔ yǐhòu, tiānqì bùdàn méi liángkuai, fǎn’ér gèng mēnrè le.',
-                            exampleVi: 'Sau khi mưa xong, thời tiết không những không mát mẻ mà trái lại còn oi bức hơn.'
+                            title: '1. Câu phức điều kiện duy nhất "只有……，才……" (Chỉ có... mới...)',
+                            explanation: 'Nêu ra điều kiện duy nhất, không thể thiếu để dẫn đến kết quả ở vế sau. Phân biệt với "只要……，就……" (chỉ cần... thì... - điều kiện đủ).',
+                            exampleHanzi: '只有珍惜时间、脚踏实地地努力，才能实现人生的理想。',
+                            examplePinyin: 'Zhǐyǒu zhēnxī shíjiān, jiǎotàshídì de nǔlì, cái néng shíxiàn rénshēng de lǐxiǎng.',
+                            exampleVi: 'Chỉ có trân trọng thời gian, nỗ lực một cách thiết thực thì mới có thể thực hiện được lý tưởng cuộc đời.'
                         }
                     ],
                     exercises: [
                         {
-                            question: 'Điền từ thích hợp: "吃了药以后，他的病不但没好，___更严重了。"',
-                            options: ['反而', '难怪', '既然', '无论'],
+                            question: 'Điền cặp liên từ thích hợp: "___不断学习新知识，___能适应快速发展的社会。"',
+                            options: ['只有……才……', '即使……也……', '既然……就……', '虽然……但是……'],
                             answerIndex: 0,
-                            explanation: '"不但没好，反而更严重了" = không những không đỡ mà trái lại còn nghiêm trọng hơn.'
+                            explanation: '"只有……，才……" diễn đạt điều kiện cần thiết duy nhất: Chỉ có không ngừng học hỏi kiến thức mới thì mới có thể thích nghi với xã hội phát triển nhanh chóng.'
                         }
                     ]
                 }]
@@ -1822,14 +1851,16 @@
                     const custom = detailedMap.get(`${lvl}_${num}`);
 
                     const defaultDialogue = [
-                        { speaker: 'A', hanzi: `${titleCn}。`, pinyin: titlePinyin, vi: titleVi.replace(/^Bài \d+:\s*/i, '') + '.' },
+                        { speaker: 'A', hanzi: `${titleCn}。`, pinyin: titlePinyin, vi: titleVi.replace(/^Bài \d+(?:\s*\([^)]+\))?:\s*/i, '') + '.' },
                         { speaker: 'B', hanzi: '好的，我们一起认真学习这一课吧！', pinyin: 'Hǎo de, wǒmen yìqǐ rènzhēn xuéxí zhè yí kè ba!', vi: 'Được thôi, chúng ta cùng nghiêm túc học bài này nhé!' }
                     ];
 
-                    const defaultVocab = DEFAULT_VOCABULARY
-                        .filter(w => String(w.level) === lvl)
-                        .slice((idx * 6) % 18, ((idx * 6) % 18) + 6)
-                        .map(w => ({ hanzi: w.hanzi, pinyin: w.pinyin, pos: w.pos || 'Từ mới', meaning: w.meaning }));
+                    const lvlPool = DEFAULT_VOCABULARY.filter(w => String(w.level) === lvl);
+                    const startIdx = lvlPool.length > 0 ? (idx * 3) % lvlPool.length : 0;
+                    const defaultVocab = Array.from({ length: Math.min(6, lvlPool.length) }, (_, k) => {
+                        const w = lvlPool[(startIdx + k) % lvlPool.length];
+                        return { hanzi: w.hanzi, pinyin: w.pinyin, pos: w.pos || 'Từ mới', meaning: w.meaning };
+                    });
 
                     const defaultGrammar = [
                         {
@@ -1837,7 +1868,7 @@
                             explanation: objective + ' Hãy luyện đọc to mẫu câu tiêu đề bài học và kết hợp với các từ mới bên dưới.',
                             exampleHanzi: `${titleCn}。`,
                             examplePinyin: titlePinyin,
-                            exampleVi: titleVi.replace(/^Bài \d+:\s*/i, '')
+                            exampleVi: titleVi.replace(/^Bài \d+(?:\s*\([^)]+\))?:\s*/i, '')
                         }
                     ];
 
@@ -1845,13 +1876,13 @@
                         {
                             question: `Câu tiêu đề "${titleCn}" (${titlePinyin}) có ý nghĩa là gì?`,
                             options: [
-                                titleVi.replace(/^Bài \d+:\s*/i, ''),
+                                titleVi.replace(/^Bài \d+(?:\s*\([^)]+\))?:\s*/i, ''),
                                 'Xin lỗi, tôi đến muộn rồi',
                                 'Hôm nay thời tiết rất đẹp',
                                 'Cảm ơn sự giúp đỡ của bạn'
                             ],
                             answerIndex: 0,
-                            explanation: `"${titleCn}" (${titlePinyin}) dịch sang tiếng Việt là "${titleVi.replace(/^Bài \d+:\s*/i, '')}".`
+                            explanation: `"${titleCn}" (${titlePinyin}) dịch sang tiếng Việt là "${titleVi.replace(/^Bài \d+(?:\s*\([^)]+\))?:\s*/i, '')}".`
                         }
                     ];
 
@@ -1877,39 +1908,68 @@
 
         // ==================== INITIALIZATION & AUTH ====================
         window.onload = async function() {
+            setupVocabFilterListeners();
             await initCloudBackend();
             await ensureDefaultAdminAndWords();
             restoreSessionIfAvailable();
             setupFlashcardTouchGestures();
         };
 
+        // Gắn sự kiện lắng nghe trực tiếp cho ô tìm kiếm và các bộ lọc kho từ vựng
+        function setupVocabFilterListeners() {
+            const searchEl = document.getElementById('vocab-search');
+            const levelEl = document.getElementById('vocab-level-filter');
+            const statusEl = document.getElementById('vocab-status-filter');
+            const imageEl = document.getElementById('vocab-image-filter');
+
+            if (searchEl) {
+                ['input', 'keyup', 'change', 'search'].forEach(evt => {
+                    searchEl.addEventListener(evt, () => renderVocabList());
+                });
+            }
+            [levelEl, statusEl, imageEl].forEach(el => {
+                if (el) {
+                    el.addEventListener('change', () => renderVocabList());
+                }
+            });
+        }
+
+        // Chuẩn hóa chuỗi (bỏ dấu thanh Pinyin & dấu tiếng Việt) để tìm kiếm linh hoạt hơn
+        function normalizeSearchText(str) {
+            return String(str || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/đ/g, 'd')
+                .trim();
+        }
+
+        // Hỗ trợ thao tác vuốt trên thiết bị cảm ứng cho thẻ Flashcard
         function setupFlashcardTouchGestures() {
-            const touchZone = document.getElementById('flashcard-touch-zone');
-            if (!touchZone) return;
+            const zone = document.getElementById('flashcard-touch-zone');
+            if (!zone) return;
             let touchStartX = 0;
             let touchStartY = 0;
 
-            touchZone.addEventListener('touchstart', (e) => {
+            zone.addEventListener('touchstart', (e) => {
                 touchStartX = e.changedTouches[0].screenX;
                 touchStartY = e.changedTouches[0].screenY;
             }, { passive: true });
 
-            touchZone.addEventListener('touchend', (e) => {
-                const deltaX = e.changedTouches[0].screenX - touchStartX;
-                const deltaY = e.changedTouches[0].screenY - touchStartY;
-                if (Math.abs(deltaX) > 65 && Math.abs(deltaX) > Math.abs(deltaY) * 1.4) {
-                    if (deltaX < 0) {
+            zone.addEventListener('touchend', (e) => {
+                const dx = e.changedTouches[0].screenX - touchStartX;
+                const dy = e.changedTouches[0].screenY - touchStartY;
+                if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                    if (dx < 0) {
                         rateFlashcard('learning_good');
-                    } else if (currentReviewIndex > 0) {
-                        currentReviewIndex--;
-                        renderCurrentFlashcard();
+                    } else {
+                        rateFlashcard('learning');
                     }
                 }
             }, { passive: true });
         }
 
         async function ensureDefaultAdminAndWords() {
-            // Luôn đảm bảo có sẵn tài khoản admin dự phòng trong bộ nhớ cục bộ
             const localAdminFallback = [
                 { id: 'admin', username: 'admin', password: 'admin123', displayName: 'Quản trị viên', role: 'admin' }
             ];
@@ -1925,7 +1985,6 @@
 
             if (cloudReady && auth.currentUser) {
                 try {
-                    // 1. Đảm bảo có tài khoản Admin mặc định trên Firestore
                     const adminRef = doc(db, 'artifacts', appId, 'public', 'data', 'hsk_accounts', 'admin');
                     const adminSnap = await getDoc(adminRef);
                     if (!adminSnap.exists()) {
@@ -1939,8 +1998,7 @@
                         });
                     }
 
-                    // 2. Đảm bảo kho từ vựng chuẩn dùng chung đã được khởi tạo
-                    const metaRef = doc(db, 'artifacts', appId, 'public', 'data', 'hsk_meta', 'seed_v1');
+                    const metaRef = doc(db, 'artifacts', appId, 'public', 'data', 'hsk_meta', 'seed_v2_4b');
                     const metaSnap = await getDoc(metaRef);
                     if (!metaSnap.exists()) {
                         await setDoc(metaRef, { seeded: true, count: DEFAULT_VOCABULARY.length });
@@ -1952,14 +2010,21 @@
                             groups[lvl].push(cleanWord);
                         });
                         for (const [lvl, items] of Object.entries(groups)) {
-                            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hsk_word_banks', `level_${lvl}`), {
+                            const lvlDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'hsk_word_banks', `level_${lvl}`);
+                            const existingLvlSnap = await getDoc(lvlDocRef);
+                            const existingWords = existingLvlSnap.exists() && Array.isArray(existingLvlSnap.data().words)
+                                ? existingLvlSnap.data().words : [];
+                            const mergedMap = new Map(existingWords.map(w => [w.hanzi, w]));
+                            items.forEach(it => {
+                                if (!mergedMap.has(it.hanzi)) mergedMap.set(it.hanzi, it);
+                            });
+                            await setDoc(lvlDocRef, {
                                 level: lvl,
-                                words: items
+                                words: Array.from(mergedMap.values())
                             });
                         }
                     }
 
-                    // Lắng nghe danh sách tài khoản realtime
                     if (unsubUsers) unsubUsers();
                     unsubUsers = onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'hsk_accounts'), (snap) => {
                         const cloudAccs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -1970,7 +2035,6 @@
                         if (currentUser && currentUser.role === 'admin') renderUsersTable();
                     }, (err) => console.warn("Lỗi đồng bộ tài khoản:", err));
 
-                    // Lắng nghe kho từ vựng dùng chung realtime
                     if (unsubWords) unsubWords();
                     unsubWords = onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'hsk_word_banks'), (snap) => {
                         const merged = [];
@@ -1985,12 +2049,11 @@
                         }
                     }, (err) => console.warn("Lỗi đồng bộ kho từ vựng:", err));
 
-                    // Lắng nghe kho bài học lý thuyết giáo trình 3.0 realtime (Đồng bộ chuẩn 58 bài học HSK 1 - HSK 4A)
+                    // Lắng nghe kho bài học lý thuyết giáo trình 3.0 realtime (Đầy đủ 68 bài: HSK 1 - HSK 4B)
                     if (unsubLessons) unsubLessons();
                     unsubLessons = onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'hsk_lessons'), (snap) => {
                         const existingMap = new Map();
                         snap.docs.forEach(d => {
-                            // Bỏ qua các bài mẫu cũ để hiển thị trọn vẹn bộ 58 bài chuẩn HSK 3.0
                             if (!d.id.startsWith('lesson_hsk')) {
                                 existingMap.set(d.id, { id: d.id, ...d.data() });
                             }
@@ -2020,9 +2083,16 @@
                 }
             }
 
-            // Chế độ cục bộ (khi offline hoặc Firestore chưa mở Rules)
+            // Chế độ cục bộ: hợp nhất thêm các từ HSK 4B và bài học mới nếu chưa có
             const savedShared = localStorage.getItem('hsk30_shared_words');
-            sharedWords = savedShared ? JSON.parse(savedShared) : DEFAULT_VOCABULARY.map(({ status, ...w }) => w);
+            const parsedShared = savedShared ? JSON.parse(savedShared) : [];
+            const wordMap = new Map(parsedShared.map(w => [w.hanzi, w]));
+            DEFAULT_VOCABULARY.forEach(({ status, ...w }) => {
+                if (!wordMap.has(w.hanzi)) wordMap.set(w.hanzi, w);
+            });
+            sharedWords = Array.from(wordMap.values());
+            localStorage.setItem('hsk30_shared_words', JSON.stringify(sharedWords));
+
             const savedLessons = localStorage.getItem('hsk30_shared_lessons');
             const parsedLocalLessons = savedLessons ? JSON.parse(savedLessons) : [];
             const localLessonMap = new Map();
@@ -2078,7 +2148,6 @@
             submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang kiểm tra tài khoản...';
 
             try {
-                // Luôn tải trực tiếp danh sách tài khoản mới nhất từ Firestore (có bắt lỗi an toàn)
                 if (cloudReady && auth && auth.currentUser) {
                     try {
                         const colSnap = await getDocs(collection(db, 'artifacts', appId, 'public', 'data', 'hsk_accounts'));
@@ -2091,7 +2160,6 @@
                     }
                 }
 
-                // Đảm bảo tài khoản admin mặc định luôn khả dụng nếu danh sách trống
                 if (!Array.isArray(userAccounts) || userAccounts.length === 0) {
                     userAccounts = [
                         { id: 'admin', username: 'admin', password: 'admin123', displayName: 'Quản trị viên', role: 'admin' }
@@ -2128,7 +2196,6 @@
                 sessionStorage.setItem('hsk30_active_uid', userObj.id);
             } catch (e) {}
 
-            // Ẩn màn hình đăng nhập, hiển thị thông tin người dùng
             document.getElementById('login-screen').classList.add('hidden');
             document.getElementById('user-badge-wrap').classList.remove('hidden');
             document.getElementById('header-username').innerText = userObj.displayName || userObj.username;
@@ -2141,7 +2208,6 @@
                 ? 'px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-gold-400 text-crimson-950'
                 : 'px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-emerald-400 text-emerald-950';
 
-            // Phân quyền giao diện Admin vs Học viên
             document.querySelectorAll('.admin-only').forEach(el => {
                 if (isAdmin) el.classList.remove('hidden');
                 else el.classList.add('hidden');
@@ -2153,7 +2219,6 @@
                 mobileNavBar.classList.toggle('grid-cols-6', !isAdmin);
             }
 
-            // Tải tiến trình học tập riêng của tài khoản này
             if (unsubProgress) {
                 unsubProgress();
                 unsubProgress = null;
@@ -2326,7 +2391,6 @@
             const target = document.getElementById('tab-' + tabName);
             if (target) target.classList.remove('hidden');
 
-            // Desktop Nav Active State
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.classList.remove('bg-white/20', 'text-white');
                 btn.classList.add('text-crimson-100');
@@ -2337,7 +2401,6 @@
                 activeNav.classList.remove('text-crimson-100');
             }
 
-            // Mobile Nav Active State
             document.querySelectorAll('.m-nav-btn').forEach(btn => {
                 btn.classList.remove('bg-crimson-50', 'text-crimson-700', 'font-bold', 'ring-1', 'ring-crimson-200/80', 'shadow-xs', '-translate-y-0.5', 'bg-white/20', 'text-white');
                 btn.classList.add('text-gray-500', 'font-semibold');
@@ -2375,7 +2438,7 @@
             sharedWords = Array.from(existingMap.values());
             rebuildMergedVocabList();
             await saveSharedWordsToCloud();
-            showToast("Đã đồng bộ và khôi phục bộ từ vựng chuẩn dùng chung!");
+            showToast("Đã đồng bộ và khôi phục bộ từ vựng chuẩn HSK 1 - 4B!");
         }
 
         // ==================== RESET TIẾN ĐỘ HỌC TẬP CÁ NHÂN ====================
@@ -2519,18 +2582,29 @@
             const grid = document.getElementById('vocab-grid');
             if (!grid) return;
 
-            const search = (document.getElementById('vocab-search')?.value || '').trim().toLowerCase();
+            const rawSearch = (document.getElementById('vocab-search')?.value || '').trim().toLowerCase();
+            const normSearch = normalizeSearchText(rawSearch);
+            const compactSearch = normSearch.replace(/\s+/g, '');
             const levelFilter = document.getElementById('vocab-level-filter')?.value || 'all';
             const statusFilter = document.getElementById('vocab-status-filter')?.value || 'all';
             const imageFilter = document.getElementById('vocab-image-filter')?.value || 'all';
             const isAdmin = currentUser && currentUser.role === 'admin';
 
             const filtered = vocabList.filter(w => {
-                const matchSearch = !search ||
-                    String(w.hanzi || '').toLowerCase().includes(search) ||
-                    String(w.pinyin || '').toLowerCase().includes(search) ||
-                    String(w.meaning || '').toLowerCase().includes(search);
-                const matchLevel = levelFilter === 'all' || String(w.level) === levelFilter;
+                const hanziStr = String(w.hanzi || '').toLowerCase();
+                const pinyinStr = String(w.pinyin || '').toLowerCase();
+                const meaningStr = String(w.meaning || '').toLowerCase();
+                const normPinyin = normalizeSearchText(pinyinStr);
+                const normMeaning = normalizeSearchText(meaningStr);
+
+                const matchSearch = !rawSearch ||
+                    hanziStr.includes(rawSearch) ||
+                    pinyinStr.includes(rawSearch) ||
+                    meaningStr.includes(rawSearch) ||
+                    (normSearch && (normPinyin.includes(normSearch) || normMeaning.includes(normSearch))) ||
+                    (compactSearch && normPinyin.replace(/\s+/g, '').includes(compactSearch));
+
+                const matchLevel = levelFilter === 'all' || String(w.level).trim().toUpperCase() === String(levelFilter).trim().toUpperCase();
                 const matchStatus = statusFilter === 'all' || w.status === statusFilter;
                 const hasImg = Boolean(w.image && w.image.trim() !== '');
                 const matchImage = imageFilter === 'all' || (imageFilter === 'has-image' ? hasImg : !hasImg);
@@ -2711,7 +2785,6 @@
             }
         }
 
-        // Tìm ảnh tự động ngay trong Form thêm/sửa từ vựng
         function autoFindImageForForm() {
             const hanzi = document.getElementById('form-hanzi').value.trim();
             const pinyin = document.getElementById('form-pinyin').value.trim();
@@ -2837,7 +2910,6 @@
                             const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
                             if (!rows || rows.length < 2) return;
 
-                            // Nhận diện số bài & tiêu đề bài học từ tên Sheet (VD: "Bài 1", "Lesson 2", "第3课", "B1 - Chào hỏi")
                             const sheetTrim = String(sheetName || '').trim();
                             const numMatch = sheetTrim.match(/(\d+)/);
                             const lessonNum = numMatch ? parseInt(numMatch[1], 10) : (sIdx + 1);
@@ -2854,7 +2926,6 @@
                                 const nonEmptyCells = row.map(c => String(c ?? '').trim()).filter(Boolean);
                                 if (nonEmptyCells.length === 0) return;
 
-                                // Dòng tiêu đề bài ở đầu sheet (1 ô duy nhất chứa chữ Hán hoặc tên bài)
                                 if (index <= 2 && nonEmptyCells.length === 1 && nonEmptyCells[0].length >= 2 && nonEmptyCells[0].length <= 45) {
                                     if (/[\u4e00-\u9fa5]/.test(nonEmptyCells[0]) && !sheetTopicTitleCn) {
                                         sheetTopicTitleCn = nonEmptyCells[0];
@@ -2956,7 +3027,6 @@
                                 }
                             });
 
-                            // Xây dựng bài học lý thuyết chuẩn giáo trình HSK 3.0 từ Sheet này và ghép vào đúng bài trong khung 58 bài
                             if (createLessonsEnabled && !isGenericSheet && sheetVocabItems.length > 0) {
                                 const canonicalTarget = sharedLessons.find(
                                     l => String(l.level) === String(detectedLevel) && Number(l.lessonNumber) === Number(lessonNum)
@@ -2967,7 +3037,6 @@
                                 const cleanSheetLabel = sheetTrim.replace(/^[-_]+|[-_]+$/g, '');
                                 const autoTitleVi = canonicalTarget?.titleVi || sheetTopicTitleVi || (/bài|lesson|第/i.test(cleanSheetLabel) ? cleanSheetLabel : `Bài ${lessonNum}: ${cleanSheetLabel}`);
 
-                                // Nếu sheet chưa có sẵn hội thoại dài, giữ hội thoại chuẩn hoặc tổng hợp từ các câu mẫu trong bài
                                 const finalDialogue = sheetDialogueItems.length > 0
                                     ? sheetDialogueItems.slice(0, 12)
                                     : (canonicalTarget?.dialogue && canonicalTarget.dialogue.length > 2
@@ -2979,12 +3048,10 @@
                                             vi: v.exampleVi || v.meaning
                                         })));
 
-                                // Tự động sinh điểm ngữ pháp trọng tâm theo chuẩn giáo trình HSK 3.0 nếu sheet chỉ có bảng từ
                                 const finalGrammar = sheetGrammarItems.length > 0
                                     ? sheetGrammarItems.slice(0, 6)
                                     : buildAutoTextbookGrammar(detectedLevel, lessonNum, sheetVocabItems);
 
-                                // Tự động tạo bài tập trắc nghiệm củng cố kiến thức của riêng bài học
                                 const finalExercises = buildAutoLessonExercises(sheetVocabItems);
 
                                 const lessonId = canonicalTarget ? canonicalTarget.id : `lesson_30_hsk${detectedLevel}_b${String(lessonNum).padStart(2, '0')}`;
@@ -3042,7 +3109,6 @@
             });
         }
 
-        // Tạo điểm ngữ pháp theo cấu trúc sách giáo khoa HSK 3.0 từ nhóm từ loại trong bài
         function buildAutoTextbookGrammar(level, lessonNum, vocabItems) {
             const notes = [];
             const verbs = vocabItems.filter(v => /động từ|\bv\b/i.test(v.pos));
@@ -3086,7 +3152,6 @@
             return notes;
         }
 
-        // Tự động tạo 3-5 câu hỏi luyện tập củng cố cho từng bài học
         function buildAutoLessonExercises(vocabItems) {
             if (!vocabItems || vocabItems.length < 2) return [];
             const selected = vocabItems.slice(0, Math.min(5, vocabItems.length));
@@ -3184,7 +3249,6 @@
             isCardFlipped = false;
             document.getElementById('flashcard-inner').classList.remove('rotate-y-180');
 
-            // Front
             document.getElementById('fc-level-badge').innerText = `HSK ${currentReviewWord.level}`;
             document.getElementById('fc-hanzi').innerText = currentReviewWord.hanzi;
             document.getElementById('fc-front-pinyin').innerText = currentReviewWord.pinyin;
@@ -3197,7 +3261,6 @@
             frontImg.src = imgUrl;
             frontImgWrap.classList.remove('hidden');
 
-            // Back
             const backImg = document.getElementById('fc-back-img');
             backImg.src = imgUrl;
             backImg.classList.remove('hidden');
@@ -3391,7 +3454,6 @@
             const isBasic = selectedExamLevel === '1' || selectedExamLevel === '2';
             const targetCount = isBasic ? 15 : 20;
 
-            // Lọc từ vựng không trùng lặp theo cấp độ đã chọn, bổ sung thêm nếu cấp độ đó chưa đủ số câu
             let levelWords = vocabList.filter(w => String(w.level) === String(selectedExamLevel));
             const usedIds = new Set(levelWords.map(w => w.id));
 
@@ -3480,7 +3542,6 @@
             examUserAnswers[qIdx] = optionId;
             document.getElementById('exam-answered-count').innerText = Object.keys(examUserAnswers).length;
 
-            // Đánh dấu trực quan đáp án đã chọn trên cả mobile và desktop
             document.querySelectorAll(`.exam-opt-label-${qIdx}`).forEach(lbl => {
                 lbl.classList.remove('border-crimson-600', 'bg-crimson-50/50');
                 lbl.classList.add('border-gray-200');
@@ -3752,7 +3813,6 @@
             if (!currentUser || currentUser.role !== 'admin') return;
             const raw = document.getElementById('cloud-config-input').value.trim();
             try {
-                // Trích xuất chính xác khối { ... } chứa apiKey (bỏ qua các dòng import { ... } ở đầu file)
                 const configBlockMatch = raw.match(/\{[^{}]*apiKey[\s\S]*?\}/);
                 const targetBlock = configBlockMatch ? configBlockMatch[0] : raw;
 
@@ -3770,7 +3830,6 @@
 
                 const ok = await initCloudBackend();
                 if (ok) {
-                    // Đẩy toàn bộ tài khoản và từ vựng hiện tại lên Cloud để đồng bộ ngay
                     for (const acc of userAccounts) {
                         await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hsk_accounts', acc.id), acc, { merge: true });
                     }
@@ -4244,11 +4303,11 @@
             showToast("Đã xóa bài học lý thuyết!", "info");
         }
 
-        // Gắn các hàm xử lý sự kiện HTML inline ra phạm vi window (do sử dụng script type="module")
+        // Gắn các hàm xử lý sự kiện HTML inline ra phạm vi window
         Object.assign(window, {
             switchTab, resetDefaultDataset, openResetProgressModal, closeResetProgressModal,
             confirmResetProgress, autoFillMissingImages, speakChinese, filterVocabByLevel,
-            resetVocabFilters, openAddWordModal, openEditWordModal, closeWordModal, handleImageFileUpload,
+            renderVocabList, resetVocabFilters, openAddWordModal, openEditWordModal, closeWordModal, handleImageFileUpload,
             handleImageUrlInput, autoFindImageForForm, saveWordForm, deleteWord,
             openImportModal, closeImportModal, handleSpreadsheetImport, handleBulkTextImport,
             initReviewSession, flipFlashcard, toggleHintPinyin, rateFlashcard,
